@@ -52,6 +52,7 @@
     </a>
     <nav class="nav" data-i18n-attr="aria-label:nav.primary" aria-label="প্রধান মেনু">
       <a class="magnetic" data-strength="8" href="#work"><span class="mag-inner" data-i18n="nav.work">প্রজেক্ট</span></a>
+      <a class="magnetic" data-strength="8" href="#lab"><span class="mag-inner" data-i18n="nav.lab">ল্যাব</span></a>
       <a class="magnetic" data-strength="8" href="#experience"><span class="mag-inner" data-i18n="nav.experience">অভিজ্ঞতা</span></a>
       <a class="magnetic" data-strength="8" href="#education"><span class="mag-inner" data-i18n="nav.education">শিক্ষা</span></a>
       <a class="magnetic" data-strength="8" href="#research"><span class="mag-inner" data-i18n="nav.research">গবেষণার আগ্রহ</span></a>
@@ -96,6 +97,7 @@
     </div>
     <nav class="menu__nav" data-i18n-attr="aria-label:nav.primary" aria-label="প্রধান মেনু">
       <a href="#work" data-i18n="nav.work">প্রজেক্ট</a>
+      <a href="#lab" data-i18n="nav.lab">ল্যাব</a>
       <a href="#experience" data-i18n="nav.experience">অভিজ্ঞতা</a>
       <a href="#education" data-i18n="nav.education">শিক্ষা</a>
       <a href="#research" data-i18n="nav.research">গবেষণার আগ্রহ</a>
@@ -129,7 +131,7 @@
         <p class="hero__body" data-reveal data-i18n="hero.body">স্বয়ংক্রিয় নৌযান ও রোবটিক ভিশন থেকে শুরু করে গাড়ির ইনস্ট্রুমেন্ট ক্লাস্টার এবং এজ এআই পর্যন্ত, বাস্তব হার্ডওয়্যারে ব্যবহারের জন্য এমবেডেড সফটওয়্যার তৈরি করি।</p>
         <div class="hero__cta" data-reveal>
           <a class="btn magnetic" href="#work" data-strength="12"><span class="btn__label" data-i18n="hero.viewWork">প্রজেক্টগুলো দেখুন</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></a>
-          <a class="link" href="#experience" data-i18n="hero.experience">অভিজ্ঞতা ও শিক্ষা</a>
+          <a class="btn btn--line cv-btn magnetic" href="../Auntu_Gain_CV.pdf?v=47c07f9713" download="Auntu_Gain_CV.pdf" data-strength="12" data-fact-href="contact.cv" data-cv aria-label="সিভি ডাউনলোড (PDF)" data-i18n-attr="aria-label:hero.cv.aria"><span class="btn__label" data-i18n="hero.cv">সিভি ডাউনলোড</span><span class="cv-btn__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="cv-btn__arrow" d="M8 2.5v7.2M4.8 6.6 8 9.8l3.2-3.2" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path class="cv-btn__tray" d="M3 11.2v1.6c0 .4.3.7.7.7h8.6c.4 0 .7-.3.7-.7v-1.6" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="cv-btn__meta" lang="en" aria-hidden="true">PDF</span></a>
         </div>
       </div>
       <figure class="photo hero__photo" data-reveal="photo">
@@ -160,6 +162,54 @@
     <div class="sig__row sig__row--b"><div class="sig__track" data-marquee data-dir="1" data-drift="22"><div class="sig__group"><span data-i18n="sig.b1">এমবেডেড সিস্টেম</span><i class="sig__dot"></i><span data-i18n="sig.b2">ফিল্ড রোবোটিক্স</span><i class="sig__dot"></i><span data-i18n="sig.b3">এজ এআই</span><i class="sig__dot"></i><span data-i18n="sig.b4">কম্পিউটার ভিশন</span><i class="sig__dot"></i><span data-i18n="sig.b5">অটোমোটিভ সফটওয়্যার</span><i class="sig__dot"></i></div></div></div>
   </section>
 
+  <!-- ACHIEVEMENTS: ownership, the problem and where it ran; each opens its case study (facts from the CV and case studies) -->
+  <section class="section section--tight wins-sec" id="achievements" aria-labelledby="wins-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="wins-title" data-split><span data-i18n="win.title">উল্লেখযোগ্য প্রকৌশল অর্জন</span></h2>
+        <p class="sec-head__p muted" data-reveal data-i18n="win.intro">আমি কী দায়িত্ব নিয়েছিলাম, কোন সমস্যার সমাধান করেছি এবং কোথায় তা কাজে লেগেছে। প্রতিটি থেকে পুরো কেস স্টাডিতে যাওয়া যায়।</p>
+      </div>
+      <ol class="wins" data-stagger="70">
+        <li class="win" data-reveal><a class="win__a" href="work/bike-lock.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">01</span><span class="win__tag" data-i18n="win.1.tag">ফার্মওয়্যারের পূর্ণ দায়িত্ব</span></span>
+          <span class="win__t" data-i18n="win.1.t">শেয়ার্ড সাইকেল লকের সম্পূর্ণ ফার্মওয়্যারের একক ডেভেলপার</span>
+          <span class="win__d" data-i18n="win.1.d">BLE-সহ সম্পূর্ণ C/RTOS ফার্মওয়্যার তৈরি করেছি, এরপর GPS প্রক্রিয়াকরণের হিপ ব্যবহার কমিয়েছি এবং MCU স্লিপের সময় ওয়াচডগ রিসেটের সমস্যা সমাধান করেছি।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p9.ctx">Fluton Inc.</span> · <span data-i18n="p9.per">২০২১–২০২৩</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/skimmer.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">02</span><span class="win__tag" data-i18n="win.2.tag">মাঠপর্যায়ে স্বয়ংক্রিয়তা</span></span>
+          <span class="win__t" data-i18n="win.2.t">মানুষ ছাড়াই পরিষ্কার, ডকিং ও চার্জিংয়ের পূর্ণ চক্র</span>
+          <span class="win__d" data-i18n="win.2.d">পানি শোধনাগারের স্বয়ংক্রিয় স্কিমারের একমাত্র সফটওয়্যার ডেভেলপার হিসেবে K-water প্রকৌশলীদের সঙ্গে মাঠ পরীক্ষায় কয়েক ঘণ্টার স্বয়ংক্রিয় চালনাসহ পুরো চক্র মানুষ ছাড়াই দেখিয়েছি।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p2.ctx">Fluton Inc., K-water-এর সঙ্গে</span> · <span data-i18n="p2.per">২০২১–২০২৩</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/instrument-cluster.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">03</span><span class="win__tag" data-i18n="win.3.tag">টেস্ট অটোমেশন</span></span>
+          <span class="win__t" data-i18n="win.3.t">কয়েক দিনের ম্যানুয়াল যাচাই এখন প্রায় দুই ঘণ্টায়</span>
+          <span class="win__d" data-i18n="win.3.d">হোস্ট-সাইড অটোমেশন ADB দিয়ে আসল ইনস্ট্রুমেন্ট ক্লাস্টার চালায়, শত শত গাড়ির কনফিগারেশন প্যারামিটার সেট করে, ধারণ করা ডিসপ্লে যাচাই করে এবং রিপোর্ট তৈরি করে।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p7.ctx">GT System</span> · <span data-i18n="p7.per">জুলাই ২০২৪ – বর্তমান</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/water-meter.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">04</span><span class="win__tag" data-i18n="win.4.tag">এজ AI</span></span>
+          <span class="win__t" data-i18n="win.4.t">মিটারের ভেতরেই চলা অস্বাভাবিকতা শনাক্তকরণ</span>
+          <span class="win__d" data-i18n="win.4.d">স্মার্ট পানির মিটারের জন্য ডিভাইসেই চলা অস্বাভাবিক পানি ব্যবহার শনাক্তকরণ ডিজাইন ও বাস্তবায়ন করেছি, সীমিত সম্পদের ডিভাইসের সীমার মধ্যেই।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p1.ctx">স্বাধীন চুক্তি, পণ্য উন্নয়ন</span> · <span data-i18n="p1.per">জানুয়ারি ২০২৬ – বর্তমান</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/pill-sorting.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">05</span><span class="win__tag" data-i18n="win.5.tag">নিরাপত্তাকে অগ্রাধিকার দিয়ে নকশা</span></span>
+          <span class="win__t" data-i18n="win.5.t">যে ভিশন সিস্টেম জানে কখন সিদ্ধান্ত নেবে না</span>
+          <span class="win__d" data-i18n="win.5.d">কম আত্মবিশ্বাসের ওষুধ শ্রেণিবিন্যাস স্বয়ংক্রিয়ভাবে বাছাই না করে ম্যানুয়াল যাচাইয়ে পাঠানো হয়, কারণ ভুল সিদ্ধান্তের খেসারত প্রত্যাখ্যানের চেয়ে বেশি। নতুন ধরনের ওষুধ পুরো সিস্টেম নতুন করে নকশা না করে পুনঃপ্রশিক্ষণের মাধ্যমে যোগ করা হয়।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p3.ctx">চুক্তিভিত্তিক প্রজেক্ট</span> · <span data-i18n="p3.per">জানুয়ারি ২০২৬</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/pump-control.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">06</span><span class="win__tag" data-i18n="win.6.tag">শিল্প অটোমেশন</span></span>
+          <span class="win__t" data-i18n="win.6.t">নিজে চলে ও তথ্য পাঠায় এমন পানি সংগ্রহ ব্যবস্থা</span>
+          <span class="win__d" data-i18n="win.6.d">Raspberry Pi সফটওয়্যার RS485 লেভেল ও ফ্লো সেন্সর পড়ে, স্বয়ংক্রিয়ভাবে পাম্প চালু-বন্ধ করে এবং Qt মনিটরিং ড্যাশবোর্ডে তথ্য দেয়; ডেটা থাকে MySQL ও Google Cloud SQL-এ।</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p8.ctx">Approtec Inc.</span> · <span data-i18n="p8.per">২০২৩–২০২৪</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">কেস স্টাডি</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- WORK: every featured row opens a case study; one continuous preview follows the pointer -->
   <section class="section work" id="work">
     <div class="wrap">
@@ -167,40 +217,44 @@
         <h2 class="h2" data-split><span data-i18n="work.title">উল্লেখযোগ্য প্রজেক্ট</span></h2>
         <p class="sec-head__p muted" data-reveal data-i18n="work.intro">এখানে আমার উল্লেখযোগ্য কিছু প্রজেক্ট তুলে ধরেছি। কাজগুলো বোঝাতে প্রতিটি কেস স্টাডিতে ধারণামূলক চিত্র ব্যবহার করা হয়েছে; এগুলো বাস্তব প্রজেক্টের ছবি নয়।</p>
       </div>
+      <div class="pf" data-pf data-reveal>
+        <div class="pf__bar" role="group" aria-label="ক্ষেত্র অনুযায়ী প্রজেক্ট ফিল্টার" data-i18n-attr="aria-label:pf.label"><button type="button" class="pf__b" data-cat="all" aria-pressed="true"><span class="pf__l" data-i18n="pf.all">সব</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="emb" aria-pressed="false"><span class="pf__l" data-i18n="pf.emb">এমবেডেড ও ফার্মওয়্যার</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="rob" aria-pressed="false"><span class="pf__l" data-i18n="pf.rob">রোবোটিক্স ও স্বয়ংক্রিয়তা</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="ai" aria-pressed="false"><span class="pf__l" data-i18n="pf.ai">AI ও কম্পিউটার ভিশন</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="iot" aria-pressed="false"><span class="pf__l" data-i18n="pf.iot">IoT ও শিল্প অটোমেশন</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="auto" aria-pressed="false"><span class="pf__l" data-i18n="pf.auto">অটোমোটিভ</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><span class="pf__ink" aria-hidden="true"></span></div>
+        <p class="sr-only" aria-live="polite" data-pf-live></p>
+      </div>
       <ol class="projects" data-projects>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/water-meter.html" data-art-key="p1">
+        <li class="project" data-reveal="row" data-cats="emb ai iot"><a class="project__row" href="work/water-meter.html" data-art-key="p1">
           <span class="project__main"><span class="project__title" data-ptitle="p1"><span class="pt" lang="en">Adaptive Edge Anomaly Detection for Smart Water Meters</span><span class="pt-loc">স্মার্ট পানির মিটারের জন্য অভিযোজনক্ষম এজ অ্যানোমালি ডিটেকশন</span></span><span class="project__meta"><span data-i18n="p1.ctx">স্বাধীন চুক্তি, পণ্য উন্নয়ন</span><span class="dot" aria-hidden="true"></span><span data-i18n="p1.dom">এজ এআই, এমবেডেড</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p1.per">জানুয়ারি ২০২৬ – বর্তমান</span><span class="project__status" data-i18n="status.dev">উন্নয়নাধীন</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p1" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/skimmer.html" data-art-key="p2">
+        <li class="project" data-reveal="row" data-cats="rob ai"><a class="project__row" href="work/skimmer.html" data-art-key="p2">
           <span class="project__main"><span class="project__title" data-ptitle="p2"><span class="pt" lang="en">Autonomous Water-Treatment Skimmer</span><span class="pt-loc">পানি শোধনাগারের জন্য স্বয়ংক্রিয় জলপৃষ্ঠ পরিষ্কারকারী নৌযান</span></span><span class="project__meta"><span data-i18n="p2.ctx">Fluton Inc., K-water-এর সঙ্গে</span><span class="dot" aria-hidden="true"></span><span data-i18n="p2.dom">রোবোটিক্স ও স্বয়ংক্রিয় নৌচালনা</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p2.per">২০২১–২০২৩</span><span class="project__status" data-i18n="status.field">মাঠপর্যায়ে পরীক্ষিত</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p2" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/pill-sorting.html" data-art-key="p3">
+        <li class="project" data-reveal="row" data-cats="ai rob"><a class="project__row" href="work/pill-sorting.html" data-art-key="p3">
           <span class="project__main"><span class="project__title" data-ptitle="p3"><span class="pt" lang="en">Robotic Pill-Sorting Vision System</span><span class="pt-loc">পিল বাছাইয়ের রোবটিক ভিশন সিস্টেম</span></span><span class="project__meta"><span data-i18n="p3.ctx">চুক্তিভিত্তিক প্রজেক্ট</span><span class="dot" aria-hidden="true"></span><span data-i18n="p3.dom">কম্পিউটার ভিশন</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p3.per">জানুয়ারি ২০২৬</span><span class="project__status" data-i18n="status.done">সম্পন্ন</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p3" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/instrument-cluster.html" data-art-key="p7">
+        <li class="project" data-reveal="row" data-cats="auto emb"><a class="project__row" href="work/instrument-cluster.html" data-art-key="p7">
           <span class="project__main"><span class="project__title" data-ptitle="p7"><span class="pt" lang="en">Automotive Instrument Cluster Software</span><span class="pt-loc">গাড়ির ইনস্ট্রুমেন্ট ক্লাস্টার সফটওয়্যার</span></span><span class="project__meta"><span data-i18n="p7.ctx">GT System</span><span class="dot" aria-hidden="true"></span><span data-i18n="p7.dom">অটোমোটিভ, যাচাই</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p7.per">জুলাই ২০২৪ – বর্তমান</span><span class="project__status" data-i18n="status.current">বর্তমানে কর্মরত</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p7" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/lifeguard-usv.html" data-art-key="p4">
+        <li class="project" data-reveal="row" data-cats="rob ai"><a class="project__row" href="work/lifeguard-usv.html" data-art-key="p4">
           <span class="project__main"><span class="project__title" data-ptitle="p4"><span class="pt" lang="en">Lifeguard Autonomous Surface Vehicle</span><span class="pt-loc">উদ্ধার-সহায়ক স্বয়ংক্রিয় নৌযান</span></span><span class="project__meta"><span data-i18n="p4.ctx">Fluton Inc.</span><span class="dot" aria-hidden="true"></span><span data-i18n="p4.dom">পরিবেশ অনুধাবন ও রোবোটিক্স</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p4.per">২০২১–২০২৩</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p4" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/pump-control.html" data-art-key="p8">
+        <li class="project" data-reveal="row" data-cats="iot emb"><a class="project__row" href="work/pump-control.html" data-art-key="p8">
           <span class="project__main"><span class="project__title" data-ptitle="p8"><span class="pt" lang="en">Automated Water Intake &amp; Pump Control System</span><span class="pt-loc">স্বয়ংক্রিয় পানি গ্রহণ ও পাম্প নিয়ন্ত্রণ ব্যবস্থা</span></span><span class="project__meta"><span data-i18n="p8.ctx">Approtec Inc.</span><span class="dot" aria-hidden="true"></span><span data-i18n="p8.dom">এমবেডেড, IoT নিয়ন্ত্রণ</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p8.per">২০২৩–২০২৪</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p8" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/follow-me.html" data-art-key="p5">
+        <li class="project" data-reveal="row" data-cats="rob emb"><a class="project__row" href="work/follow-me.html" data-art-key="p5">
           <span class="project__main"><span class="project__title" data-ptitle="p5"><span class="pt" lang="en">Agricultural Follow-Me Transport Vehicle</span><span class="pt-loc">কৃষিকর্মীকে অনুসরণকারী পরিবহনযান</span></span><span class="project__meta"><span data-i18n="p5.ctx">Approtec Inc.</span><span class="dot" aria-hidden="true"></span><span data-i18n="p5.dom">কন্ট্রোল, রোবোটিক্স</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p5.per">২০২৩–২০২৪</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p5" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/bike-lock.html" data-art-key="p9">
+        <li class="project" data-reveal="row" data-cats="emb iot"><a class="project__row" href="work/bike-lock.html" data-art-key="p9">
           <span class="project__main"><span class="project__title" data-ptitle="p9"><span class="pt" lang="en">Shared-Bicycle Lock Firmware</span><span class="pt-loc">শেয়ার্ড সাইকেলের লক ফার্মওয়্যার</span></span><span class="project__meta"><span data-i18n="p9.ctx">Fluton Inc.</span><span class="dot" aria-hidden="true"></span><span data-i18n="p9.dom">এমবেডেড ফার্মওয়্যার, IoT</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p9.per">২০২১–২০২৩</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p9" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/flow-battery.html" data-art-key="p6">
+        <li class="project" data-reveal="row" data-cats="iot emb"><a class="project__row" href="work/flow-battery.html" data-art-key="p6">
           <span class="project__main"><span class="project__title" data-ptitle="p6"><span class="pt" lang="en">Flow-Battery Monitoring and Protection</span><span class="pt-loc">ফ্লো ব্যাটারি পর্যবেক্ষণ ও সুরক্ষা ব্যবস্থা</span></span><span class="project__meta"><span data-i18n="p6.ctx">Approtec Inc.</span><span class="dot" aria-hidden="true"></span><span data-i18n="p6.dom">শিল্পক্ষেত্রের সিস্টেম পর্যবেক্ষণ</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p6.per">২০২৩–২০২৪</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p6" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">প্রজেক্টটি বিস্তারিত দেখুন</span></a></li>
@@ -215,7 +269,6 @@
         <ul class="more__list" data-reveal>
           <li><p class="more__t" data-i18n="m4.t">স্মার্ট বাস শেল্টারের IoT সেন্সর সফটওয়্যার</p><p class="more__o" data-i18n="m4.o">Approtec Inc. · ২০২৩–২০২৪ · গাংনাম-গু, সিউল</p><p class="more__d" data-i18n="m4.d">সিউলের গাংনাম-গুতে স্থাপিত স্মার্ট বাস শেল্টারের কিয়স্ক ও IoT সেন্সর সফটওয়্যার রক্ষণাবেক্ষণ করেছি। শেল্টারগুলো প্রতিদিন সাধারণ মানুষ ব্যবহার করছেন।</p></li>
           <li><p class="more__t" data-i18n="m3.t">অটোনোমাস প্ল্যাটফর্মের কাস্টমাইজেশন</p><p class="more__o" data-i18n="m3.o">H&amp;Y, ইঞ্জিনিয়ারিং ইন্টার্নশিপ · ২০২১</p><p class="more__d" data-i18n="m3.d">অটোনোমাস প্ল্যাটফর্ম তৈরির জন্য ArduPilot, QGroundControl ও ChibiOS কাস্টমাইজ করেছি।</p></li>
-          <li><p class="more__t" data-i18n="m5.t">Hyundai Pleos Connect-এর জন্য Wingman AI কো-ড্রাইভার</p><p class="more__o" data-i18n="m5.o">ব্যক্তিগত প্রজেক্ট</p><p class="more__d" data-i18n="m5.d">Hyundai-এর Pleos Connect প্ল্যাটফর্মের জন্য Android অ্যাপ, যেখানে Vehicle, NaviHelper ও Gleo (স্পিচ-টু-টেক্সট, টেক্সট-টু-স্পিচ ও LLM) SDK যুক্ত করা হয়েছে।</p></li>
         </ul>
       </div>
     </div>
@@ -238,6 +291,82 @@
       </div>
     </div>
     <div class="pv-btn" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ENGINEERING LAB: personal apps, independent experiments and university projects (grows with graduate work) -->
+  <section class="section lab" id="lab" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="lab-title" data-split><span data-i18n="lab.title">ইঞ্জিনিয়ারিং ল্যাব</span></h2>
+        <p class="sec-head__p muted" data-reveal data-i18n="lab.intro">ব্যক্তিগত অ্যাপ, স্বাধীন পরীক্ষা ও বিশ্ববিদ্যালয়ের প্রজেক্ট, পেশাগত কাজ থেকে আলাদা করে রাখা। স্নাতকোত্তর পড়াশোনার প্রজেক্টও এখানে যোগ হবে।</p>
+      </div>
+      <article class="lab-feature" data-reveal>
+        <div class="lab-feature__text">
+          <p class="lab__meta"><span class="lab__st lab__st--proto" data-i18n="st.proto">প্রোটোটাইপ</span><span data-i18n="m5.o">ব্যক্তিগত প্রজেক্ট</span></p>
+          <h3 class="lab__t" data-i18n="m5.t">Hyundai Pleos Connect-এর জন্য Wingman AI কো-ড্রাইভার</h3>
+          <p class="lab__d" data-i18n="m5.d">Hyundai-এর Pleos Connect প্ল্যাটফর্মের জন্য Android অ্যাপ, যেখানে Vehicle, NaviHelper ও Gleo (স্পিচ-টু-টেক্সট, টেক্সট-টু-স্পিচ ও LLM) SDK যুক্ত করা হয়েছে।</p>
+          <ul class="lab__stack"><li lang="en">Android</li><li lang="en">Vehicle SDK</li><li lang="en">NaviHelper SDK</li><li data-i18n="lab.w.gleo">Gleo SDK: স্পিচ-টু-টেক্সট, টেক্সট-টু-স্পিচ, LLM</li></ul>
+        </div>
+        <div class="wg" data-wingman>
+          <p class="wg__note" data-i18n="wg.note">যুক্ত SDK-গুলোর ধারণাগত প্রবাহ, অ্যাপের আসল রেকর্ডিং নয়।</p>
+          <div class="wg__stage" data-wstage>
+            <svg class="wg-wide" viewBox="0 0 620 320" aria-hidden="true" focusable="false">
+              <path class="wg-l" data-l="1" d="M104 150 H226"/>
+              <path class="wg-l" data-l="2" d="M374 128 C410 110 420 60 454 56"/>
+              <path class="wg-l" data-l="3" d="M374 150 H454"/>
+              <path class="wg-l" data-l="4" d="M260 196 V254 M340 196 V254"/>
+              <path class="wg-l" data-l="5" d="M454 244 C380 244 330 210 300 196 M226 170 C170 200 120 190 104 160"/>
+              <circle class="wg-dot" r="5"/>
+              <g class="wg-n" data-n="driver" transform="translate(70 150)"><circle r="34"/><path class="wg-wave" d="M-14 0h4l3-10 4 20 4-16 3 6h10" /><text y="58" data-i18n="wg.driver">চালক</text></g>
+              <g class="wg-n wg-n--app" data-n="app" transform="translate(300 150)"><rect x="-74" y="-46" width="148" height="92" rx="14"/><text y="-8" class="wg-strong" lang="en">Wingman</text><text y="16" class="wg-sub">Android · Pleos Connect</text></g>
+              <g class="wg-n" data-n="stt" transform="translate(520 56)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">STT</text></g>
+              <g class="wg-n" data-n="llm" transform="translate(520 150)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">LLM</text></g>
+              <g class="wg-n" data-n="tts" transform="translate(520 244)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">TTS</text></g>
+              <text class="wg-group" x="520" y="300">Gleo SDK</text>
+              <g class="wg-n wg-n--side" data-n="veh" transform="translate(220 274)"><rect x="-70" y="-20" width="140" height="40" rx="8"/><text y="5" lang="en">Vehicle SDK</text></g>
+              <g class="wg-n wg-n--side" data-n="nav" transform="translate(380 274)"><rect x="-74" y="-20" width="148" height="40" rx="8"/><text y="5" lang="en">NaviHelper SDK</text></g>
+            </svg>
+            <svg class="wg-tall" viewBox="0 0 340 384" aria-hidden="true" focusable="false">
+              <path class="wg-l" data-l="1" d="M92 70 H135"/>
+              <path class="wg-l" data-l="2" d="M190 112 C190 160 70 160 70 208"/>
+              <path class="wg-l" data-l="3" d="M220 112 C220 160 170 160 170 208"/>
+              <path class="wg-l" data-l="4" d="M140 104 C20 150 14 290 60 320 M300 104 C334 150 334 290 290 320"/>
+              <path class="wg-l" data-l="5" d="M270 208 C270 160 52 176 60 102"/>
+              <circle class="wg-dot" r="5"/>
+              <g class="wg-n" data-n="driver" transform="translate(60 70)"><circle r="32"/><path class="wg-wave" d="M-14 0h4l3-10 4 20 4-16 3 6h10" /><text y="52" data-i18n="wg.driver">চালক</text></g>
+              <g class="wg-n wg-n--app" data-n="app" transform="translate(220 70)"><rect x="-85" y="-42" width="170" height="84" rx="14"/><text y="-6" class="wg-strong" lang="en">Wingman</text><text y="16" class="wg-sub">Android · Pleos Connect</text></g>
+              <g class="wg-n" data-n="stt" transform="translate(70 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">STT</text></g>
+              <g class="wg-n" data-n="llm" transform="translate(170 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">LLM</text></g>
+              <g class="wg-n" data-n="tts" transform="translate(270 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">TTS</text></g>
+              <text class="wg-group" x="170" y="272">Gleo SDK</text>
+              <g class="wg-n wg-n--side" data-n="veh" transform="translate(95 340)"><rect x="-73" y="-20" width="146" height="40" rx="8"/><text y="5" lang="en">Vehicle SDK</text></g>
+              <g class="wg-n wg-n--side" data-n="nav" transform="translate(250 340)"><rect x="-73" y="-20" width="146" height="40" rx="8"/><text y="5" lang="en">NaviHelper SDK</text></g>
+            </svg>
+          </div>
+          <ol class="wg__steps" aria-label="ধাপ" data-i18n-attr="aria-label:wg.steps"><li><button type="button" class="wg-step" data-wstep="1"><i aria-hidden="true">1</i><span data-i18n="wg.s1">চালক কথা বলেন</span></button></li><li><button type="button" class="wg-step" data-wstep="2"><i aria-hidden="true">2</i><span data-i18n="wg.s2">কথা থেকে লেখা</span></button></li><li><button type="button" class="wg-step" data-wstep="3"><i aria-hidden="true">3</i><span data-i18n="wg.s3">LLM উত্তর</span></button></li><li><button type="button" class="wg-step" data-wstep="4"><i aria-hidden="true">4</i><span data-i18n="wg.s4">গাড়ি ও নেভিগেশন</span></button></li><li><button type="button" class="wg-step" data-wstep="5"><i aria-hidden="true">5</i><span data-i18n="wg.s5">কণ্ঠে উত্তর</span></button></li></ol>
+          <div class="wg__bar">
+            <button class="btn btn--sm btn--line" type="button" data-wplay><span class="btn__label" data-i18n="wg.play">চালান</span></button>
+            <p class="wg__read" aria-live="polite" data-wread></p>
+          </div>
+        </div>
+      </article>
+      <ul class="lab-list" data-stagger="90">
+        <li class="lab-card" data-reveal>
+          <p class="lab__meta"><span class="lab__st" data-i18n="st.done">সম্পন্ন</span><span data-i18n="lab.c.o">বিশ্ববিদ্যালয়ের কোর্স প্রজেক্ট, চারজনের দল · ২০১৯</span></p>
+          <h3 class="lab__t" data-i18n="lab.c.t">Smart CTS: নির্মাণস্থলে পরিবহনের জন্য রোবট গাড়ি ও রোবট বাহু</h3>
+          <p class="lab__d" data-i18n="lab.c.d">ADOxx মডেল থেকে পাঠানো অনুরোধ একটি Node.js সার্ভার পার্স করে Bluetooth-এর মাধ্যমে Arduino Due-তে পাঠায়, যা একটি লাইন-ট্রেসিং গাড়ি ও রোবট বাহু চালায়। আমি সার্ভারের পার্সিং অংশ লিখেছি এবং রোবট বাহুর কাজ করেছি।</p>
+          <ul class="lab__stack"><li lang="en">Arduino Due</li><li lang="en">Node.js</li><li lang="en">Bluetooth</li><li lang="en">ADOxx</li></ul>
+          <a class="lab__src" href="https://github.com/gainauntu/Smart-CTS" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="lab.src">GitHub-এ সোর্স কোড</span></a>
+        </li>
+        <li class="lab-card" data-reveal>
+          <p class="lab__meta"><span class="lab__st" data-i18n="st.done">সম্পন্ন</span><span data-i18n="lab.l.o">বিশ্ববিদ্যালয়ের দলগত প্রজেক্ট, দুজনের দল</span></p>
+          <h3 class="lab__t" data-i18n="lab.l.t">Link-Us: লিনাক্স কম্পিউটারের মধ্যে বার্তা আদান-প্রদান ও অনুমতিসাপেক্ষ রিমোট অ্যাক্সেস</h3>
+          <p class="lab__d" data-i18n="lab.l.d">POSIX সকেট ও pthread দিয়ে C-তে লেখা মাল্টি-ক্লায়েন্ট সার্ভার ও ক্লায়েন্ট। ক্লায়েন্টরা পাসওয়ার্ড দিয়ে যুক্ত হয়, বার্তা আদান-প্রদান করে এবং অন্য পক্ষের অনুমতি নিয়ে একে অপরের কম্পিউটারে প্রবেশ করতে পারে।</p>
+          <ul class="lab__stack"><li lang="en">C</li><li lang="en">POSIX sockets</li><li lang="en">pthreads</li><li lang="en">Linux</li></ul>
+          <a class="lab__src" href="https://github.com/gainauntu/Link-Us" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="lab.src">GitHub-এ সোর্স কোড</span></a>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- EXPERTISE -->
@@ -305,7 +434,7 @@
       </div>
       <div class="uresearch" data-reveal>
         <div><p class="uresearch__k" data-i18n="ur.k">স্নাতক পর্যায়ের গবেষণা</p><h3 class="uresearch__t" data-i18n="ur.t">দুর্যোগসংক্রান্ত টুইট স্ট্রিম শ্রেণিবিন্যাস</h3><p class="uresearch__o" data-i18n="ur.o">স্নাতক পর্যায়ের গবেষক, ডেটা মাইনিং ল্যাব, জেওনবুক ন্যাশনাল ইউনিভার্সিটি · ২০১৮–২০১৯</p></div>
-        <p class="uresearch__d" data-i18n="ur.d">দুর্যোগসংক্রান্ত সামাজিক যোগাযোগমাধ্যমের পোস্ট শ্রেণিবিন্যাস, ভাষাগত বৈশিষ্ট্য ও প্যাটার্ন বিশ্লেষণের মাধ্যমে TREC-সংশ্লিষ্ট টুইট ও ইভেন্ট স্ট্রিম শ্রেণিবিন্যাস গবেষণায় সহায়তা করেছি।</p>
+        <div><p class="uresearch__d" data-i18n="ur.d">দুর্যোগসংক্রান্ত সামাজিক যোগাযোগমাধ্যমের পোস্ট শ্রেণিবিন্যাস, ভাষাগত বৈশিষ্ট্য ও প্যাটার্ন বিশ্লেষণের মাধ্যমে TREC-সংশ্লিষ্ট টুইট ও ইভেন্ট স্ট্রিম শ্রেণিবিন্যাস গবেষণায় সহায়তা করেছি।</p><a class="lab__src uresearch__src" href="https://github.com/gainauntu/Data-Mining-Pattern-Recognition" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="ur.src">GitHub-এ গবেষণার স্লাইড</span></a></div>
       </div>
       <div class="uresearch uresearch--act" data-reveal>
         <div><p class="uresearch__k" data-i18n="act.k">নেতৃত্ব ও কার্যক্রম</p><h3 class="uresearch__t" data-i18n="act.t">কোভিড-১৯ আইসোলেশন কেয়ার সেন্টার: শিক্ষার্থী ব্যবস্থাপনা</h3><p class="uresearch__o" data-i18n="act.o">শিক্ষার্থী ব্যবস্থাপনা দলের প্রধান, জেওনবুক ন্যাশনাল ইউনিভার্সিটি · সেপ্টেম্বর–নভেম্বর ২০২০</p></div>
@@ -410,6 +539,7 @@
         <div class="about__story" data-reveal>
           <h3 class="about__story-h" data-i18n="ab.story.h">বাংলাদেশ থেকে কোরিয়ায় প্রকৌশলের পথচলা</h3>
           <p class="lead" data-i18n="ab.slot.story">২০১৬ সালে গ্লোবাল কোরিয়া স্কলারশিপ (GKS) নিয়ে দক্ষিণ কোরিয়ায় আসি। ফেব্রুয়ারি ২০১৬ থেকে ফেব্রুয়ারি ২০১৭ পর্যন্ত কিয়ং হি বিশ্ববিদ্যালয়ে কোরিয়ান ভাষা শিখি। এরপর ২০২১ সালে জেওনবুক ন্যাশনাল ইউনিভার্সিটি থেকে স্নাতক সম্পন্ন করি। বিশ্ববিদ্যালয়ের গবেষণা ও অটোনোমাস প্ল্যাটফর্মের কাজ দিয়ে শুরু করে পরে জলযান, এমবেডেড ডিভাইস, শিল্পক্ষেত্রের সিস্টেম এবং গাড়ির ইনস্ট্রুমেন্ট ক্লাস্টারের সফটওয়্যার নিয়ে কাজ করেছি। কাজের ক্ষেত্র বদলালেও আমার লক্ষ্য ছিল একটাই: বাস্তব হার্ডওয়্যারে সফটওয়্যারকে নির্ভরযোগ্যভাবে কাজ করানো।</p>
+          <ol class="jr" aria-label="এ পর্যন্ত আমার পথ" data-i18n-attr="aria-label:jr.label" data-reveal="jr"><li><span class="jr__y" data-i18n="jr.1.y">বাংলাদেশ</span><span class="jr__t" data-i18n="jr.1.t">যেখান থেকে শুরু</span></li><li><span class="jr__y" data-i18n="jr.2.y">২০১৬</span><span class="jr__t" data-i18n="jr.2.t">গ্লোবাল কোরিয়া স্কলারশিপ; কিয়ং হি বিশ্ববিদ্যালয়ে কোরিয়ান ভাষা</span></li><li><span class="jr__y" data-i18n="jr.3.y">২০১৭–২০২১</span><span class="jr__t" data-i18n="jr.3.t">জেওনবুক ন্যাশনাল ইউনিভার্সিটিতে কম্পিউটার সায়েন্স ও ইঞ্জিনিয়ারিংয়ে স্নাতক</span></li><li><span class="jr__y" data-i18n="jr.4.y">২০২১ – বর্তমান</span><span class="jr__t" data-i18n="jr.4.t">স্বয়ংক্রিয় নৌযান, এমবেডেড ও শিল্প সিস্টেম, অটোমোটিভ সফটওয়্যার</span></li><li><span class="jr__y" data-i18n="jr.5.y">২০২৭</span><span class="jr__t" data-i18n="jr.5.t">সুংকিউনকোয়ান বিশ্ববিদ্যালয়ে AI অ্যাপ্লিকেশনস ইঞ্জিনিয়ারিংয়ে স্নাতকোত্তর</span></li></ol>
         </div>
         <div class="about__blocks" data-stagger="80">
           <div class="about__block" data-reveal><h3 data-i18n="ab.phil.h">সমস্যা সমাধানে আমার দৃষ্টিভঙ্গি</h3><p data-i18n="ab.slot.phil">সেন্সর বা যোগাযোগের প্রোটোকল বোঝা থেকে সফটওয়্যার তৈরি এবং বাস্তব হার্ডওয়্যারে তার কার্যকারিতা যাচাই পর্যন্ত পুরো প্রক্রিয়ায় কাজ করতে ভালো লাগে। প্রথম সফল ডেমোর মতোই ডিবাগিং, যাচাই এবং পুনরুৎপাদনযোগ্য পরীক্ষা আমার কাছে গুরুত্বপূর্ণ। কোনো সিস্টেম কাজ করে কি না শুধু তা নয়, কোন পরিস্থিতিতে ব্যর্থ হতে পারে সেটিও বুঝতে চাই।</p></div>

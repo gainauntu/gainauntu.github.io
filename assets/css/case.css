@@ -308,3 +308,10 @@ html:lang(ko) .case-title, html:lang(bn) .case-title { max-width: 26ch; }
 .wm-feed__item:hover { border-color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { .wm-feed__list li { transition: none; } }
 
+
+/* reading progress: a hairline on the top edge; scaled from JS, no layout work */
+.readbar { position: fixed; left: 0; right: 0; top: 0; z-index: 56; height: 2px; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease-state); }
+.readbar.is-on { opacity: 1; }
+.readbar i { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+.menu-open .readbar { opacity: 0; }
+@media print { .readbar { display: none; } }
