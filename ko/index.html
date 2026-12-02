@@ -52,6 +52,7 @@
     </a>
     <nav class="nav" data-i18n-attr="aria-label:nav.primary" aria-label="주 메뉴">
       <a class="magnetic" data-strength="8" href="#work"><span class="mag-inner" data-i18n="nav.work">프로젝트</span></a>
+      <a class="magnetic" data-strength="8" href="#lab"><span class="mag-inner" data-i18n="nav.lab">랩</span></a>
       <a class="magnetic" data-strength="8" href="#experience"><span class="mag-inner" data-i18n="nav.experience">경력</span></a>
       <a class="magnetic" data-strength="8" href="#education"><span class="mag-inner" data-i18n="nav.education">학력</span></a>
       <a class="magnetic" data-strength="8" href="#research"><span class="mag-inner" data-i18n="nav.research">연구 관심사</span></a>
@@ -96,6 +97,7 @@
     </div>
     <nav class="menu__nav" data-i18n-attr="aria-label:nav.primary" aria-label="주 메뉴">
       <a href="#work" data-i18n="nav.work">프로젝트</a>
+      <a href="#lab" data-i18n="nav.lab">랩</a>
       <a href="#experience" data-i18n="nav.experience">경력</a>
       <a href="#education" data-i18n="nav.education">학력</a>
       <a href="#research" data-i18n="nav.research">연구 관심사</a>
@@ -129,7 +131,7 @@
         <p class="hero__body" data-reveal data-i18n="hero.body">자율운항 수상정과 로봇 비전부터 차량용 계기판, 엣지 AI까지 실제 하드웨어에서 작동하는 임베디드 소프트웨어를 개발해 왔습니다.</p>
         <div class="hero__cta" data-reveal>
           <a class="btn magnetic" href="#work" data-strength="12"><span class="btn__label" data-i18n="hero.viewWork">프로젝트 보기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></a>
-          <a class="link" href="#experience" data-i18n="hero.experience">경력 및 학력</a>
+          <a class="btn btn--line cv-btn magnetic" href="../Auntu_Gain_CV.pdf?v=47c07f9713" download="Auntu_Gain_CV.pdf" data-strength="12" data-fact-href="contact.cv" data-cv aria-label="이력서 다운로드 (PDF)" data-i18n-attr="aria-label:hero.cv.aria"><span class="btn__label" data-i18n="hero.cv">이력서 다운로드</span><span class="cv-btn__ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="cv-btn__arrow" d="M8 2.5v7.2M4.8 6.6 8 9.8l3.2-3.2" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path class="cv-btn__tray" d="M3 11.2v1.6c0 .4.3.7.7.7h8.6c.4 0 .7-.3.7-.7v-1.6" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="cv-btn__meta" lang="en" aria-hidden="true">PDF</span></a>
         </div>
       </div>
       <figure class="photo hero__photo" data-reveal="photo">
@@ -160,6 +162,54 @@
     <div class="sig__row sig__row--b"><div class="sig__track" data-marquee data-dir="1" data-drift="22"><div class="sig__group"><span data-i18n="sig.b1">임베디드 시스템</span><i class="sig__dot"></i><span data-i18n="sig.b2">필드 로보틱스</span><i class="sig__dot"></i><span data-i18n="sig.b3">엣지 AI</span><i class="sig__dot"></i><span data-i18n="sig.b4">컴퓨터 비전</span><i class="sig__dot"></i><span data-i18n="sig.b5">차량용 소프트웨어</span><i class="sig__dot"></i></div></div></div>
   </section>
 
+  <!-- ACHIEVEMENTS: ownership, the problem and where it ran; each opens its case study (facts from the CV and case studies) -->
+  <section class="section section--tight wins-sec" id="achievements" aria-labelledby="wins-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="wins-title" data-split><span data-i18n="win.title">주요 엔지니어링 성과</span></h2>
+        <p class="sec-head__p muted" data-reveal data-i18n="win.intro">제가 맡은 부분, 해결한 문제, 실제로 쓰인 곳을 정리했습니다. 각 항목에서 사례 연구로 이동할 수 있습니다.</p>
+      </div>
+      <ol class="wins" data-stagger="70">
+        <li class="win" data-reveal><a class="win__a" href="work/bike-lock.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">01</span><span class="win__tag" data-i18n="win.1.tag">펌웨어 단독 개발</span></span>
+          <span class="win__t" data-i18n="win.1.t">공유자전거 잠금장치 펌웨어 전체를 단독 개발</span>
+          <span class="win__d" data-i18n="win.1.d">BLE를 포함한 C/RTOS 펌웨어 전체를 개발했고, GPS 처리의 힙 사용량을 줄이고 MCU 슬립 중 발생하던 워치독 리셋을 해결했습니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p9.ctx">플루톤</span> · <span data-i18n="p9.per">2021–2023</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/skimmer.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">02</span><span class="win__tag" data-i18n="win.2.tag">현장 자율 운항</span></span>
+          <span class="win__t" data-i18n="win.2.t">무인 청소·도킹·충전 사이클 구현</span>
+          <span class="win__d" data-i18n="win.2.d">수처리 시설용 자율운항 수면 청소 로봇의 유일한 소프트웨어 개발자로서, K-water 엔지니어들과의 현장 시험에서 수 시간 자율 운항을 포함한 완전 무인 사이클을 시연했습니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p2.ctx">Fluton · K-water 협업</span> · <span data-i18n="p2.per">2021–2023</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/instrument-cluster.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">03</span><span class="win__tag" data-i18n="win.3.tag">테스트 자동화</span></span>
+          <span class="win__t" data-i18n="win.3.t">며칠 걸리던 수동 검증을 약 2시간으로</span>
+          <span class="win__d" data-i18n="win.3.d">호스트 측 자동화 도구가 ADB로 실제 계기판을 구동하고, 수백 개의 차량 설정 파라미터를 적용한 뒤 캡처한 화면을 검사하고 보고서를 생성합니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p7.ctx">GT System</span> · <span data-i18n="p7.per">2024년 7월 – 현재</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/water-meter.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">04</span><span class="win__tag" data-i18n="win.4.tag">엣지 AI</span></span>
+          <span class="win__t" data-i18n="win.4.t">계량기 안에서 동작하는 이상 탐지</span>
+          <span class="win__d" data-i18n="win.4.d">스마트 수도계량기용 온디바이스 이상 사용 탐지를 설계·구현했으며, 자원이 제한된 기기의 조건 안에서 동작하도록 했습니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p1.ctx">개인 계약 · 제품 개발</span> · <span data-i18n="p1.per">2026년 1월 – 현재</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/pill-sorting.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">05</span><span class="win__tag" data-i18n="win.5.tag">안전을 우선한 설계</span></span>
+          <span class="win__t" data-i18n="win.5.t">판단을 보류할 줄 아는 비전 시스템</span>
+          <span class="win__d" data-i18n="win.5.d">신뢰도가 낮은 알약 분류 결과는 자동으로 분류하지 않고 수동 처리로 보냅니다. 잘못된 판단이 보류보다 더 큰 비용이기 때문입니다. 새 알약 종류는 시스템을 다시 설계하지 않고 재학습으로 추가합니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p3.ctx">계약 프로젝트</span> · <span data-i18n="p3.per">2026년 1월</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+        <li class="win" data-reveal><a class="win__a" href="work/pump-control.html">
+          <span class="win__top"><span class="win__n" aria-hidden="true">06</span><span class="win__tag" data-i18n="win.6.tag">산업 자동화</span></span>
+          <span class="win__t" data-i18n="win.6.t">스스로 동작하고 기록하는 취수·펌프 제어</span>
+          <span class="win__d" data-i18n="win.6.d">라즈베리 파이 소프트웨어가 RS485 수위·유량 센서를 읽어 펌프를 자동으로 제어하고, Qt 모니터링 대시보드에 데이터를 제공하며, 데이터는 MySQL과 Google Cloud SQL에서 관리합니다.</span>
+          <span class="win__foot"><span class="win__o"><span data-i18n="p8.ctx">Approtec</span> · <span data-i18n="p8.per">2023–2024</span></span><span class="win__go"><span class="win__gol" data-i18n="win.go">사례 연구</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- WORK: every featured row opens a case study; one continuous preview follows the pointer -->
   <section class="section work" id="work">
     <div class="wrap">
@@ -167,40 +217,44 @@
         <h2 class="h2" data-split><span data-i18n="work.title">주요 프로젝트</span></h2>
         <p class="sec-head__p muted" data-reveal data-i18n="work.intro">지금까지 진행한 주요 엔지니어링 프로젝트를 소개합니다. 상세 페이지의 개념도는 프로젝트의 이해를 돕기 위해 제작했으며, 실제 프로젝트 사진과 구분합니다.</p>
       </div>
+      <div class="pf" data-pf data-reveal>
+        <div class="pf__bar" role="group" aria-label="분야별 프로젝트 필터" data-i18n-attr="aria-label:pf.label"><button type="button" class="pf__b" data-cat="all" aria-pressed="true"><span class="pf__l" data-i18n="pf.all">전체</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="emb" aria-pressed="false"><span class="pf__l" data-i18n="pf.emb">임베디드·펌웨어</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="rob" aria-pressed="false"><span class="pf__l" data-i18n="pf.rob">로보틱스·자율 시스템</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="ai" aria-pressed="false"><span class="pf__l" data-i18n="pf.ai">AI·컴퓨터 비전</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="iot" aria-pressed="false"><span class="pf__l" data-i18n="pf.iot">IoT·산업 자동화</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><button type="button" class="pf__b" data-cat="auto" aria-pressed="false"><span class="pf__l" data-i18n="pf.auto">자동차</span><span class="pf__n" data-pf-n aria-hidden="true"></span></button><span class="pf__ink" aria-hidden="true"></span></div>
+        <p class="sr-only" aria-live="polite" data-pf-live></p>
+      </div>
       <ol class="projects" data-projects>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/water-meter.html" data-art-key="p1">
+        <li class="project" data-reveal="row" data-cats="emb ai iot"><a class="project__row" href="work/water-meter.html" data-art-key="p1">
           <span class="project__main"><span class="project__title" data-ptitle="p1"><span class="pt" lang="en">Adaptive Edge Anomaly Detection for Smart Water Meters</span><span class="pt-loc">스마트 수도계량기를 위한 적응형 엣지 이상 탐지</span></span><span class="project__meta"><span data-i18n="p1.ctx">개인 계약 · 제품 개발</span><span class="dot" aria-hidden="true"></span><span data-i18n="p1.dom">엣지 AI · 임베디드</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p1.per">2026년 1월 – 현재</span><span class="project__status" data-i18n="status.dev">개발 중</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p1" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/skimmer.html" data-art-key="p2">
+        <li class="project" data-reveal="row" data-cats="rob ai"><a class="project__row" href="work/skimmer.html" data-art-key="p2">
           <span class="project__main"><span class="project__title" data-ptitle="p2"><span class="pt" lang="en">Autonomous Water-Treatment Skimmer</span><span class="pt-loc">수처리 시설용 자율운항 수면 청소 로봇</span></span><span class="project__meta"><span data-i18n="p2.ctx">Fluton · K-water 협업</span><span class="dot" aria-hidden="true"></span><span data-i18n="p2.dom">로보틱스 · 자율운항</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p2.per">2021–2023</span><span class="project__status" data-i18n="status.field">현장 시험 완료</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p2" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/pill-sorting.html" data-art-key="p3">
+        <li class="project" data-reveal="row" data-cats="ai rob"><a class="project__row" href="work/pill-sorting.html" data-art-key="p3">
           <span class="project__main"><span class="project__title" data-ptitle="p3"><span class="pt" lang="en">Robotic Pill-Sorting Vision System</span><span class="pt-loc">알약 분류 로봇 비전 시스템</span></span><span class="project__meta"><span data-i18n="p3.ctx">계약 프로젝트</span><span class="dot" aria-hidden="true"></span><span data-i18n="p3.dom">컴퓨터 비전</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p3.per">2026년 1월</span><span class="project__status" data-i18n="status.done">완료</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p3" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/instrument-cluster.html" data-art-key="p7">
+        <li class="project" data-reveal="row" data-cats="auto emb"><a class="project__row" href="work/instrument-cluster.html" data-art-key="p7">
           <span class="project__main"><span class="project__title" data-ptitle="p7"><span class="pt" lang="en">Automotive Instrument Cluster Software</span><span class="pt-loc">차량용 계기판(클러스터) 소프트웨어</span></span><span class="project__meta"><span data-i18n="p7.ctx">GT System</span><span class="dot" aria-hidden="true"></span><span data-i18n="p7.dom">자동차 · 검증</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p7.per">2024년 7월 – 현재</span><span class="project__status" data-i18n="status.current">재직 중</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p7" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/lifeguard-usv.html" data-art-key="p4">
+        <li class="project" data-reveal="row" data-cats="rob ai"><a class="project__row" href="work/lifeguard-usv.html" data-art-key="p4">
           <span class="project__main"><span class="project__title" data-ptitle="p4"><span class="pt" lang="en">Lifeguard Autonomous Surface Vehicle</span><span class="pt-loc">인명 구조 지원 자율운항 수상정</span></span><span class="project__meta"><span data-i18n="p4.ctx">Fluton</span><span class="dot" aria-hidden="true"></span><span data-i18n="p4.dom">환경 인지 · 로보틱스</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p4.per">2021–2023</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p4" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/pump-control.html" data-art-key="p8">
+        <li class="project" data-reveal="row" data-cats="iot emb"><a class="project__row" href="work/pump-control.html" data-art-key="p8">
           <span class="project__main"><span class="project__title" data-ptitle="p8"><span class="pt" lang="en">Automated Water Intake &amp; Pump Control System</span><span class="pt-loc">자동 취수 및 펌프 제어 시스템</span></span><span class="project__meta"><span data-i18n="p8.ctx">Approtec</span><span class="dot" aria-hidden="true"></span><span data-i18n="p8.dom">임베디드 · IoT 제어</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p8.per">2023–2024</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p8" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/follow-me.html" data-art-key="p5">
+        <li class="project" data-reveal="row" data-cats="rob emb"><a class="project__row" href="work/follow-me.html" data-art-key="p5">
           <span class="project__main"><span class="project__title" data-ptitle="p5"><span class="pt" lang="en">Agricultural Follow-Me Transport Vehicle</span><span class="pt-loc">농업용 작업자 추종 운반차</span></span><span class="project__meta"><span data-i18n="p5.ctx">Approtec</span><span class="dot" aria-hidden="true"></span><span data-i18n="p5.dom">제어 · 로보틱스</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p5.per">2023–2024</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p5" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/bike-lock.html" data-art-key="p9">
+        <li class="project" data-reveal="row" data-cats="emb iot"><a class="project__row" href="work/bike-lock.html" data-art-key="p9">
           <span class="project__main"><span class="project__title" data-ptitle="p9"><span class="pt" lang="en">Shared-Bicycle Lock Firmware</span><span class="pt-loc">공유자전거 잠금장치 펌웨어</span></span><span class="project__meta"><span data-i18n="p9.ctx">플루톤</span><span class="dot" aria-hidden="true"></span><span data-i18n="p9.dom">임베디드 펌웨어 · IoT</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p9.per">2021–2023</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p9" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
-        <li class="project" data-reveal="row"><a class="project__row" href="work/flow-battery.html" data-art-key="p6">
+        <li class="project" data-reveal="row" data-cats="iot emb"><a class="project__row" href="work/flow-battery.html" data-art-key="p6">
           <span class="project__main"><span class="project__title" data-ptitle="p6"><span class="pt" lang="en">Flow-Battery Monitoring and Protection</span><span class="pt-loc">흐름전지 모니터링 및 보호 시스템</span></span><span class="project__meta"><span data-i18n="p6.ctx">Approtec</span><span class="dot" aria-hidden="true"></span><span data-i18n="p6.dom">산업용 시스템 모니터링</span></span></span>
           <span class="project__side"><span class="project__period"><span data-i18n="p6.per">2023–2024</span></span><span class="project__go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span></span>
           <span class="project__still lit" data-art="p6" aria-hidden="true"></span><span class="sr-only" data-i18n="work.view">프로젝트 자세히 보기</span></a></li>
@@ -215,7 +269,6 @@
         <ul class="more__list" data-reveal>
           <li><p class="more__t" data-i18n="m4.t">스마트 버스 쉼터 IoT 센서 소프트웨어</p><p class="more__o" data-i18n="m4.o">Approtec · 2023–2024 · 서울 강남구</p><p class="more__d" data-i18n="m4.d">서울 강남구에 설치된 스마트 버스 쉼터의 키오스크 및 IoT 센서 소프트웨어를 유지보수했습니다. 이 쉼터들은 현재 시민들이 일상적으로 이용하고 있습니다.</p></li>
           <li><p class="more__t" data-i18n="m3.t">자율주행 플랫폼 맞춤형 개발</p><p class="more__o" data-i18n="m3.o">H&amp;Y 엔지니어링 인턴 · 2021</p><p class="more__d" data-i18n="m3.d">자율 플랫폼 개발을 위해 ArduPilot, QGroundControl, ChibiOS를 커스터마이징했습니다.</p></li>
-          <li><p class="more__t" data-i18n="m5.t">현대 Pleos Connect용 AI 코드라이버 앱 Wingman</p><p class="more__o" data-i18n="m5.o">개인 프로젝트</p><p class="more__d" data-i18n="m5.d">현대자동차 Pleos Connect 플랫폼용 Android 앱으로, Vehicle·NaviHelper·Gleo(STT/TTS/LLM) SDK를 연동했습니다.</p></li>
         </ul>
       </div>
     </div>
@@ -238,6 +291,82 @@
       </div>
     </div>
     <div class="pv-btn" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ENGINEERING LAB: personal apps, independent experiments and university projects (grows with graduate work) -->
+  <section class="section lab" id="lab" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="lab-title" data-split><span data-i18n="lab.title">엔지니어링 랩</span></h2>
+        <p class="sec-head__p muted" data-reveal data-i18n="lab.intro">개인 앱, 독립적인 실험, 대학 시절 프로젝트를 업무 프로젝트와 구분해 모았습니다. 대학원 과정의 프로젝트도 이곳에 추가할 예정입니다.</p>
+      </div>
+      <article class="lab-feature" data-reveal>
+        <div class="lab-feature__text">
+          <p class="lab__meta"><span class="lab__st lab__st--proto" data-i18n="st.proto">프로토타입</span><span data-i18n="m5.o">개인 프로젝트</span></p>
+          <h3 class="lab__t" data-i18n="m5.t">현대 Pleos Connect용 AI 코드라이버 앱 Wingman</h3>
+          <p class="lab__d" data-i18n="m5.d">현대자동차 Pleos Connect 플랫폼용 Android 앱으로, Vehicle·NaviHelper·Gleo(STT/TTS/LLM) SDK를 연동했습니다.</p>
+          <ul class="lab__stack"><li lang="en">Android</li><li lang="en">Vehicle SDK</li><li lang="en">NaviHelper SDK</li><li data-i18n="lab.w.gleo">Gleo SDK: 음성 인식, 음성 합성, LLM</li></ul>
+        </div>
+        <div class="wg" data-wingman>
+          <p class="wg__note" data-i18n="wg.note">연동한 SDK들의 흐름을 개념적으로 나타낸 것이며, 실제 앱 화면이 아닙니다.</p>
+          <div class="wg__stage" data-wstage>
+            <svg class="wg-wide" viewBox="0 0 620 320" aria-hidden="true" focusable="false">
+              <path class="wg-l" data-l="1" d="M104 150 H226"/>
+              <path class="wg-l" data-l="2" d="M374 128 C410 110 420 60 454 56"/>
+              <path class="wg-l" data-l="3" d="M374 150 H454"/>
+              <path class="wg-l" data-l="4" d="M260 196 V254 M340 196 V254"/>
+              <path class="wg-l" data-l="5" d="M454 244 C380 244 330 210 300 196 M226 170 C170 200 120 190 104 160"/>
+              <circle class="wg-dot" r="5"/>
+              <g class="wg-n" data-n="driver" transform="translate(70 150)"><circle r="34"/><path class="wg-wave" d="M-14 0h4l3-10 4 20 4-16 3 6h10" /><text y="58" data-i18n="wg.driver">운전자</text></g>
+              <g class="wg-n wg-n--app" data-n="app" transform="translate(300 150)"><rect x="-74" y="-46" width="148" height="92" rx="14"/><text y="-8" class="wg-strong" lang="en">Wingman</text><text y="16" class="wg-sub">Android · Pleos Connect</text></g>
+              <g class="wg-n" data-n="stt" transform="translate(520 56)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">STT</text></g>
+              <g class="wg-n" data-n="llm" transform="translate(520 150)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">LLM</text></g>
+              <g class="wg-n" data-n="tts" transform="translate(520 244)"><rect x="-66" y="-24" width="132" height="48" rx="24"/><text y="5">TTS</text></g>
+              <text class="wg-group" x="520" y="300">Gleo SDK</text>
+              <g class="wg-n wg-n--side" data-n="veh" transform="translate(220 274)"><rect x="-70" y="-20" width="140" height="40" rx="8"/><text y="5" lang="en">Vehicle SDK</text></g>
+              <g class="wg-n wg-n--side" data-n="nav" transform="translate(380 274)"><rect x="-74" y="-20" width="148" height="40" rx="8"/><text y="5" lang="en">NaviHelper SDK</text></g>
+            </svg>
+            <svg class="wg-tall" viewBox="0 0 340 384" aria-hidden="true" focusable="false">
+              <path class="wg-l" data-l="1" d="M92 70 H135"/>
+              <path class="wg-l" data-l="2" d="M190 112 C190 160 70 160 70 208"/>
+              <path class="wg-l" data-l="3" d="M220 112 C220 160 170 160 170 208"/>
+              <path class="wg-l" data-l="4" d="M140 104 C20 150 14 290 60 320 M300 104 C334 150 334 290 290 320"/>
+              <path class="wg-l" data-l="5" d="M270 208 C270 160 52 176 60 102"/>
+              <circle class="wg-dot" r="5"/>
+              <g class="wg-n" data-n="driver" transform="translate(60 70)"><circle r="32"/><path class="wg-wave" d="M-14 0h4l3-10 4 20 4-16 3 6h10" /><text y="52" data-i18n="wg.driver">운전자</text></g>
+              <g class="wg-n wg-n--app" data-n="app" transform="translate(220 70)"><rect x="-85" y="-42" width="170" height="84" rx="14"/><text y="-6" class="wg-strong" lang="en">Wingman</text><text y="16" class="wg-sub">Android · Pleos Connect</text></g>
+              <g class="wg-n" data-n="stt" transform="translate(70 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">STT</text></g>
+              <g class="wg-n" data-n="llm" transform="translate(170 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">LLM</text></g>
+              <g class="wg-n" data-n="tts" transform="translate(270 230)"><rect x="-46" y="-22" width="92" height="44" rx="22"/><text y="5">TTS</text></g>
+              <text class="wg-group" x="170" y="272">Gleo SDK</text>
+              <g class="wg-n wg-n--side" data-n="veh" transform="translate(95 340)"><rect x="-73" y="-20" width="146" height="40" rx="8"/><text y="5" lang="en">Vehicle SDK</text></g>
+              <g class="wg-n wg-n--side" data-n="nav" transform="translate(250 340)"><rect x="-73" y="-20" width="146" height="40" rx="8"/><text y="5" lang="en">NaviHelper SDK</text></g>
+            </svg>
+          </div>
+          <ol class="wg__steps" aria-label="단계" data-i18n-attr="aria-label:wg.steps"><li><button type="button" class="wg-step" data-wstep="1"><i aria-hidden="true">1</i><span data-i18n="wg.s1">운전자의 말</span></button></li><li><button type="button" class="wg-step" data-wstep="2"><i aria-hidden="true">2</i><span data-i18n="wg.s2">음성 인식</span></button></li><li><button type="button" class="wg-step" data-wstep="3"><i aria-hidden="true">3</i><span data-i18n="wg.s3">LLM 응답</span></button></li><li><button type="button" class="wg-step" data-wstep="4"><i aria-hidden="true">4</i><span data-i18n="wg.s4">차량·내비게이션</span></button></li><li><button type="button" class="wg-step" data-wstep="5"><i aria-hidden="true">5</i><span data-i18n="wg.s5">음성 응답</span></button></li></ol>
+          <div class="wg__bar">
+            <button class="btn btn--sm btn--line" type="button" data-wplay><span class="btn__label" data-i18n="wg.play">재생</span></button>
+            <p class="wg__read" aria-live="polite" data-wread></p>
+          </div>
+        </div>
+      </article>
+      <ul class="lab-list" data-stagger="90">
+        <li class="lab-card" data-reveal>
+          <p class="lab__meta"><span class="lab__st" data-i18n="st.done">완료</span><span data-i18n="lab.c.o">대학 수업 팀 프로젝트(4인) · 2019</span></p>
+          <h3 class="lab__t" data-i18n="lab.c.t">Smart CTS: 건설 현장 운송용 로봇 자동차와 로봇 팔</h3>
+          <p class="lab__d" data-i18n="lab.c.d">ADOxx 모델에서 보낸 요청을 Node.js 서버가 파싱해 블루투스로 Arduino Due에 전달하고, Arduino가 라인트레이싱 자동차와 로봇 팔을 구동합니다. 저는 서버 측 파싱과 로봇 팔 개발을 맡았습니다.</p>
+          <ul class="lab__stack"><li lang="en">Arduino Due</li><li lang="en">Node.js</li><li lang="en">Bluetooth</li><li lang="en">ADOxx</li></ul>
+          <a class="lab__src" href="https://github.com/gainauntu/Smart-CTS" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="lab.src">GitHub에서 소스 보기</span></a>
+        </li>
+        <li class="lab-card" data-reveal>
+          <p class="lab__meta"><span class="lab__st" data-i18n="st.done">완료</span><span data-i18n="lab.l.o">대학 팀 프로젝트(2인)</span></p>
+          <h3 class="lab__t" data-i18n="lab.l.t">Link-Us: 리눅스 컴퓨터 간 메시지 교환과 허가 기반 원격 접근</h3>
+          <p class="lab__d" data-i18n="lab.l.d">POSIX 소켓과 pthread로 작성한 C 언어 다중 클라이언트 서버와 클라이언트입니다. 클라이언트는 비밀번호로 접속해 메시지를 주고받고, 상대방의 허가를 받아 서로의 컴퓨터에 접근할 수 있습니다.</p>
+          <ul class="lab__stack"><li lang="en">C</li><li lang="en">POSIX sockets</li><li lang="en">pthreads</li><li lang="en">Linux</li></ul>
+          <a class="lab__src" href="https://github.com/gainauntu/Link-Us" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="lab.src">GitHub에서 소스 보기</span></a>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- EXPERTISE -->
@@ -305,7 +434,7 @@
       </div>
       <div class="uresearch" data-reveal>
         <div><p class="uresearch__k" data-i18n="ur.k">학부 연구</p><h3 class="uresearch__t" data-i18n="ur.t">재난 관련 트윗 스트림 분류</h3><p class="uresearch__o" data-i18n="ur.o">전북대학교 데이터마이닝 연구실 학부연구생 · 2018–2019년</p></div>
-        <p class="uresearch__d" data-i18n="ur.d">재난 관련 소셜미디어 게시물의 데이터 범주화, 언어적 특징 및 패턴 분석을 수행하며 TREC 관련 트윗·이벤트 스트림 분류 연구에 참여했습니다.</p>
+        <div><p class="uresearch__d" data-i18n="ur.d">재난 관련 소셜미디어 게시물의 데이터 범주화, 언어적 특징 및 패턴 분석을 수행하며 TREC 관련 트윗·이벤트 스트림 분류 연구에 참여했습니다.</p><a class="lab__src uresearch__src" href="https://github.com/gainauntu/Data-Mining-Pattern-Recognition" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg><span data-i18n="ur.src">GitHub의 연구 발표 자료</span></a></div>
       </div>
       <div class="uresearch uresearch--act" data-reveal>
         <div><p class="uresearch__k" data-i18n="act.k">리더십 및 대외 활동</p><h3 class="uresearch__t" data-i18n="act.t">코로나19 격리 시설 학생 관리</h3><p class="uresearch__o" data-i18n="act.o">전북대학교 학생관리 팀장 · 2020년 9월–11월</p></div>
@@ -410,6 +539,7 @@
         <div class="about__story" data-reveal>
           <h3 class="about__story-h" data-i18n="ab.story.h">방글라데시에서 한국의 엔지니어가 되기까지</h3>
           <p class="lead" data-i18n="ab.slot.story">2016년 정부초청외국인장학금(GKS)으로 한국에 왔습니다. 2016년 2월부터 2017년 2월까지 경희대학교에서 한국어를 공부한 뒤, 2021년 전북대학교에서 학사과정을 마쳤습니다. 대학 연구와 자율주행 플랫폼 개발을 시작으로 수상드론, 임베디드 기기, 산업용 시스템, 차량용 계기판 소프트웨어까지 경험을 넓혀 왔습니다. 분야는 달랐지만 실제 하드웨어에서 소프트웨어가 안정적으로 작동하도록 만드는 일에 집중해 왔습니다.</p>
+          <ol class="jr" aria-label="지금까지의 여정" data-i18n-attr="aria-label:jr.label" data-reveal="jr"><li><span class="jr__y" data-i18n="jr.1.y">방글라데시</span><span class="jr__t" data-i18n="jr.1.t">출발점</span></li><li><span class="jr__y" data-i18n="jr.2.y">2016</span><span class="jr__t" data-i18n="jr.2.t">GKS 장학생 선발, 경희대학교 한국어 과정</span></li><li><span class="jr__y" data-i18n="jr.3.y">2017–2021</span><span class="jr__t" data-i18n="jr.3.t">전북대학교 컴퓨터공학 학사</span></li><li><span class="jr__y" data-i18n="jr.4.y">2021 – 현재</span><span class="jr__t" data-i18n="jr.4.t">자율운항 선박, 임베디드·산업 시스템, 자동차 소프트웨어</span></li><li><span class="jr__y" data-i18n="jr.5.y">2027</span><span class="jr__t" data-i18n="jr.5.t">성균관대학교 AI응용공학 석사</span></li></ol>
         </div>
         <div class="about__blocks" data-stagger="80">
           <div class="about__block" data-reveal><h3 data-i18n="ab.phil.h">문제를 해결하는 방식</h3><p data-i18n="ab.slot.phil">센서나 통신 프로토콜을 이해하는 일부터 소프트웨어 구현, 실제 장비에서의 동작 확인까지 이어지는 과정을 좋아합니다. 첫 시연이 성공하는 것만큼 디버깅, 검증, 재현 가능한 테스트도 중요하게 생각합니다. 시스템이 언제 잘 작동하는지뿐 아니라 어떤 상황에서 실패할 수 있는지도 알고 싶습니다.</p></div>
