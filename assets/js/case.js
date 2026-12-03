@@ -447,6 +447,266 @@
     document.addEventListener('ag:lang', function () { Array.prototype.forEach.call(logEl.children, fillLog); render(); });
   }
 
+  /* ================= Wingman: SDK-signature isolation, interactive (conceptual) =================
+     Two views of one drawing. "A voice request" walks a request through the layers: driver, core logic, the
+     isolation layer's boundary modules and the platform SDKs. "An SDK change" shows where a changed SDK signature
+     is absorbed (its boundary modules) and, for comparison, how far it would reach if the core called the SDK
+     directly. The drawing is generated here so it can reflow between a wide and a tall layout and re-letter on a
+     language change. Module names are descriptive; no vehicle command or app data is shown. */
+  function wingmanArch() {
+    var root = $('[data-demo="wingman-arch"]'); if (!root) return;
+    var k = function (x) { return 'wingman.' + x; };
+    var stage = $('[data-wa-stage]', root), read = $('[data-wa-read]', root), chg = $('[data-wa-chg]', root), info = $('[data-wa-info]', root);
+    var steps = $$('[data-wa-step]', root), playBtn = $('[data-wa-play]', root), prev = $('[data-wa-prev]', root), next = $('[data-wa-next]', root);
+    var modes = $$('[data-wa-mode]', root), panels = $$('[data-wa-panel]', root), sdkBtns = $$('[data-wa-sdk]', root), cmp = $('[data-wa-cmp]', root), parts = $$('[data-wa-part]', root);
+    var MODS = ['stt', 'llm', 'tts', 'veh', 'nav'];
+    var OWN = { gleo: ['stt', 'llm', 'tts'], veh: ['veh'], nav: ['nav'] }, SDK_OF = { stt: 'gleo', llm: 'gleo', tts: 'gleo', veh: 'vsdk', nav: 'nsdk' };
+    var SDKID = { gleo: 'gleo', veh: 'vsdk', nav: 'nsdk' };
+    var S = [{ on: ['driver', 'core'], p: ['in'], loop: true }, { on: ['core', 'stt', 'gleo'], p: ['m0'] }, { on: ['core', 'llm', 'gleo'], p: ['m1'] },
+             { on: ['core', 'veh', 'nav', 'vsdk', 'nsdk'], p: ['m3', 'm4'] }, { on: ['core', 'tts', 'gleo', 'driver'], p: ['out'], loop: true }];
+    var mode = 'voice', cur = 0, playing = false, timer = 0, raf = 0, t0 = 0, sdk = 'gleo', inView = false, seen = false, G = null, wide = null, pick = null, DWELL = 3000;
+
+    function geo(w) {
+      var g = { w: w, n: {}, p: {}, mx: [], my: [] };
+      if (w) {
+        g.W = 1000; g.H = 470;
+        g.n.driver = { c: [90, 95], r: 40, lab: [90, 162] };
+        g.n.core = { x: 200, y: 40, w: 780, h: 110 };
+        g.n.band = { x: 200, y: 186, w: 780, h: 148 };
+        var mw = (748 - 4 * 14) / 5;
+        MODS.forEach(function (m, i) { var x = 216 + i * (mw + 14); g.n[m] = { x: x, y: 222, w: mw, h: 74 }; g.mx.push(x + mw / 2); });
+        g.n.gleo = { x: g.n.stt.x, y: 384, w: g.n.tts.x + mw - g.n.stt.x, h: 66 };
+        g.n.vsdk = { x: g.n.veh.x, y: 384, w: mw, h: 66 };
+        g.n.nsdk = { x: g.n.nav.x, y: 384, w: mw, h: 66 };
+        g.p['in'] = 'M130 95 H200';
+        g.mx.forEach(function (x, i) { g.p['m' + i] = 'M' + x + ' 150 V384'; g.p['u' + i] = 'M' + x + ' 384 V186'; g.p['x' + i] = 'M' + x + ' 384 V96'; });
+        g.p.out = 'M' + g.mx[2] + ' 384 V95 H130';
+        g.edge = { top: 186, bot: 334 };
+        g.txt = { band: [214, 208, 'start'], up: [966, 208, 'end'], down: [966, 326, 'end'], sdks: [20, 422, 'start'] };
+      } else {
+        g.W = 360; g.H = 492;
+        g.n.driver = { c: [44, 42], r: 24, lab: [80, 47], la: 'start' };
+        g.n.core = { x: 12, y: 84, w: 336, h: 84 };
+        g.n.band = { x: 12, y: 198, w: 190, h: 284 };
+        MODS.forEach(function (m, i) { var y = 222 + i * 50; g.n[m] = { x: 34, y: y, w: 158, h: 38 }; g.my.push(y + 19); });
+        g.n.gleo = { x: 222, y: 222, w: 126, h: 138 };
+        g.n.vsdk = { x: 222, y: 372, w: 126, h: 38 };
+        g.n.nsdk = { x: 222, y: 422, w: 126, h: 38 };
+        g.p['in'] = 'M44 66 V84';
+        g.my.forEach(function (y, i) { g.p['m' + i] = 'M24 168 V' + y + ' H222'; g.p['u' + i] = 'M222 ' + y + ' H202'; g.p['x' + i] = 'M222 ' + y + ' H24 V126'; });
+        g.p.out = 'M222 ' + g.my[2] + ' H24 V126 H44 V66';
+        g.txt = { band: [12, 188, 'start'], sdks: [222, 212, 'start'] };
+      }
+      return g;
+    }
+    function svgEl(tag, a, parent) { return el(tag, a, parent); }
+    function text(parent, x, y, s, cls, anchor) { var tx = svgEl('text', { x: x, y: y, class: cls || '', 'text-anchor': anchor || 'middle' }, parent); tx.textContent = s; return tx; }
+    function build() {
+      wide = stage.clientWidth >= 620;
+      var g = geo(wide); G = g;
+      stage.innerHTML = '';
+      var svg = svgEl('svg', { viewBox: '0 0 ' + g.W + ' ' + g.H, class: 'wa-svg' + (wide ? '' : ' wa-svg--tall'), 'aria-hidden': 'true', focusable: 'false' }, stage);
+      var base = svgEl('g', { class: 'wa-base' }, svg);
+      // wires: driver to core, core to each boundary module, each module to its SDK
+      svgEl('path', { d: g.p['in'], class: 'wa-wire', 'data-w': 'in' }, base);
+      MODS.forEach(function (m, i) {
+        if (wide) {
+          svgEl('path', { d: 'M' + g.mx[i] + ' 150 V222', class: 'wa-wire', 'data-w': 'c' + i }, base);
+          svgEl('path', { d: 'M' + g.mx[i] + ' 296 V384', class: 'wa-wire', 'data-w': 's' + i }, base);
+        } else {
+          svgEl('path', { d: 'M24 168 V' + g.my[i] + ' H34', class: 'wa-wire', 'data-w': 'c' + i }, base);
+          svgEl('path', { d: 'M192 ' + g.my[i] + ' H222', class: 'wa-wire', 'data-w': 's' + i }, base);
+        }
+      });
+      // dots travel beneath the parts: a request disappears into a module and comes out the other side
+      var under = svgEl('g', { class: 'wa-under' }, svg);
+      // the isolation layer
+      var b = g.n.band, band = svgEl('g', { class: 'wa-n wa-band', 'data-n': 'band' }, svg);
+      svgEl('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 14 }, band);
+      text(svg, g.txt.band[0], g.txt.band[1], t(k('svg.band')), 'wa-k', g.txt.band[2]);
+      if (g.txt.up) { text(svg, g.txt.up[0], g.txt.up[1], t(k('svg.up')), 'wa-k wa-k--soft', 'end'); text(svg, g.txt.down[0], g.txt.down[1], t(k('svg.down')), 'wa-k wa-k--soft', 'end'); }
+      text(svg, g.txt.sdks[0], g.txt.sdks[1], t(k('svg.sdks')), 'wa-k', g.txt.sdks[2]);
+      // sockets where the app's interfaces meet the layer (wide view)
+      if (wide) g.mx.forEach(function (x) { svgEl('circle', { cx: x, cy: g.edge.top, r: 4.5, class: 'wa-sock' }, svg); svgEl('rect', { x: x - 4.5, y: g.edge.bot - 4.5, width: 9, height: 9, class: 'wa-sock wa-sock--sdk' }, svg); });
+      // driver
+      var d = g.n.driver, dg = svgEl('g', { class: 'wa-n wa-driver', 'data-n': 'driver' }, svg);
+      svgEl('circle', { cx: d.c[0], cy: d.c[1], r: d.r }, dg);
+      var sc = d.r / 40;
+      svgEl('path', { class: 'wa-wave', d: 'M' + (d.c[0] - 18 * sc) + ' ' + d.c[1] + ' h' + 5 * sc + ' l' + 4 * sc + ' ' + (-12 * sc) + ' l' + 5 * sc + ' ' + 24 * sc + ' l' + 5 * sc + ' ' + (-20 * sc) + ' l' + 4 * sc + ' ' + 8 * sc + ' h' + 13 * sc }, dg);
+      text(dg, d.lab[0], d.lab[1], t(k('n.driver')), 'wa-t', d.la || 'middle');
+      // core
+      var c = g.n.core, cg = svgEl('g', { class: 'wa-n wa-core', 'data-n': 'core' }, svg);
+      svgEl('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: 14 }, cg);
+      text(cg, c.x + c.w / 2, c.y + (wide ? 50 : 44), t(k('n.core')), 'wa-t wa-t--big');
+      text(cg, c.x + c.w / 2, c.y + (wide ? 78 : 66), t(k('svg.core.sub')), 'wa-sub');
+      svgEl('g', { class: 'wa-marks' }, cg);
+      var tagG = svgEl('g', { class: 'wa-tag wa-tag--core' }, cg);
+      svgEl('rect', { rx: 10, height: 20 }, tagG); text(tagG, 0, 0, '', '', 'middle');
+      // modules and SDKs
+      MODS.concat(['gleo', 'vsdk', 'nsdk']).forEach(function (id) {
+        var n = g.n[id], gg = svgEl('g', { class: 'wa-n ' + (MODS.indexOf(id) > -1 ? 'wa-mod' : 'wa-sdkn'), 'data-n': id }, svg);
+        svgEl('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: MODS.indexOf(id) > -1 ? 8 : 10 }, gg);
+        var big = id === 'gleo';
+        text(gg, n.x + n.w / 2, n.y + n.h / 2 + (big && wide ? -4 : 5), t(k('n.' + id)), 'wa-t');
+        if (big) text(gg, n.x + n.w / 2, n.y + n.h / 2 + (wide ? 18 : 22), 'STT · LLM · TTS', 'wa-sub');
+        var tg = svgEl('g', { class: 'wa-tag' }, gg); svgEl('rect', { rx: 10, height: 20 }, tg); text(tg, 0, 0, '', '', 'middle');
+      });
+      // flow paths (invisible) and travelling dots
+      var fl = svgEl('g', { class: 'wa-flows' }, svg);
+      Object.keys(g.p).forEach(function (id) { svgEl('path', { d: g.p[id], 'data-p': id, class: 'wa-path' }, fl); });
+      for (var i = 0; i < 6; i++) svgEl('circle', { r: wide ? 6 : 5, class: 'wa-dot', cx: -20, cy: -20 }, under);
+      for (var j = 0; j < 3; j++) svgEl('rect', { width: wide ? 120 : 60, height: 4, rx: 2, class: 'wa-stop', x: -400, y: -400 }, under);
+      $$('.wa-path', svg).forEach(function (p) { p.__L = p.getTotalLength(); });
+      // a click on the drawing opens the same notes as the part buttons
+      $$('.wa-n', svg).forEach(function (n) { n.addEventListener('click', function () { showPart(n.getAttribute('data-n')); }); });
+      render();
+    }
+    function node(id) { return $('.wa-n[data-n="' + id + '"]', stage); }
+    function setTag(id, key, cls) {
+      var n = node(id); if (!n) return;
+      var tg = $(':scope > .wa-tag', n); if (!tg) return;
+      if (!key) { tg.removeAttribute('data-on'); return; }
+      var r = $('rect', n), tx = $('text', tg), x = +r.getAttribute('x'), y = +r.getAttribute('y'), w = +r.getAttribute('width');
+      tx.textContent = t(k(key));
+      var tw = Math.max(44, tx.getComputedTextLength() + 18), cx = x + w - tw / 2 - 8, cy = y + (id === 'core' ? 16 : -2);
+      if (id === 'core' && !wide) cy = y + 14;
+      if (MODS.indexOf(id) > -1 && !wide) { cx = x + w - tw / 2 - 4; cy = y - 1; }
+      var rr = $('rect', tg); rr.setAttribute('width', tw.toFixed(1)); rr.setAttribute('x', (cx - tw / 2).toFixed(1)); rr.setAttribute('y', cy - 10);
+      tx.setAttribute('x', cx.toFixed(1)); tx.setAttribute('y', cy + 4);
+      tg.setAttribute('data-on', cls);
+    }
+    function marks(on) {
+      var g = $('.wa-marks', stage); if (!g) return; g.innerHTML = '';
+      if (!on) return;
+      var c = G.n.core, xs = [];
+      // "every place in the core that calls it": a few scattered call sites per affected module (illustrative)
+      OWN[sdk].forEach(function (m) { var i = MODS.indexOf(m); if (wide) xs.push(G.mx[i] - 30, G.mx[i] + 26); else xs.push(c.x + 40 + i * 58, c.x + 62 + i * 58); });
+      xs.forEach(function (x, i) { var y = c.y + c.h - (wide ? 18 : 12) - (i % 2) * (wide ? 10 : 6); svgEl('path', { d: 'M' + (x - 5) + ' ' + (y - 5) + ' l10 10 m0 -10 l-10 10', class: 'wa-x' }, g); });
+    }
+    function render(focus) {
+      if (!G) return;
+      var svg = $('svg', stage);
+      svg.classList.toggle('is-voice', mode === 'voice'); svg.classList.toggle('is-change', mode === 'change');
+      var direct = mode === 'change' && cmp.checked;
+      svg.classList.toggle('is-direct', direct);
+      var on = [];
+      if (mode === 'voice') on = S[cur].on;
+      $$('.wa-n', stage).forEach(function (n) {
+        var id = n.getAttribute('data-n');
+        n.classList.toggle('is-on', on.indexOf(id) > -1);
+        n.classList.toggle('is-pick', pick === id);
+        n.classList.remove('is-new', 'is-upd', 'is-same', 'is-hit');
+      });
+      $$('.wa-tag[data-on]', stage).forEach(function (tg) { tg.removeAttribute('data-on'); });
+      marks(false);
+      if (mode === 'change') {
+        node(SDKID[sdk]).classList.add('is-new'); setTag(SDKID[sdk], 'tag.new', 'new');
+        if (direct) { node('core').classList.add('is-hit'); setTag('core', 'tag.hit', 'hit'); marks(true); }
+        else {
+          OWN[sdk].forEach(function (m) { node(m).classList.add('is-upd'); setTag(m, 'tag.upd', 'upd'); });
+          node('core').classList.add('is-same'); setTag('core', 'tag.same', 'same');
+        }
+        chg.textContent = t(k((direct ? 'chg.dir.' : 'chg.iso.') + sdk));
+      }
+      // wires: lit along the active route
+      var lit = {};
+      if (mode === 'voice') {
+        if (cur === 0 || cur === 4) lit['in'] = 1;
+        S[cur].on.forEach(function (id) { var i = MODS.indexOf(id); if (i > -1) { lit['c' + i] = 1; lit['s' + i] = 1; } });
+      } else OWN[sdk].forEach(function (m) { var i = MODS.indexOf(m); lit['s' + i] = 1; if (direct) lit['c' + i] = 1; });
+      $$('.wa-wire', stage).forEach(function (w) { w.classList.toggle('is-on', !!lit[w.getAttribute('data-w')]); });
+      steps.forEach(function (b, i) { var a = i === cur; b.setAttribute('aria-current', a ? 'step' : 'false'); b.classList.toggle('is-done', i < cur); if (a && focus) b.focus(); });
+      read.textContent = t(k('d' + (cur + 1)));
+      $('.btn__label', playBtn).textContent = t(k(playing ? 'demo.pause' : (cur === S.length - 1 ? 'demo.replay' : 'demo.play')));
+      sdkBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-wa-sdk') === sdk)); });
+      if (pick) showPart(pick, true);
+      start();
+    }
+    // travelling dots: request and response along the active route; in the change view, the change rising from the SDK
+    function routes() {
+      if (mode === 'voice') return S[cur].p.map(function (id) { return { id: id, pp: !S[cur].loop }; });
+      var direct = cmp.checked;
+      return OWN[sdk].map(function (m) { return { id: (direct ? 'x' : 'u') + MODS.indexOf(m), stop: !direct }; });
+    }
+    function tick(now) {
+      raf = 0;
+      var svg = $('svg', stage); if (!svg) return;
+      var dots = $$('.wa-dot', svg), stops = $$('.wa-stop', svg), R = routes(), moving = inView && !RM.matches && (mode === 'change' || playing);
+      var u0 = ((now - t0) % 1600) / 1600;
+      dots.forEach(function (d, i) {
+        var r = R[i % Math.max(1, R.length)], two = i >= R.length;
+        if (!moving || !r || i >= R.length * 2) { d.setAttribute('opacity', '0'); return; }
+        var p = $('[data-p="' + r.id + '"]', svg); if (!p) return;
+        var u = (u0 + (two ? 0.5 : 0)) % 1;
+        if (r.pp) u = u < 0.5 ? u * 2 : 2 - u * 2;                 // out to the SDK and back with the result
+        var pt = p.getPointAtLength(u * p.__L);
+        d.setAttribute('cx', pt.x.toFixed(1)); d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', mode === 'change' ? (1 - u).toFixed(2) : '1');
+        d.classList.toggle('wa-dot--chg', mode === 'change');
+      });
+      // where the change stops: a flash at the layer's SDK edge
+      stops.forEach(function (s, i) {
+        var r = R[i];
+        if (mode !== 'change' || !r || !r.stop) { s.setAttribute('x', -400); return; }
+        var m = MODS.indexOf(OWN[sdk][i]), w = +s.getAttribute('width');
+        if (wide) { s.setAttribute('x', (G.mx[m] - w / 2).toFixed(1)); s.setAttribute('y', G.edge.top - 2); }
+        else { s.setAttribute('x', 30); s.setAttribute('y', G.my[m] - 21); s.setAttribute('width', 166); s.setAttribute('height', 3); }
+        s.setAttribute('opacity', moving ? (0.35 + 0.65 * Math.max(0, Math.sin(u0 * Math.PI))).toFixed(2) : '1');
+      });
+      if (moving) raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+    function go(i, focus) { cur = Math.max(0, Math.min(S.length - 1, i)); render(focus); }
+    function stop() { playing = false; clearInterval(timer); render(); }
+    function play() {
+      if (cur === S.length - 1) cur = 0;
+      playing = true; render();
+      timer = setInterval(function () { if (cur >= S.length - 1) { stop(); return; } go(cur + 1); }, RM.matches ? DWELL * 1.4 : DWELL);
+    }
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m; if (playing) stop();
+      modes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-wa-mode') === m)); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-wa-panel') !== m; });
+      render();
+    }
+    function showPart(id, quiet) {
+      pick = id;
+      parts.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-wa-part') === id)); });
+      $$('.wa-n', stage).forEach(function (n) { n.classList.toggle('is-pick', n.getAttribute('data-n') === id); });
+      info.innerHTML = '';
+      var h = document.createElement('strong'); h.textContent = t(k('n.' + id));
+      var p = document.createElement('span'); p.textContent = t(k('n.' + id + '.d'));
+      info.appendChild(h); info.appendChild(p); info.hidden = false;
+      if (!quiet) return;
+    }
+    playBtn.addEventListener('click', function () { if (playing) stop(); else play(); });
+    prev.addEventListener('click', function () { stop(); go(cur - 1); });
+    next.addEventListener('click', function () { stop(); go(cur + 1); });
+    steps.forEach(function (b, i) {
+      b.addEventListener('click', function () { stop(); go(i); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); go(cur + d, true); });
+    });
+    modes.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-wa-mode')); }); });
+    sdkBtns.forEach(function (b) { b.addEventListener('click', function () { sdk = b.getAttribute('data-wa-sdk'); render(); }); });
+    cmp.addEventListener('change', function () { render(); });
+    parts.forEach(function (b) {
+      b.addEventListener('click', function () { showPart(b.getAttribute('data-wa-part')); });
+      b.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) showPart(b.getAttribute('data-wa-part')); });
+    });
+    build();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        if (inView && !seen && !RM.matches) { seen = true; if (mode === 'voice' && !playing) play(); }
+        if (inView) start();
+      }, { threshold: 0.4 }).observe(stage);
+    } else inView = true;
+    document.addEventListener('ag:lang', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if ((stage.clientWidth >= 620) !== wide) build(); }, 150); });
+  }
+
 
   /* ================= demo: a week on one meter, played back (synthetic; Phase 5) =================
      A made-up week of household use at half-hour resolution with three hand-placed illustrative events. Playback,
@@ -550,5 +810,6 @@
   if (CFG.demo === 'pill-threshold') pillDemo();
   if (CFG.demo === 'pump-sim') pumpSim();
   if (CFG.demo === 'lock-journey') lockJourney();
+  if (CFG.demo === 'wingman-arch') wingmanArch();
   if (CFG.demo === 'arm-angle') armDemo();
 })();

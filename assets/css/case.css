@@ -11,14 +11,16 @@ html:lang(ko) .case-title, html:lang(bn) .case-title { max-width: 26ch; }
 .case-title .pt { letter-spacing: -0.025em; line-height: 1.06; font-weight: 500; }
 .facts4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 30px; margin-top: clamp(28px, 4.5vh, 50px); padding-top: 18px; border-top: 1px solid var(--line); }
 .facts4--n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts4--n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 24px; }
 .facts4 dt { font-size: var(--fs-small); color: var(--ink-3); }
 .facts4 dd { margin-top: 6px; }
 .facts4 .status { color: var(--green); }
 /* 4E: the drawing is 8:5 and is always shown whole ("meet"); the frame is 2:1 on wide screens (spare width is the
    same dark surface) and 8:5 below 900 px, so phones see the full system instead of a cropped middle */
 .case-visual { margin-top: clamp(32px, 5vh, 56px); aspect-ratio: 2 / 1; max-height: 78vh; }
-@media (max-width: 900px) { .facts4, .facts4--n3 { grid-template-columns: 1fr 1fr; } .case-visual { aspect-ratio: 8 / 5; } }
-@media (max-width: 520px) { .facts4, .facts4--n3 { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .facts4--n5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .facts4, .facts4--n3, .facts4--n5 { grid-template-columns: 1fr 1fr; } .case-visual { aspect-ratio: 8 / 5; } }
+@media (max-width: 520px) { .facts4, .facts4--n3, .facts4--n5 { grid-template-columns: 1fr; } }
 
 
 .glance__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
@@ -315,3 +317,61 @@ html:lang(ko) .case-title, html:lang(bn) .case-title { max-width: 26ch; }
 .readbar i { display: block; height: 100%; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 .menu-open .readbar { opacity: 0; }
 @media print { .readbar { display: none; } }
+
+/* ---------------- Phase 5 Wingman: SDK-signature isolation, interactive (conceptual) ---------------- */
+.wa-modes { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.wa-mode { min-height: 36px; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: var(--fs-small); cursor: pointer;
+  transition: background var(--t-base) var(--ease-state), color var(--t-base) var(--ease-state); }
+.wa-mode:hover { color: var(--ink); }
+.wa-mode[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.wa-stage { margin-top: 14px; background: var(--paper); border-radius: 8px; padding: clamp(6px, 1.4vw, 14px); }
+.wa-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+.wa-svg text { fill: var(--ink); stroke: none; }
+.wa-t { font-size: 15px; } .wa-t--big { font-size: 19px; font-weight: 600; }
+.wa-sub { font-size: 12.5px; fill: var(--ink-3) !important; }
+.wa-k { font-size: 12.5px; fill: var(--ink-2) !important; letter-spacing: .02em; } .wa-k--soft { fill: var(--ink-3) !important; font-style: italic; }
+.wa-svg--tall .wa-t { font-size: 13.5px; } .wa-svg--tall .wa-t--big { font-size: 16px; } .wa-svg--tall .wa-sub, .wa-svg--tall .wa-k { font-size: 11.5px; }
+.wa-wire { fill: none; stroke: var(--line-strong); stroke-width: 1.6; transition: stroke var(--t-base), stroke-width var(--t-base); }
+.wa-wire.is-on { stroke: var(--green-2); stroke-width: 2.4; }
+.is-change .wa-wire.is-on { stroke: var(--warn); stroke-dasharray: 5 6; animation: lj-dash .9s linear infinite; }
+.wa-n { cursor: pointer; }
+.wa-n rect, .wa-n circle { fill: var(--paper-2); stroke: var(--line-strong); stroke-width: 1.4; transition: fill var(--t-base) var(--ease-state), stroke var(--t-base) var(--ease-state), opacity var(--t-base); }
+.wa-band > rect { fill: color-mix(in srgb, var(--sky-soft) 45%, transparent); stroke: var(--sky-ink); stroke-dasharray: 7 6; stroke-opacity: .7; }
+.wa-core > rect { fill: color-mix(in srgb, var(--green-soft) 55%, var(--paper)); }
+.wa-sdkn > rect { fill: var(--paper-3); }
+.wa-sock { fill: var(--paper); stroke: var(--sky-ink); stroke-width: 1.6; } .wa-sock--sdk { fill: var(--sky-ink); stroke: none; }
+.wa-wave { fill: none; stroke: var(--ink-2); stroke-width: 1.8; }
+.is-voice .wa-n:not(.is-on):not(.wa-band) { opacity: .55; }
+.wa-n.is-on > rect, .wa-n.is-on > circle { stroke: var(--green-2); stroke-width: 2.2; fill: var(--green-soft); }
+.wa-driver.is-on .wa-wave { stroke: var(--green-2); animation: wa-talk .8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes wa-talk { from { transform: scaleY(.55); } to { transform: scaleY(1.1); } }
+.wa-n.is-pick > rect, .wa-n.is-pick > circle { stroke: var(--ink); stroke-width: 2.4; }
+.wa-dot { fill: var(--green-2); stroke: var(--paper); stroke-width: 2; pointer-events: none; }
+.wa-dot--chg { fill: var(--warn); }
+.wa-stop { fill: var(--sky-ink); pointer-events: none; }
+/* the change view: what changes, what is updated, what stays */
+.wa-n.is-new > rect { stroke: var(--warn); stroke-width: 2.4; fill: color-mix(in srgb, var(--warn) 14%, var(--paper)); }
+.wa-n.is-upd > rect { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 5 4; fill: color-mix(in srgb, var(--warn) 8%, var(--paper)); }
+.wa-n.is-same > rect { stroke: var(--green-2); stroke-width: 2.2; }
+.wa-n.is-hit > rect { stroke: var(--error); stroke-width: 2.4; fill: color-mix(in srgb, var(--error) 8%, var(--paper)); }
+.is-direct .wa-band, .is-direct .wa-sock, .is-direct .wa-mod { opacity: .28; }
+.wa-x { stroke: var(--error); stroke-width: 2.4; fill: none; animation: wa-pop .5s var(--ease-pop) both; transform-box: fill-box; transform-origin: center; }
+@keyframes wa-pop { from { transform: scale(.2); opacity: 0; } }
+.wa-tag { opacity: 0; pointer-events: none; transition: opacity var(--t-base); }
+.wa-tag[data-on] { opacity: 1; }
+.wa-tag rect { stroke: none !important; }
+.wa-tag text { font-size: 11.5px; font-weight: 600; }
+.wa-tag[data-on="new"] rect, .wa-tag[data-on="upd"] rect { fill: var(--warn) !important; } .wa-tag[data-on="new"] text, .wa-tag[data-on="upd"] text { fill: var(--paper) !important; }
+.wa-tag[data-on="same"] rect { fill: var(--green-2) !important; } .wa-tag[data-on="same"] text { fill: var(--paper) !important; }
+.wa-tag[data-on="hit"] rect { fill: var(--error) !important; } .wa-tag[data-on="hit"] text { fill: var(--paper) !important; }
+.wa-panel[hidden] { display: none; }
+.wa-pick { margin-top: 14px; }
+.wa-sdk[aria-pressed="true"] { border-color: var(--warn); color: var(--ink); background: color-mix(in srgb, var(--warn) 12%, var(--paper)); }
+.wa-cmp { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-size: var(--fs-small); color: var(--ink-2); cursor: pointer; min-height: 32px; }
+.wa-cmp input { width: 18px; height: 18px; accent-color: var(--error); margin: 0; }
+.wa-chg { margin-top: 10px; max-width: 70ch; min-height: 3em; }
+.wa-parts { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .wa-svg *, .wa-mode { animation: none !important; transition: none !important; } }
+.wa-path { fill: none; stroke: none; }
+.wa-k--soft { paint-order: stroke; stroke: var(--paper) !important; stroke-width: 5px; stroke-linejoin: round; }
+.is-direct .wa-core .wa-sub { opacity: 0; }

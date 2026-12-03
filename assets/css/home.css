@@ -616,3 +616,11 @@ body.research-page { background: var(--wash-moss); }
   .jr li::before { left: -22px; top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .js-motion [data-reveal="jr"] li, .jr::before { transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* Phase 5 Wingman: the lab entry opens its case study */
+.lab__case { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: var(--fs-small); text-decoration: none; transition: transform var(--t-fast) var(--ease-state), background var(--t-base) var(--ease-state); }
+.lab__case svg { width: 14px; height: 14px; transition: transform var(--t-base) var(--ease-pop); }
+.lab__case:hover svg, .lab__case:focus-visible svg { transform: translate(2px, -2px); }
+.lab__case:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .lab__case, .lab__case svg { transition: none; } }

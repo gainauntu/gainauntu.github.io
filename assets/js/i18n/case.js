@@ -64,5 +64,13 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "lbl.p9.cloud": ["Modem → server", "모뎀 → 서버", "মডেম → সার্ভার"],
   "lbl.p9.gps": ["GPS", "GPS", "GPS"],
   "lbl.p9.nfc": ["NFC", "NFC", "NFC"],
-  "lbl.p9.fw": ["C/RTOS firmware", "C/RTOS 펌웨어", "C/RTOS ফার্মওয়্যার"]
+  "lbl.p9.fw": ["C/RTOS firmware", "C/RTOS 펌웨어", "C/RTOS ফার্মওয়্যার"],
+  "cs.k.type": ["Project type", "프로젝트 유형", "প্রজেক্টের ধরন"],
+  "cs.k.platform": ["Platform", "플랫폼", "প্ল্যাটফর্ম"],
+  "cs.k.share": ["Individual contribution", "개인 기여도", "ব্যক্তিগত অবদান"],
+  "cs.back.lab": ["Engineering Lab", "엔지니어링 랩", "ইঞ্জিনিয়ারিং ল্যাব"],
+  "lbl.p10.driver": ["Driver", "운전자", "চালক"],
+  "lbl.p10.app": ["Wingman · Pleos Connect", "Wingman · Pleos Connect", "Wingman · Pleos Connect"],
+  "lbl.p10.iso": ["SDK isolation", "SDK 격리", "SDK আইসোলেশন"],
+  "lbl.p10.sdks": ["Vehicle · NaviHelper · Gleo", "Vehicle · NaviHelper · Gleo", "Vehicle · NaviHelper · Gleo"]
 });
