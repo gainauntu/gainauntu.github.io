@@ -381,9 +381,132 @@
     AG.observe(root);
   }
 
+  /* ================= Phase 5 refinement: project filters ================= */
+  var pf = $('[data-pf]'), pfLang = function () {};
+  if (pf && list) {
+    var fbtns = $$('.pf__b', pf), ink = $('.pf__ink', pf), live = $('[data-pf-live]', pf);
+    var lis = $$('.project', list);
+    var inCat = function (li, c) { return c === 'all' || (' ' + (li.getAttribute('data-cats') || '') + ' ').indexOf(' ' + c + ' ') > -1; };
+    var counts = function () {
+      fbtns.forEach(function (b) {
+        var n = lis.filter(function (li) { return inCat(li, b.getAttribute('data-cat')); }).length;
+        $('[data-pf-n]', b).textContent = AG.num(n);
+        if (!n) b.setAttribute('data-empty', ''); else b.removeAttribute('data-empty');
+      });
+    };
+    var placeInk = function (instant) {
+      var b = fbtns.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; })[0];
+      if (!b || !ink) return;
+      var lab = $('.pf__l', b);
+      if (instant) ink.classList.add('no-anim');
+      ink.style.width = lab.offsetWidth + 'px';
+      // the bar wraps on narrow screens, so the underline moves down a row as well as across
+      ink.style.transform = 'translate(' + b.offsetLeft + 'px,' + (b.offsetTop + b.offsetHeight - 4) + 'px)';
+      if (instant) { void ink.offsetWidth; ink.classList.remove('no-anim'); }
+    };
+    var filter = function (c, instant) {
+      hide(true);
+      var anim = !instant && !RM.matches && typeof Element.prototype.animate === 'function', shown = 0;
+      lis.forEach(function (li) {
+        var want = inCat(li, c), was = li._want !== false;
+        if (want) shown++;
+        if (want === was && !li._a) return;
+        li._want = want;
+        var fromH = null, fromO = null;
+        if (li._a) { fromH = li.getBoundingClientRect().height; fromO = getComputedStyle(li).opacity; li._a.cancel(); li._a = null; }
+        if (!anim) { li.classList.toggle('is-out', !want); li.classList.toggle('is-moving', false); return; }
+        li.classList.toggle('is-out', false);
+        var full = li.offsetHeight;
+        li.classList.add('is-moving');
+        var a = want
+          ? li.animate([{ height: (fromH == null ? 0 : fromH) + 'px', opacity: fromO == null ? 0 : fromO }, { height: full + 'px', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' })
+          : li.animate([{ height: (fromH == null ? full : fromH) + 'px', opacity: fromO == null ? 1 : fromO }, { height: '0px', opacity: 0 }], { duration: 400, easing: 'cubic-bezier(.65,0,.35,1)' });
+        li._a = a;
+        a.onfinish = function () { if (li._a !== a) return; li._a = null; li.classList.toggle('is-moving', false); li.classList.toggle('is-out', !want); measureRows(); M.remeasure(); };
+      });
+      if (live) live.textContent = t('pf.live', { n: AG.num(shown) });
+      measureRows(); M.remeasure();
+    };
+    fbtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        fbtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        placeInk(false); filter(b.getAttribute('data-cat'), false);
+      });
+      // arrow keys move between fields; Enter or Space chooses one
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var vis = fbtns.filter(function (x) { return !x.hasAttribute('data-empty'); }), k = vis.indexOf(b);
+        var nx = vis[(k + d + vis.length) % vis.length]; if (nx) { e.preventDefault(); nx.focus(); }
+      });
+    });
+    counts(); placeInk(true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInk(true); });
+    M.onMeasure(function () { placeInk(true); });
+    pfLang = function () { counts(); placeInk(true); };
+  }
+
+  /* ================= Phase 5 refinement: Wingman, one voice request (conceptual) ================= */
+  var wg = $('[data-wingman]'), wgLang = function () {};
+  if (wg) {
+    var wsteps = $$('[data-wstep]', wg), wread = $('[data-wread]', wg), wplay = $('[data-wplay]', wg), wstage = $('[data-wstage]', wg);
+    var wnodes = $$('.wg-n', wg), wlinks = $$('.wg-l', wg), wdots = $$('.wg-dot', wg);
+    var WS = [{ n: ['driver', 'app'], l: 1 }, { n: ['app', 'stt'], l: 2 }, { n: ['app', 'llm'], l: 3 }, { n: ['app', 'veh', 'nav'], l: 4 }, { n: ['tts', 'driver'], l: 5 }];
+    var wcur = 0, wplaying = false, wtimer = 0, wraf = 0, wt0 = 0, WDWELL = 2600;
+    // two drawings share the state (wide for desktop, tall for phones); the dot runs in the one on screen
+    var shown = function (el) { var sv = el.closest('svg'); return sv && sv.getBoundingClientRect().width > 0; };
+    var wpath = function () { return wlinks.filter(function (p) { return +p.getAttribute('data-l') === WS[wcur].l && shown(p); })[0]; };
+    var dotLoop = function (now) {
+      var p = wpath(), wdot = $$('.wg-dot', wg).filter(shown)[0]; if (!p || !wdot) return;
+      var len = p.getTotalLength(), u = ((now - wt0) % 1400) / 1400, pt = p.getPointAtLength(u * len);
+      wdot.setAttribute('cx', pt.x.toFixed(1)); wdot.setAttribute('cy', pt.y.toFixed(1));
+      wraf = requestAnimationFrame(dotLoop);
+    };
+    var wrender = function (focus) {
+      var st = WS[wcur];
+      wnodes.forEach(function (n) { n.classList.toggle('is-on', st.n.indexOf(n.getAttribute('data-n')) > -1); });
+      wlinks.forEach(function (p) { p.classList.toggle('is-on', +p.getAttribute('data-l') === st.l); });
+      wsteps.forEach(function (b, i) { b.setAttribute('aria-current', i === wcur ? 'step' : 'false'); if (i === wcur && focus) b.focus(); });
+      wread.textContent = t('wg.d' + (wcur + 1));
+      $('.btn__label', wplay).textContent = t(wplaying ? 'wg.pause' : (wcur === WS.length - 1 ? 'wg.replay' : 'wg.play'));
+      cancelAnimationFrame(wraf);
+      var dotOn = wplaying && !RM.matches;
+      wdots.forEach(function (d) { d.classList.toggle('is-on', dotOn); });
+      if (dotOn) { wt0 = performance.now(); wraf = requestAnimationFrame(dotLoop); }
+    };
+    var wgo = function (i, focus) { wcur = Math.max(0, Math.min(WS.length - 1, i)); wrender(focus); };
+    var wstop = function () { wplaying = false; clearInterval(wtimer); wrender(); };
+    var wstart = function () {
+      if (wcur === WS.length - 1) wcur = 0;
+      wplaying = true; wrender();
+      wtimer = setInterval(function () { if (wcur >= WS.length - 1) { wstop(); return; } wgo(wcur + 1); }, RM.matches ? WDWELL * 1.4 : WDWELL);
+    };
+    wplay.addEventListener('click', function () { if (wplaying) wstop(); else wstart(); });
+    wsteps.forEach(function (b, i) {
+      b.addEventListener('click', function () { wstop(); wgo(i); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); wstop(); wgo(wcur + d, true);
+      });
+    });
+    wrender();
+    if ('IntersectionObserver' in window) {
+      var wseen = false;
+      new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) { cancelAnimationFrame(wraf); return; }
+        if (!wseen && !RM.matches) { wseen = true; wstart(); } else if (wplaying) wrender();
+      }, { threshold: 0.45 }).observe(wstage);
+    }
+    wgLang = function () { wrender(); };
+  }
+
+  /* ================= Phase 5 refinement: CV button press feedback ================= */
+  $$('[data-cv]').forEach(function (a) {
+    a.addEventListener('click', function () { a.classList.toggle('is-got', false); void a.offsetWidth; a.classList.add('is-got'); setTimeout(function () { a.classList.toggle('is-got', false); }, 900); });
+  });
+
   document.addEventListener('ag:lang', function () {
     if (root) { render(); var l2 = $('.tl__list', root); if (l2) l2.classList.add('is-in'); M.remeasure(); }
     if (active > -1) label(active);
-    measureRows();
+    measureRows(); pfLang(); wgLang();
   });
 })();
