@@ -652,6 +652,58 @@
     }
   };
 
+  /* =====================================================================
+     10 · Wingman AI co-driver (personal project). A cockpit view: the road ahead with a navigation route, the steering
+     wheel, the driver's voice, and the centre display running Wingman, with its three layers drawn beside the voice
+     bars (core logic, the SDK isolation line, the platform SDKs). One 12 s loop: the driver speaks, the request
+     passes the isolation line to the SDKs and back, the route is used, the answer is spoken. Conceptual only.
+     ===================================================================== */
+  A.p10 = {
+    rmT: 5.2,
+    svg: function () {
+      var b = '';
+      b += '<path d="M56 44 Q400 12 744 44 L772 292 Q400 262 28 292 Z" ' + s({ o: .16 }) + '/>';
+      b += '<path d="M70 120 H730" ' + s({ o: .14 }) + '/>';
+      b += '<path d="M386 120 L150 292 M414 120 L650 292" ' + s({ o: .5, w: 1.6 }) + '/>';
+      b += '<path data-lane d="M400 126 L400 290" ' + s({ o: .4, w: 2.2 }) + ' stroke-dasharray="10 14"/>';
+      b += '<path data-route d="M440 290 C432 222 414 172 432 142 C452 116 520 116 612 112" ' + s({ c: OK, w: 3 }) + ' stroke-dasharray="14 10"/>';
+      b += '<circle data-pin cx="612" cy="112" r="6" fill="' + OK + '"/><circle data-pinr cx="612" cy="112" r="10" ' + s({ c: OK, w: 1.4 }) + '/>';
+      b += '<path d="M14 322 Q400 280 786 322 L786 500 L14 500 Z" fill="#222B32" ' + s({ o: .3 }) + '/>';
+      b += '<circle cx="206" cy="474" r="112" ' + s({ o: .7, w: 3 }) + '/><circle cx="206" cy="474" r="30" ' + s({ o: .5, w: 2 }) + '/><path d="M96 474 H176 M236 474 H316" ' + s({ o: .5, w: 3 }) + '/>';
+      b += '<g data-say>';
+      for (var r = 0; r < 3; r++) { var R = 16 + r * 13; b += '<path d="M' + f(300 + R * Math.cos(-0.7)) + ' ' + f(388 + R * Math.sin(-0.7)) + ' A' + R + ' ' + R + ' 0 0 1 ' + f(300 + R * Math.cos(0.7)) + ' ' + f(388 + R * Math.sin(0.7)) + '" ' + s({ c: WA, w: 2 }) + '/>'; }
+      b += '</g>';
+      b += '<rect x="396" y="330" width="276" height="150" rx="12" fill="' + NIGHT + '" ' + s({ o: .8, w: 1.6 }) + '/>';
+      for (var i = 0; i < 9; i++) b += '<rect data-bar x="' + (416 + i * 10) + '" y="395" width="5" height="20" rx="2.5" fill="' + WA + '"/>';
+      b += '<rect data-core x="524" y="346" width="132" height="30" rx="5" fill="' + AC + '" fill-opacity=".1" ' + s({ c: AC, o: .9, w: 1.4 }) + '/>';
+      b += '<path data-iso d="M518 392 H662" ' + s({ o: .75, w: 2 }) + ' stroke-dasharray="6 5"/>';
+      for (var j = 0; j < 3; j++) b += '<rect x="' + (524 + j * 47) + '" y="408" width="38" height="28" rx="4" fill="' + WA + '" fill-opacity=".12" ' + s({ c: WA, o: .8, w: 1.3 }) + '/>';
+      for (var p = 0; p < 3; p++) b += '<circle data-pk cx="' + (543 + p * 47) + '" cy="380" r="3.6" fill="' + FG + '"/>';
+      return svg(b);
+    },
+    setup: function (el) {
+      var lane = q(el, '[data-lane]'), route = q(el, '[data-route]'), pin = q(el, '[data-pinr]'), say = q(el, '[data-say]');
+      var bars = qa(el, '[data-bar]'), core = q(el, '[data-core]'), iso = q(el, '[data-iso]'), pk = qa(el, '[data-pk]');
+      return function (T) {
+        var c = T % 12, speak = c < 3, answer = c > 9, work = c >= 3 && c <= 9, nav = c > 6 && c < 9;
+        lane.setAttribute('stroke-dashoffset', f(-(T * 48) % 24));
+        route.setAttribute('stroke-dashoffset', f(-(T * 22) % 24)); route.setAttribute('stroke-opacity', nav ? 1 : .5);
+        var ping = (T * 0.9) % 1; pin.setAttribute('r', f(8 + ping * 12)); pin.setAttribute('stroke-opacity', nav ? f(1 - ping) : 0);
+        say.style.opacity = speak ? f(0.45 + 0.55 * Math.abs(Math.sin(T * 5))) : 0.12;
+        bars.forEach(function (b, i) {
+          var a = speak || answer ? 0.35 + 0.65 * Math.abs(Math.sin(T * 7 + i * 0.9)) : 0.15;
+          var h = 6 + a * 34; b.setAttribute('height', f(h)); b.setAttribute('y', f(405 - h / 2)); b.setAttribute('fill', answer ? OK : WA);
+        });
+        core.setAttribute('fill-opacity', work ? f(0.15 + 0.2 * Math.abs(Math.sin(T * 3))) : .08);
+        iso.setAttribute('stroke-opacity', work ? f(0.55 + 0.45 * Math.abs(Math.sin(T * 4))) : .6);
+        pk.forEach(function (d, i) {
+          var u = ((c - 3) * 0.7 + i / 3) % 1, y = 380 + 42 * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));
+          d.setAttribute('cy', f(y)); d.setAttribute('fill-opacity', work ? 1 : 0);
+        });
+      };
+    }
+  };
+
   /* ---------------- mounting and live control ---------------- */
   var RMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var live = [], subscribed = false;
@@ -665,7 +717,8 @@
     p6: [[112, 72, 'lbl.p6.tank'], [688, 72, 'lbl.p6.tank'], [400, 92, 'lbl.p6.stack'], [120, 336, 'lbl.p6.bus'], [400, 422, 'lbl.p6.inv'], [634, 456, 'lbl.p6.mon']],
     p7: [[92, 222, 'lbl.p7.veh'], [416, 222, 'lbl.p7.stack'], [638, 80, 'lbl.p7.cluster'], [548, 386, 'lbl.p7.host'], [702, 386, 'lbl.p7.checks']],
     p8: [[128, 100, 'lbl.p8.tank'], [300, 338, 'lbl.p8.sensors'], [380, 252, 'lbl.p8.pump'], [476, 488, 'lbl.p8.recharge'], [584, 488, 'lbl.p8.pi'], [655, 62, 'lbl.p8.ui'], [716, 296, 'lbl.p8.db']],
-    p9: [[86, 62, 'lbl.p9.phone'], [232, 226, 'lbl.p9.lock'], [400, 44, 'lbl.p9.gps'], [690, 66, 'lbl.p9.cloud'], [132, 238, 'lbl.p9.nfc'], [244, 498, 'lbl.p9.fw']]
+    p9: [[86, 62, 'lbl.p9.phone'], [232, 226, 'lbl.p9.lock'], [400, 44, 'lbl.p9.gps'], [690, 66, 'lbl.p9.cloud'], [132, 238, 'lbl.p9.nfc'], [244, 498, 'lbl.p9.fw']],
+    p10: [[206, 340, 'lbl.p10.driver'], [534, 318, 'lbl.p10.app'], [726, 396, 'lbl.p10.iso'], [534, 466, 'lbl.p10.sdks']]
   };
   function labels(el) {
     var key = el.getAttribute('data-art'), svgEl = el.querySelector('svg'), L = LABELS[key];

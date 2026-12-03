@@ -238,7 +238,7 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "m4.o": ["Approtec Inc. · 2023–2024 · Gangnam-gu, Seoul", "Approtec · 2023–2024 · 서울 강남구", "Approtec Inc. · ২০২৩–২০২৪ · গাংনাম-গু, সিউল"],
   "m4.d": ["Maintained the kiosk and IoT sensor software of smart bus shelters deployed in Gangnam-gu, Seoul. The shelters are in everyday public service.", "서울 강남구에 설치된 스마트 버스 쉼터의 키오스크 및 IoT 센서 소프트웨어를 유지보수했습니다. 이 쉼터들은 현재 시민들이 일상적으로 이용하고 있습니다.", "সিউলের গাংনাম-গুতে স্থাপিত স্মার্ট বাস শেল্টারের কিয়স্ক ও IoT সেন্সর সফটওয়্যার রক্ষণাবেক্ষণ করেছি। শেল্টারগুলো প্রতিদিন সাধারণ মানুষ ব্যবহার করছেন।"],
   "m5.t": ["Wingman AI co-driver for Hyundai Pleos Connect", "현대 Pleos Connect용 AI 코드라이버 앱 Wingman", "Hyundai Pleos Connect-এর জন্য Wingman AI কো-ড্রাইভার"],
-  "m5.o": ["Personal project", "개인 프로젝트", "ব্যক্তিগত প্রজেক্ট"],
+  "m5.o": ["Independent personal project", "독립 개인 프로젝트", "স্বাধীন ব্যক্তিগত প্রজেক্ট"],
   "m5.d": ["Android app for Hyundai's Pleos Connect platform, integrating the Vehicle, NaviHelper and Gleo (speech-to-text, text-to-speech and LLM) SDKs.", "현대자동차 Pleos Connect 플랫폼용 Android 앱으로, Vehicle·NaviHelper·Gleo(STT/TTS/LLM) SDK를 연동했습니다.", "Hyundai-এর Pleos Connect প্ল্যাটফর্মের জন্য Android অ্যাপ, যেখানে Vehicle, NaviHelper ও Gleo (স্পিচ-টু-টেক্সট, টেক্সট-টু-স্পিচ ও LLM) SDK যুক্ত করা হয়েছে।"],
   "act.k": ["Leadership & activities", "리더십 및 대외 활동", "নেতৃত্ব ও কার্যক্রম"],
   "act.t": ["COVID-19 Isolation Care Center: student management", "코로나19 격리 시설 학생 관리", "কোভিড-১৯ আইসোলেশন কেয়ার সেন্টার: শিক্ষার্থী ব্যবস্থাপনা"],
@@ -319,5 +319,7 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "jr.4.y": ["2021 – now", "2021 – 현재", "২০২১ – বর্তমান"],
   "jr.4.t": ["Autonomous vessels, embedded and industrial systems, automotive software", "자율운항 선박, 임베디드·산업 시스템, 자동차 소프트웨어", "স্বয়ংক্রিয় নৌযান, এমবেডেড ও শিল্প সিস্টেম, অটোমোটিভ সফটওয়্যার"],
   "jr.5.y": ["2027", "2027", "২০২৭"],
-  "jr.5.t": ["M.S. in AI Applications Engineering, Sungkyunkwan University", "성균관대학교 AI응용공학 석사", "সুংকিউনকোয়ান বিশ্ববিদ্যালয়ে AI অ্যাপ্লিকেশনস ইঞ্জিনিয়ারিংয়ে স্নাতকোত্তর"]
+  "jr.5.t": ["M.S. in AI Applications Engineering, Sungkyunkwan University", "성균관대학교 AI응용공학 석사", "সুংকিউনকোয়ান বিশ্ববিদ্যালয়ে AI অ্যাপ্লিকেশনস ইঞ্জিনিয়ারিংয়ে স্নাতকোত্তর"],
+  "lab.case": ["Read the case study", "케이스 스터디 보기", "কেস স্টাডি পড়ুন"],
+  "lab.w.per": ["May–June 2026", "2026년 5월–6월", "মে–জুন ২০২৬"]
 });

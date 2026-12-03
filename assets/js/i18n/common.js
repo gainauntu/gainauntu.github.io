@@ -65,5 +65,6 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "p8.title": ["Automated Water Intake & Pump Control System", "자동 취수 및 펌프 제어 시스템", "স্বয়ংক্রিয় পানি গ্রহণ ও পাম্প নিয়ন্ত্রণ ব্যবস্থা"],
   "p9.title": ["Shared-Bicycle Lock Firmware", "공유자전거 잠금장치 펌웨어", "শেয়ার্ড সাইকেলের লক ফার্মওয়্যার"],
   "nav.lab": ["Lab", "랩", "ল্যাব"],
-  "a11y.readProgress": ["Reading progress", "읽은 분량", "পড়ার অগ্রগতি"]
+  "a11y.readProgress": ["Reading progress", "읽은 분량", "পড়ার অগ্রগতি"],
+  "p10.title": ["Wingman AI Co-driver", "Wingman AI 코드라이버", "Wingman AI কো-ড্রাইভার"]
 });
