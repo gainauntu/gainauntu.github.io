@@ -399,5 +399,24 @@
   /* ---------------- go ---------------- */
   apply();
   observe(document);
-  document.addEventListener('DOMContentLoaded', function () { initFab(); initNav(); });
+  /* ---------------- reading progress on case studies: a top-edge hairline on the shared ticker (Phase 5 refinement) ---------------- */
+  function initReadbar() {
+    var rb = $('[data-readbar]'), M = window.AG.motion;
+    if (!rb || !M) return;
+    var fill = rb.firstElementChild, end = 1, last = -1, on = false;
+    // the case study counts as read when the contact band reaches the lower part of the screen
+    var measure = function () {
+      var cb = $('.contact-band'), top = cb ? cb.getBoundingClientRect().top + window.scrollY : M.S.docH;
+      end = Math.max(1, Math.min(M.S.max || 1, top - M.S.vh * 0.6));
+    };
+    measure(); M.onMeasure(measure);
+    M.add(function () {
+      var y = M.S.y, p = Math.round(Math.max(0, Math.min(1, y / end)) * 1000) / 1000, show = y > 24;
+      if (p !== last) { last = p; fill.style.transform = 'scaleX(' + p + ')'; }
+      if (show !== on) { on = show; rb.classList.toggle('is-on', show); }
+      return false;
+    });
+    window.addEventListener('scroll', function () { M.wake(); }, { passive: true });
+  }
+  document.addEventListener('DOMContentLoaded', function () { initFab(); initNav(); initReadbar(); });
 })();
