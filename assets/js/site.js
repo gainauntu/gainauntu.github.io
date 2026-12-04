@@ -292,10 +292,12 @@
      tab: a sessionStorage flag set on the first load suppressed every refresh). Decided before first
      paint by the head script: reload or external arrival = full, deep link (#section) = one word,
      in-site link, back/forward, "Skip intro" in this tab or reduced motion = none.
-     Full (welcome refinement): all fifteen greetings, strictly one after another and progressively faster
-     (a 240 ms slot easing down to about 110 ms), the visitor's own site language last with a short hold before
-     the curtain lifts. Overlay gone about 3.5 s after DOMContentLoaded (about 1.0 s for the one-word deep-link
-     version). The site itself still offers only English, Korean and Bengali.
+     Full: all fifteen greetings, the visitor's own site language last. With WebGL they are one liquid of
+     particles that flows out of the amber dot and reshapes itself from word to word (assets/js/intro-morph.js,
+     loaded only for this); the curtain lifts about 6.0 s after it starts (overlay gone at about 7 s). Without WebGL, or on a device too
+     slow for it, the words rise one after another as before (a 240 ms slot easing down to about 110 ms,
+     overlay gone about 3.5 s after DOMContentLoaded). The deep-link version is one word, gone in about 1.0 s.
+     The site itself still offers only English, Korean and Bengali.
      Any key, click, wheel or touch fast-forwards it; Skip also keeps it off for this tab. */
   // display order; en, ko and bn come from the HTML, the visitor's own one moves to the end
   var GREET = [['en'], ['ko'], ['bn'], ['ja', 'こんにちは'], ['zh', '你好'], ['es', 'Hola'], ['fr', 'Bonjour'], ['de', 'Hallo'], ['it', 'Ciao'],
@@ -309,11 +311,12 @@
     root.classList.add('hero-ready');
   }
   window.AG.startHero = startHero;
-  var intro = $('div.intro'), skipBtn = $('[data-intro-skip]');
+  var intro = $('div.intro'), skipBtn = $('[data-intro-skip]'), morph = null;
   function dropIntro() {
+    if (morph) { morph.stop(); morph = null; }   // releases the GPU context and the canvas
     if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
     if (skipBtn && skipBtn.parentNode) skipBtn.parentNode.removeChild(skipBtn);
-    root.classList.remove('ag-intro', 'ag-intro--full', 'ag-intro--short', 'ag-intro-out');
+    root.classList.remove('ag-intro', 'ag-intro--full', 'ag-intro--short', 'ag-intro-out', 'ag-intro-gl');
   }
   if (intro && root.classList.contains('ag-intro')) {
     var full = root.classList.contains('ag-intro--full');
@@ -362,13 +365,29 @@
         later(function () { w.classList.add('is-gone'); play(i + 1); }, exit);
       }, enter + hold);
     }
+    var mark = function (i) { seq.forEach(function (w, j) { w.classList.toggle('is-cur', j === i); }); };
+    var liquid = function () {
+      if (!full || !window.AG_MORPH) return false;
+      try {
+        morph = window.AG_MORPH.start({ intro: intro, line: $('.intro__line', intro), mask: mask, dot: $('.intro__dot', intro), words: seq,
+          onWord: mark, onDone: function () { finish(false); },
+          onFail: function (i) { morph = null; if (!done) later(function () { play(i); }, 20); } });
+      } catch (e) { morph = null; intro.classList.remove('is-glw'); }
+      if (morph) root.classList.add('ag-intro-gl');   // the CSS failsafe allows for the longer sequence
+      return !!morph;
+    };
     var go = function () {
       intro.classList.add('is-run');
-      // give the greeting fonts a moment (they are tiny subsets), never more than 150 ms
+      // give the greeting fonts a moment (they are tiny subsets), never more than 150 ms; the full play also
+      // waits for the liquid-morph script (preloaded by the head script) up to 600 ms, else the words rise as before
       var wait = [];
       if (document.fonts && document.fonts.load) seq.forEach(function (w) { wait.push(document.fonts.load('500 40px ' + getComputedStyle(w).fontFamily, w.textContent)); });
-      var started = false, start = function () { if (!started) { started = true; later(function () { play(0); }, 20); } };
-      Promise.all(wait).then(start, start); setTimeout(start, 150);
+      if (full && !window.AG_MORPH) {
+        var me = $('script[src*="assets/js/site.js"]');
+        if (me) wait.push(new Promise(function (res) { var s = document.createElement('script'); s.src = me.src.replace(/site\.js(\?.*)?$/, 'intro-morph.js'); s.onload = s.onerror = res; document.head.appendChild(s); }));
+      }
+      var started = false, start = function () { if (!started && !done) { started = true; if (!liquid()) later(function () { play(0); }, 20); } };
+      Promise.all(wait).then(start, start); setTimeout(start, full ? 600 : 150);
     };
     var onHide = function () { finish(false); dropIntro(); };
     window.addEventListener('pagehide', onHide);
