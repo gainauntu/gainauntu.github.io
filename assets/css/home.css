@@ -251,7 +251,13 @@ body.home { background: var(--paper) linear-gradient(to bottom, var(--wash-sky) 
 .uresearch__d { color: var(--ink-2); max-width: 64ch; }
 .uresearch--act { margin-top: 14px; }
 .uresearch--act .uresearch__k { color: var(--green); }
-.edu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.edu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+/* certifications & licenses: a quiet label and two entries, name over kind; they stack on narrow screens */
+.creds__k { font-size: var(--fs-small); font-weight: 500; color: var(--sky-ink); }
+.creds__list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 36px; }
+.creds__list li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--line); }
+.creds__n { font-size: var(--fs-small); color: var(--ink); word-break: keep-all; }   /* Korean wraps only between words */
+.creds__t { font-size: var(--fs-small); color: var(--ink-3); }
 @media (max-width: 760px) {
   .edu__grid { grid-template-columns: 1fr; }
   .degree, .degree + .degree { padding: 22px 0; border-left: 0; }
