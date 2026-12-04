@@ -14,6 +14,9 @@ div.intro:not(.is-run), html.ag-intro:not(.js-ok) .intro-skip { animation: fs-hi
 /* last-resort failsafe even if a script fails mid-greeting: the overlay can never stay up longer than 4.6 s */
 html.ag-intro div.intro.is-run:not(.is-out), html.ag-intro .intro-skip { animation: fs-hide 1ms 4.6s forwards; }
 html.ag-intro:not(.ag-intro-out) main { animation: fs-show .4s 4.6s forwards; }
+/* the liquid greeting plays longer (curtain at about 6.0-6.6 s): its failsafe waits until 8.6 s */
+html.ag-intro.ag-intro-gl div.intro.is-run:not(.is-out), html.ag-intro.ag-intro-gl .intro-skip { animation-delay: 8.6s; }
+html.ag-intro.ag-intro-gl:not(.ag-intro-out) main { animation-delay: 8.6s; }
 html.ag-intro:not(.js-ok) main { animation: fs-show .6s 2.4s forwards; }
 @keyframes fs-hide { to { visibility: hidden; opacity: 0; } }
 
@@ -43,6 +46,9 @@ html.ag-intro div.intro {
 .intro__w.is-on { transform: none; visibility: visible; transition: transform 170ms cubic-bezier(.2, .8, .2, 1); }
 .intro__w.is-off { transform: translate3d(0, -115%, 0); visibility: visible; transition: transform 130ms cubic-bezier(.6, 0, .9, .4); }
 .intro__w.is-gone { visibility: hidden; }
+/* liquid greeting: the words stay laid out (they size the slot and give the canvas its fonts) but are drawn by WebGL */
+.intro.is-glw .intro__w { transform: none; visibility: hidden; transition: none; }
+.intro__gl { position: absolute; pointer-events: none; }
 .intro__w[lang="ko"] { font-family: "Pretendard Variable", Pretendard, sans-serif; font-weight: 600; letter-spacing: -0.01em; }
 .intro__w[lang="bn"] { font-family: "Noto Sans Bengali", sans-serif; letter-spacing: 0; }
 .intro__w[lang="zh"] { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; letter-spacing: 0; }
