@@ -11,9 +11,9 @@ html.js-motion:not(.js-ok) [data-reveal],
 html.js-motion:not(.js-ok) [data-reveal] .photo__frame { animation: fs-show .6s 2.4s forwards; }
 @keyframes fs-show { to { opacity: 1; transform: none; clip-path: none; } }
 div.intro:not(.is-run), html.ag-intro:not(.js-ok) .intro-skip { animation: fs-hide 1ms 2.6s forwards; }
-/* 4F: last-resort failsafe even if a script fails mid-greeting: the overlay can never stay up longer than 3.5 s */
-html.ag-intro div.intro.is-run:not(.is-out), html.ag-intro .intro-skip { animation: fs-hide 1ms 3.5s forwards; }
-html.ag-intro:not(.ag-intro-out) main { animation: fs-show .4s 3.5s forwards; }
+/* last-resort failsafe even if a script fails mid-greeting: the overlay can never stay up longer than 4.6 s */
+html.ag-intro div.intro.is-run:not(.is-out), html.ag-intro .intro-skip { animation: fs-hide 1ms 4.6s forwards; }
+html.ag-intro:not(.ag-intro-out) main { animation: fs-show .4s 4.6s forwards; }
 html.ag-intro:not(.js-ok) main { animation: fs-show .6s 2.4s forwards; }
 @keyframes fs-hide { to { visibility: hidden; opacity: 0; } }
 
@@ -39,7 +39,7 @@ html.ag-intro div.intro {
 .intro.is-run .intro__dot { transform: scale(1); }
 .intro__mask { display: grid; overflow: hidden; padding: .16em .08em .24em; margin: -.16em -.08em -.24em; }
 /* 4F: one word at a time. Waiting words are hidden; a word that has left is hidden again, so no two can share a frame */
-.intro__w { grid-area: 1 / 1; white-space: nowrap; transform: translate3d(0, 115%, 0); visibility: hidden; }
+.intro__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; transform: translate3d(0, 115%, 0); visibility: hidden; }
 .intro__w.is-on { transform: none; visibility: visible; transition: transform 170ms cubic-bezier(.2, .8, .2, 1); }
 .intro__w.is-off { transform: translate3d(0, -115%, 0); visibility: visible; transition: transform 130ms cubic-bezier(.6, 0, .9, .4); }
 .intro__w.is-gone { visibility: hidden; }
@@ -49,6 +49,10 @@ html.ag-intro div.intro {
 .intro__w[lang="ja"] { font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif; letter-spacing: 0; }
 .intro__w[lang="ar"] { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; letter-spacing: 0; }
 .intro__w[lang="hi"] { font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: 0; }
+.intro__w[lang="th"] { font-family: "Noto Sans Thai", "Leelawadee UI", Thonburi, sans-serif; letter-spacing: 0; }
+/* Schibsted Grotesk has no Cyrillic: the greeting uses a matching Noto Sans subset instead of a random system face */
+.intro__w[lang="ru"] { font-family: "Noto Sans", "Segoe UI", Roboto, sans-serif; letter-spacing: -0.01em; }
+.intro__w[lang="ar"], .intro__w[lang="hi"], .intro__w[lang="th"], .intro__w[lang="bn"] { line-height: 1.5; }
 .intro__curve {
   position: absolute; left: -10%; right: -10%; top: calc(100% - 1px); height: 16vh; background: var(--night);
   border-radius: 0 0 50% 50% / 0 0 100% 100%; transform: scaleY(0); transform-origin: top;

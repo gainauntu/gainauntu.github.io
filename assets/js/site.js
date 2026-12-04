@@ -292,11 +292,14 @@
      tab: a sessionStorage flag set on the first load suppressed every refresh). Decided before first
      paint by the head script: reload or external arrival = full, deep link (#section) = one word,
      in-site link, back/forward, "Skip intro" in this tab or reduced motion = none.
-     Full (4F): three words, played strictly one after another (enter 170 ms, hold 150 ms, leave 130 ms):
-     one of eight extra greetings, one other site language, the visitor's own language last. Overlay gone
-     about 1.8-1.9 s after DOMContentLoaded (about 1.0 s for the one-word deep-link version).
+     Full (welcome refinement): all fifteen greetings, strictly one after another and progressively faster
+     (a 240 ms slot easing down to about 110 ms), the visitor's own site language last with a short hold before
+     the curtain lifts. Overlay gone about 3.5 s after DOMContentLoaded (about 1.0 s for the one-word deep-link
+     version). The site itself still offers only English, Korean and Bengali.
      Any key, click, wheel or touch fast-forwards it; Skip also keeps it off for this tab. */
-  var EXTRA = [['zh', '你好'], ['ja', 'こんにちは'], ['es', 'Hola'], ['fr', 'Bonjour'], ['ar', 'مرحباً'], ['hi', 'नमस्ते'], ['de', 'Hallo'], ['pt', 'Olá']];
+  // display order; en, ko and bn come from the HTML, the visitor's own one moves to the end
+  var GREET = [['en'], ['ko'], ['bn'], ['ja', 'こんにちは'], ['zh', '你好'], ['es', 'Hola'], ['fr', 'Bonjour'], ['de', 'Hallo'], ['it', 'Ciao'],
+               ['pt', 'Olá'], ['ar', 'مرحبا'], ['hi', 'नमस्ते'], ['ru', 'Привет'], ['th', 'สวัสดี'], ['vi', 'Xin chào']];
   var heroStarted = false;
   function startHero() {
     if (heroStarted) return;
@@ -315,26 +318,25 @@
   if (intro && root.classList.contains('ag-intro')) {
     var full = root.classList.contains('ag-intro--full');
     var mask = $('.intro__mask', intro);
-    var n = 0;
-    try { n = (+localStorage.getItem('ag-intro-n') || 0); if (full) localStorage.setItem('ag-intro-n', String(n + 1)); } catch (e) {}
     var core = $$('.intro__w', intro);
     var mine = core.filter(function (w) { return w.lang === lang; })[0] || core[0];
-    var others = core.filter(function (w) { return w !== mine; });
     var seq = [mine];
     if (full) {
-      // Phase 4F: three readable words. One of the eight extra greetings (all eight over eight visits), one of the
-      // other two site languages (alternating, so English, Korean and Bengali all keep appearing), the visitor's last.
-      var g = EXTRA[n % EXTRA.length];
-      var ex = document.createElement('span'); ex.className = 'intro__w'; ex.lang = g[0]; ex.textContent = g[1];
-      if (g[0] === 'ar') ex.dir = 'rtl';
-      mask.appendChild(ex);
-      seq = [ex, others[n % 2], mine];
+      // every word sits in the same grid cell from the start, so the cell is as wide and tall as the largest one
+      // and nothing moves when a short word follows a long one
+      seq = GREET.map(function (g) {
+        var w = core.filter(function (c) { return c.lang === g[0]; })[0];
+        if (!w) { w = document.createElement('span'); w.className = 'intro__w'; w.lang = g[0]; w.textContent = g[1]; if (g[0] === 'ar') w.dir = 'rtl'; mask.appendChild(w); }
+        return w;
+      }).filter(function (w) { return w !== mine; });
+      seq.push(mine);
     }
     core.forEach(function (w) { if (seq.indexOf(w) < 0) mask.removeChild(w); });
-    // Strictly sequential: a word enters, holds, leaves, and only when it has left does the next one enter.
-    // The mask shows one slot, so at most one word is legible in any frame (4E overlapped them: 270-290 ms steps
-    // against 520 ms entrances and 380 ms exits in the same grid cell).
-    var ENTER = 170, HOLD = 150, EXIT = 130, LAST = 190;
+    // Strictly sequential: a word enters, holds, leaves, and only when it has left does the next one enter, so at
+    // most one word is legible in any frame. Each slot is shorter than the one before (240 ms easing to about 110 ms);
+    // enter, hold and leave keep their proportions, and the last word gets a calm entrance and hold.
+    var SLOT0 = 240, SLOT1 = 110, LAST_IN = 220, LAST = 440;
+    var slot = function (i) { var k = seq.length > 2 ? i / (seq.length - 2) : 0; return SLOT0 - (SLOT0 - SLOT1) * Math.pow(k, 0.8); };
     var timers = [], done = false;
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     var finish = function (skip) {
@@ -349,13 +351,16 @@
     };
     function play(i) {
       if (done) return;
-      var w = seq[i];
+      var w = seq[i], last = i === seq.length - 1;
+      var s = last ? 0 : slot(i), enter = last ? LAST_IN : Math.round(s * 0.45), hold = Math.round(s * 0.3), exit = Math.round(s * 0.25);
+      w.style.transitionDuration = enter + 'ms';
       w.classList.add('is-on');
-      if (i === seq.length - 1) { later(function () { finish(false); }, ENTER + LAST); return; }
+      if (last) { later(function () { finish(false); }, LAST_IN + LAST); return; }
       later(function () {
+        w.style.transitionDuration = exit + 'ms';
         w.classList.remove('is-on'); w.classList.add('is-off');
-        later(function () { w.classList.add('is-gone'); play(i + 1); }, EXIT);
-      }, ENTER + HOLD);
+        later(function () { w.classList.add('is-gone'); play(i + 1); }, exit);
+      }, enter + hold);
     }
     var go = function () {
       intro.classList.add('is-run');
