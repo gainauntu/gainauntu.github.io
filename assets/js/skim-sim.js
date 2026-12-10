@@ -220,11 +220,20 @@
         break;
       }
       case 'ready': if (S.mt > 1.0) { S.docked = false; S.ud = { x0: S.x }; to('undock'); } break;
-      case 'undock': {                               // reverse out on the centreline, open the barriers, rejoin the lanes
-        var u2 = clamp(S.mt / 2.6, 0, 1);
-        S.x = S.ud.x0 - 110 * sm(u2); S.v = -1; drain = DRAIN_MOVE;
-        if (S.mt > 1.4) S.bar = Math.min(1, S.bar + DT / 1.6);
-        if (u2 >= 1) { S.tag = false; S.aligned = false; S.v = 12; S.wp = nearestWp(S.x - 160, CY, 0); S.after = 1; to('clean'); }
+      case 'undock': {
+        // reverse out on the centreline with the barriers folded, turn on a small arc to face the pool, and only then
+        // open the barriers (open barriers would sweep across the berth rails), then rejoin the nearest lane
+        drain = DRAIN_MOVE;
+        if (!S.ud.turn) {
+          var u2 = clamp(S.mt / 2.6, 0, 1);
+          S.x = S.ud.x0 - 110 * sm(u2); S.v = -1;
+          if (u2 >= 1) { S.ud.turn = true; S.ud.t0 = S.mt; S.ud.x1 = S.x; S.ud.th0 = S.th; }
+        } else {
+          var u3 = clamp((S.mt - S.ud.t0) / 2.6, 0, 1), e3 = sm(u3);
+          S.th = S.ud.th0 + Math.PI * e3; S.x = S.ud.x1 - 46 * e3; S.y = CY + 34 * Math.sin(Math.PI * e3); S.v = 18;
+          if (u3 > 0.62) S.bar = Math.min(1, S.bar + DT / 1.2);
+          if (u3 >= 1) { S.tag = false; S.aligned = false; S.v = 22; S.wp = nearestWp(LANES[LANES.length - 1], S.y, 0); S.after = 1; to('clean'); }
+        }
         break;
       }
     }

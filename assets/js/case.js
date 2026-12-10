@@ -13,6 +13,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var SLUG = CFG.slug, D = CFG.diagram;
   function key(k) { return SLUG + '.' + k; }
+  function has(d) { return CFG.demo === d || (Array.isArray(CFG.demo) && CFG.demo.indexOf(d) > -1); }   // one demo or several
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -70,7 +71,7 @@
       var a = L.nodes[lk[0]], b = L.nodes[lk[1]]; if (!a || !b) return;
       var d, head;
       if (wide) {
-        var ax = a.x + a.w / 2, bx = b.x + b.w / 2;
+        var ax = a.x + a.w / 2, bx = lk[2] === 'r' ? b.x + b.w - 28 : b.x + b.w / 2;   // 'r': land on the right of the target, clear of its lane title
         if (b.y > a.y) { var my = a.y + a.h + (b.y - a.y - a.h) / 2; d = 'M' + ax + ' ' + (a.y + a.h) + ' V' + my + ' H' + bx + ' V' + (b.y - 6); head = [bx, b.y - 2, 'd']; }
         else { var my2 = b.y + b.h + (a.y - b.y - b.h) / 2; d = 'M' + ax + ' ' + a.y + ' V' + my2 + ' H' + bx + ' V' + (b.y + b.h + 6); head = [bx, b.y + b.h + 2, 'u']; }
       } else {
@@ -259,20 +260,53 @@
     var k = function (x) { return 'bike-lock.' + x; };
     var stage = $('[data-stage]', box), read = $('[data-state]', box), steps = $$('[data-step]', box), nodes = $$('[data-node]', box), info = $('[data-node-info]', box);
     var playBtn = $('[data-j-play]', box), prev = $('[data-j-prev]', box), next = $('[data-j-next]', box), rows = $$('[data-k]', box);
-    var BASE = { lock: 'locked', mcu: 'asleep', ble: 'idle', gps: 'idle', modem: 'idle', battery: 'ok', temp: 'ok', hum: 'ok', tilt: 'upright', state: 'saved', wdt: 'watch' };
-    var S = [
-      { on: ['lock', 'mcu'], lines: [], set: {} },
-      { on: ['mcu'], lines: [], set: { mcu: 'awake' } },
-      { on: ['nfc', 'mcu'], lines: ['nfc'], set: { mcu: 'awake' } },
-      { on: ['phone'], lines: [], set: { mcu: 'awake' } },
-      { on: ['phone', 'ble', 'mcu'], lines: ['ble'], set: { mcu: 'awake', ble: 'linked' } },
-      { on: ['phone', 'ble', 'mcu', 'lock'], lines: ['ble'], set: { mcu: 'awake', ble: 'linked' }, pulse: true },
-      { on: ['lock', 'store'], lines: [], set: { mcu: 'awake', ble: 'linked', lock: 'unlocked', state: 'saved' }, open: true },
-      { on: ['gps', 'sensors'], lines: ['gps'], set: { mcu: 'awake', lock: 'unlocked', gps: 'fix', tilt: 'moving', state: 'ready' }, open: true, ride: true },
-      { on: ['lock', 'store'], lines: [], set: { mcu: 'awake', lock: 'locked', state: 'saved' } },
-      { on: ['modem', 'gps', 'sensors'], lines: ['modem'], set: { mcu: 'awake', modem: 'sending', gps: 'fix' } },
-      { on: ['mcu'], lines: [], set: {} }
+    var BASE = { lock: 'locked', mcu: 'asleep', ble: 'idle', gps: 'idle', beacon: 'idle', park: 'na', modem: 'idle', battery: 'ok', temp: 'ok', hum: 'ok', tilt: 'upright', state: 'saved', wdt: 'watch' };
+    // the ride up to the return, then one of two returns: inside a parking area, or outside it first (the system
+    // indicates that the bicycle should be moved in; what the lock or the rental would do outside is not shown)
+    var RIDE = { mcu: 'awake', lock: 'unlocked', gps: 'fix', tilt: 'moving', state: 'ready' };
+    function ext(o, p) { var r = {}, q; for (q in o) r[q] = o[q]; for (q in p) r[q] = p[q]; return r; }
+    var HEAD = [
+      { id: 's1', on: ['lock', 'mcu'], lines: [], set: {}, map: 'start' },
+      { id: 's2', on: ['mcu'], lines: [], set: { mcu: 'awake' }, map: 'start' },
+      { id: 's3', on: ['nfc', 'mcu'], lines: ['nfc'], set: { mcu: 'awake' }, map: 'start' },
+      { id: 's4', on: ['phone'], lines: [], set: { mcu: 'awake' }, map: 'start' },
+      { id: 's5', on: ['phone', 'ble', 'mcu'], lines: ['ble'], set: { mcu: 'awake', ble: 'linked' }, map: 'start' },
+      { id: 's6', on: ['phone', 'ble', 'mcu', 'lock'], lines: ['ble'], set: { mcu: 'awake', ble: 'linked' }, pulse: true, map: 'start' },
+      { id: 's7', on: ['lock', 'store'], lines: [], set: { mcu: 'awake', ble: 'linked', lock: 'unlocked', state: 'saved' }, open: true, map: 'start' },
+      { id: 's8', on: ['gps', 'sensors'], lines: ['gps'], set: RIDE, open: true, ride: true, map: 'ride' },
+      { id: 'sA', on: ['beacon', 'mcu'], lines: ['beacon'], set: ext(RIDE, { beacon: 'scan', park: 'check' }), open: true, ride: true, map: 'approach' }
     ];
+    var INSIDE = { id: 'sB', on: ['beacon', 'mcu'], lines: ['beacon'], set: ext(RIDE, { tilt: 'upright', beacon: 'found', park: 'authorized' }), open: true, map: 'inside' };
+    var TAIL = [
+      { id: 's9', on: ['lock', 'store'], lines: [], set: { mcu: 'awake', lock: 'locked', state: 'saved', beacon: 'found', park: 'authorized' }, map: 'parked' },
+      { id: 's10', on: ['modem', 'gps', 'sensors'], lines: ['modem'], set: { mcu: 'awake', modem: 'sending', gps: 'fix', park: 'authorized' }, map: 'parked' },
+      { id: 's11', on: ['mcu'], lines: [], set: { park: 'authorized' }, map: 'parked' }
+    ];
+    var ROUTES = {
+      'in': HEAD.concat([INSIDE], TAIL),
+      out: HEAD.concat([{ id: 'sC', on: ['beacon', 'mcu'], lines: ['beacon'], set: ext(RIDE, { tilt: 'upright', beacon: 'none', park: 'outside' }), open: true, map: 'outside' },
+        ext(INSIDE, { id: 'sD', map: 'moved' })], TAIL)
+    };
+    var ret = 'in', S = ROUTES[ret];
+    var stepBar = $('.lj-steps', box), retBtns = $$('[data-ret]', box);
+    // phones: during the parking steps the stage eases in on the lock and the map, so the beacons stay legible
+    var svgEl = $('svg', stage), vb = [0, 0, 1000, 500], vbT = null, vbRaf = 0;
+    function zoom(on) {
+      var to = on ? [430, 150, 570, 350] : [0, 0, 1000, 500];
+      if (vbT && to.join() === vbT.join()) return; vbT = to;
+      var from = vb.slice(), t0 = 0; cancelAnimationFrame(vbRaf);
+      if (RM.matches) { vb = to; svgEl.setAttribute('viewBox', vb.join(' ')); return; }
+      var stepZ = function (now) {
+        if (!t0) t0 = now; var k = Math.min(1, (now - t0) / 500), e = k * k * (3 - 2 * k);
+        vb = from.map(function (v, i) { return Math.round((v + (to[i] - v) * e) * 10) / 10; }); svgEl.setAttribute('viewBox', vb.join(' '));
+        if (k < 1) vbRaf = requestAnimationFrame(stepZ);
+      };
+      vbRaf = requestAnimationFrame(stepZ);
+    }
+    function buildSteps() {
+      stepBar.innerHTML = S.map(function (st, i) { return '<li><button type="button" class="lj-step" data-step="' + (i + 1) + '"><i>' + (i + 1) + '</i><span>' + t(k(st.id)) + '</span></button></li>'; }).join('');
+      steps = $$('[data-step]', box); wireSteps();
+    }
     var cur = 0, playing = false, timer = 0, DWELL = 2800;
     function render(focus) {
       var st = S[cur], v = {}; for (var key in BASE) v[key] = BASE[key]; for (var key2 in st.set) v[key2] = st.set[key2];
@@ -288,7 +322,14 @@
         var txt = t(k('demo.v.' + (val === 'fix' ? 'fix' : val))); if (el.textContent !== txt) { el.textContent = txt; r.classList.remove('is-changed'); void r.offsetWidth; r.classList.add('is-changed'); }
         r.setAttribute('data-val', val);
       });
-      read.textContent = t(k('demo.d' + (cur + 1)));
+      var m = st.map;
+      stage.classList.toggle('map-scan', m === 'approach'); stage.classList.toggle('map-ok', m === 'inside' || m === 'moved' || m === 'parked');
+      stage.classList.toggle('map-out', m === 'outside'); stage.setAttribute('data-map', m);
+      stage.classList.toggle('line-beacon', st.lines.indexOf('beacon') > -1);
+      zoom(m !== 'start' && m !== 'ride' && stage.clientWidth > 0 && stage.clientWidth < 600);
+      var dk = st.id.length === 2 && /[A-D]/.test(st.id[1]) ? 'demo.d' + st.id[1] : 'demo.d' + st.id.slice(1);
+      read.textContent = t(k(dk));
+      box.setAttribute('data-step-id', st.id); box.setAttribute('data-park', v.park); box.setAttribute('data-ret', ret);
       $('.btn__label', playBtn).textContent = t(k('demo.' + (playing ? 'pause' : (cur === S.length - 1 ? 'replay' : 'play'))));
       prev.disabled = cur === 0; next.disabled = cur === S.length - 1;
     }
@@ -302,16 +343,30 @@
     playBtn.addEventListener('click', function () { if (playing) stop(); else play(); });
     prev.addEventListener('click', function () { stop(); go(cur - 1); });
     next.addEventListener('click', function () { stop(); go(cur + 1); });
-    steps.forEach(function (b, i) {
-      b.addEventListener('click', function () { stop(); go(i); });
-      b.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); go(cur + d, true);
+    function wireSteps() {
+      steps.forEach(function (b, i) {
+        b.addEventListener('click', function () { stop(); go(i); });
+        b.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); go(cur + d, true);
+        });
       });
+    }
+    wireSteps();
+    // return scenario: the steps up to the approach are shared; switching keeps the current step when it exists in both
+    function setRet(v, focus) {
+      if (v === ret) return;
+      ret = v; S = ROUTES[ret]; stop();
+      retBtns.forEach(function (b) { var on = b.getAttribute('data-ret') === ret; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+      cur = Math.min(cur, 8); buildSteps(); render();
+    }
+    retBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { setRet(b.getAttribute('data-ret')); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); setRet(retBtns[(i + d + 2) % 2].getAttribute('data-ret'), true); });
     });
     nodes.forEach(function (b) {
       var show = function () {
         nodes.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-        var id = b.getAttribute('data-node'), m = { phone: 'ble', store: 'store', sensors: 'sensors', mcu: 'mcu', lock: 'lock', nfc: 'nfc', gps: 'gps', modem: 'modem', ble: 'ble' }[id];
+        var id = b.getAttribute('data-node'), m = { phone: 'ble', store: 'store', sensors: 'sensors', mcu: 'mcu', lock: 'lock', nfc: 'nfc', gps: 'gps', beacon: 'beacon', modem: 'modem', ble: 'ble' }[id];
         info.innerHTML = ''; var h = document.createElement('strong'); h.textContent = t(k('n.' + m)); var p = document.createElement('span'); p.textContent = t(k('n.' + m + '.d'));
         info.appendChild(h); info.appendChild(p); info.hidden = false;
       };
@@ -322,7 +377,8 @@
       var seen = false;
       new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen && !RM.matches) { seen = true; play(); } }, { threshold: 0.4 }).observe(stage);
     }
-    document.addEventListener('ag:lang', function () { render(); var a = nodes.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0]; if (a) a.click(); });
+    document.addEventListener('ag:lang', function () { buildSteps(); render(); var a = nodes.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0]; if (a) a.click(); });
+    box.__lock = { route: function () { return S.map(function (x) { return x.id; }); }, cur: function () { return cur; }, go: function (i) { stop(); go(i); }, ret: setRet };
   }
 
   /* ================= demo: intake tank and pump control, simulated (synthetic; Phase 5) =================
@@ -388,7 +444,7 @@
       for (var j = 0; j < n; j++) { area += ' L' + X(j).toFixed(1) + ' ' + Y(h[j].level).toFixed(1); line += X(j).toFixed(1) + ',' + Y(h[j].level).toFixed(1) + ' '; fl += X(j).toFixed(1) + ',' + FY(h[j].flow).toFixed(1) + ' '; }
       if (n) area += ' L' + X(n - 1).toFixed(1) + ' ' + B + ' Z';
       s += '<path class="pump-area" d="' + area + '"/><polyline class="pump-level" points="' + line + '"/><polyline class="pump-flow" points="' + fl + '"/>';
-      for (var q = 0; q < n; q++) if (h[q].t % 120 === 0) s += '<text class="demo-tick"' + (X(q) < 90 ? ' style="text-anchor:start' + (FS ? ';font-size:40px' : '') + '"' : FS) + ' x="' + Math.max(40, X(q)).toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle">' + hhmm(h[q].t) + '</text>';
+      for (var q = 0; q < n; q++) if (h[q].t % (FS ? 240 : 120) === 0) s += '<text class="demo-tick"' + (X(q) < 90 ? ' style="text-anchor:start' + (FS ? ';font-size:40px' : '') + '"' : FS) + ' x="' + Math.max(40, X(q)).toFixed(1) + '" y="' + (H - 2) + '" text-anchor="middle">' + hhmm(h[q].t) + '</text>';
       if (n) s += '<circle class="pump-head" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(h[n - 1].level).toFixed(1) + '" r="' + (FS ? 9 : 5) + '"/>';
       plot.innerHTML = s + '</svg>';
       var last = h[n - 1] || { level: st.level, flow: 0, d: 0 };
@@ -805,11 +861,11 @@
     var rz = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 150); });
   }
 
-  if (CFG.demo === 'wm-events') wmDemo();
+  if (has('wm-events')) wmDemo();
 
-  if (CFG.demo === 'pill-threshold') pillDemo();
-  if (CFG.demo === 'pump-sim') pumpSim();
-  if (CFG.demo === 'lock-journey') lockJourney();
-  if (CFG.demo === 'wingman-arch') wingmanArch();
-  if (CFG.demo === 'arm-angle') armDemo();
+  if (has('pill-threshold')) pillDemo();
+  if (has('pump-sim')) pumpSim();
+  if (has('lock-journey')) lockJourney();
+  if (has('wingman-arch')) wingmanArch();
+  if (has('arm-angle')) armDemo();
 })();

@@ -296,66 +296,131 @@
   };
 
   /* =====================================================================
-     4 · Lifeguard autonomous surface vehicle. Camera and LiDAR on the vessel, a person in the
-     water with a raised arm, detection, pose landmarks with the arm-raise angle, and an alert to
-     the operator's ground station. It shows a flagged posture and an alert, not a rescue. */
+     4 · Lifeguard autonomous surface vehicle, as a rescue workflow with people in it. The vessel patrols;
+     its camera finds a person in the water; pose landmarks and the arm-raise angle flag a POSSIBLE distress
+     posture (not a confirmed emergency); an alert goes to the monitoring station, where human lifeguards
+     receive it and launch the response. The vessel stays near the person and keeps them in view (shown as a
+     concept); it does not rescue anyone itself and no rescue device is drawn. Obstacle avoidance is in the
+     diagram and the simulation. Side view, not to scale. The parts are shared with the case-study simulation
+     (assets/js/rescue-sim.js). */
+  var LG = { VEST: '#E1784F', HULL: NIGHT, STN: '#222B32' };
+  // standing lifeguard, feet at the origin, facing +x
+  function lgPerson(cls) {
+    return '<g' + (cls ? ' class="' + cls + '"' : '') + '><circle cx="0" cy="-37" r="6.2" fill="' + NIGHT + '" ' + s({ w: 1.5 }) + '/>' +
+      '<rect x="-5.5" y="-30" width="11" height="14" rx="2.5" fill="' + LG.VEST + '" fill-opacity=".85"/>' +
+      '<path d="M0 -30 V-12 M0 -12 L-5 0 M0 -12 L5 0 M0 -27 L-7 -15 M0 -27 L7 -15" ' + s({ w: 1.5 }) + '/></g>';
+  }
+  // a person in the water, the waterline at the origin; raised = one arm up (a posture the system checks)
+  function swimmer(raised) {
+    return '<g><circle cx="0" cy="-9" r="8" fill="' + NIGHT + '" ' + s({ w: 1.6 }) + '/>' +
+      (raised ? '<path d="M-12 1 Q0 -6 12 1" ' + s({ w: 1.6 }) + '/><path d="M9 -3 L18 -26 L22 -48" ' + s({ w: 2 }) + '/>'
+              : '<path d="M-22 -2 Q-12 -9 -4 -3 M4 -3 Q12 -9 22 -2" ' + s({ w: 1.6 }) + '/>') +
+      '<path d="M-24 3 q12 -6 24 0 t24 0" ' + s({ c: WA, o: .7 }) + '/></g>';
+  }
+  // the autonomous vessel, waterline centre at the origin, facing +x; [data-ant] is where the alert leaves
+  function usv() {
+    return '<g><path d="M-58 0 H58 L44 17 H-44 Z" fill="' + NIGHT + '" ' + s({ w: 1.6 }) + '/><path d="M-24 0 V-16 H20 V0" ' + s({ o: .6 }) + '/>' +
+      '<path d="M0 -16 V-58" ' + s({ o: .7 }) + '/><rect x="-11" y="-42" width="22" height="9" rx="2" fill="' + AC + '" fill-opacity=".2" ' + s({ c: AC }) + '/>' +
+      '<rect x="-10" y="-66" width="20" height="12" rx="3" fill="#222B32" ' + s({ o: .8 }) + '/><circle cx="6" cy="-60" r="2.6" fill="' + AC + '"/>' +
+      '<path d="M-6 -66 V-80" ' + s({ o: .7 }) + '/><circle data-ant cx="-6" cy="-82" r="2.4" fill="' + FG + '"/></g>';
+  }
+  // the lifeguards' own boat (human-operated), waterline centre at the origin, facing +x
+  function lgBoat() {
+    return '<g><path d="M-30 0 H32 L24 11 H-24 Z" fill="' + NIGHT + '" ' + s({ w: 1.5 }) + '/><path d="M-30 0 H32" stroke="' + LG.VEST + '" stroke-width="2.2"/>' +
+      '<path d="M-30 -2 v10 M-34 4 h8" ' + s({ o: .7 }) + '/>' +
+      '<circle cx="-6" cy="-15" r="5" fill="' + NIGHT + '" ' + s({ w: 1.4 }) + '/><rect x="-10" y="-10" width="8" height="9" rx="2" fill="' + LG.VEST + '" fill-opacity=".85"/>' +
+      '<circle cx="12" cy="-15" r="5" fill="' + NIGHT + '" ' + s({ w: 1.4 }) + '/><rect x="8" y="-10" width="8" height="9" rx="2" fill="' + LG.VEST + '" fill-opacity=".85"/></g>';
+  }
+  // the monitoring station on the shore: building, receiver, screen; the origin is its ground-left corner
+  function station() {
+    return '<g><rect x="0" y="-92" width="118" height="92" rx="4" fill="' + LG.STN + '" ' + s({ o: .6 }) + '/><path d="M-8 -92 L59 -126 L126 -92 Z" fill="' + LG.STN + '" ' + s({ o: .6 }) + '/>' +
+      '<path d="M92 -110 V-140" ' + s({ o: .6 }) + '/><path d="M82 -146 a12 12 0 0 1 20 0" ' + s({ o: .7 }) + '/><circle data-recv cx="92" cy="-142" r="2.6" fill="' + FG + '"/>' +
+      '<rect x="14" y="-74" width="64" height="40" rx="3" fill="#141A1F" ' + s({ o: .7 }) + '/><g data-scr><rect x="16" y="-72" width="60" height="36" rx="2" fill="' + AC + '" fill-opacity=".22"/>' +
+      '<path d="M46 -66 l9 16 h-18 z" fill="none" ' + s({ c: AC, w: 1.6 }) + '/><path d="M46 -61 v5 M46 -53 v.5" ' + s({ c: AC, w: 1.6 }) + '/></g>' +
+      '<rect x="88" y="-46" width="18" height="46" rx="2" fill="#141A1F" ' + s({ o: .45 }) + '/></g>';
+  }
   A.p4 = {
-    rmT: 5.2,
+    rmT: 12.6,
+    parts: { person: lgPerson, swimmer: swimmer, usv: usv, boat: lgBoat, station: station, vest: LG.VEST },
     svg: function () {
       var b = '';
-      b += '<path d="M30 196 H170" ' + s({ o: .3 }) + '/><path d="M170 196 Q190 200 210 214" ' + s({ o: .2 }) + '/>';
-      b += '<g data-gs><rect x="70" y="150" width="62" height="38" rx="4" fill="#222B32" ' + s({ o: .6 }) + '/><path d="M62 192 H140" ' + s({ o: .6 }) + '/><rect data-gscreen x="76" y="156" width="50" height="26" rx="2" fill="' + AC + '" fill-opacity="0"/></g>';
-      b += '<path d="M210 214 H790" ' + s({ o: .14 }) + '/>';
+      // shore, station, lifeguards and their boat
+      b += '<path d="M0 238 H176 Q214 242 236 262" fill="none" ' + s({ o: .35 }) + '/>';
+      b += '<g transform="translate(30 238)">' + station() + '</g>';
+      b += '<g transform="translate(166 238)">' + lgPerson('lg1') + '</g><g data-lg2 transform="translate(186 238)">' + lgPerson() + '</g>';
+      b += '<path d="M236 262 H790" ' + s({ o: .14 }) + '/>';
       b += '<g class="a-waves">';
       for (var k = 0; k < 7; k++) {
-        var y = 232 + k * 30, d = 'M-40 ' + y;
+        var y = 276 + k * 26, d = 'M-40 ' + y;
         for (var x = -40; x <= 840; x += 40) d += ' q10 -' + f(5 - k * .4) + ' 20 0 t20 0';
-        b += '<path d="' + d + '" ' + s({ c: WA, o: (.34 - k * .035).toFixed(2) }) + '/>';
+        b += '<path d="' + d + '" ' + s({ c: WA, o: (.32 - k * .034).toFixed(2) }) + '/>';
       }
       b += '</g>';
-      // an obstacle and its LiDAR returns
-      b += '<path d="M430 268 l10 -22 l10 22 z" fill="' + NIGHT + '" ' + s({ o: .6 }) + '/>';
-      for (k = 0; k < 5; k++) b += '<circle cx="' + (428 + k * 2) + '" cy="' + (262 - k * 4) + '" r="1.6" fill="' + AC + '" fill-opacity=".8"/>';
-      // vessel
-      b += '<g data-usv><path d="M176 268 H318 L298 290 H196 Z" fill="' + NIGHT + '" ' + s({ w: 1.6 }) + '/><path d="M214 268 V250 H262 V268" ' + s({ o: .6 }) + '/>' +
-        '<path d="M238 250 V200" ' + s({ o: .7 }) + '/><rect x="227" y="214" width="22" height="9" rx="2" fill="' + AC + '" fill-opacity=".2" ' + s({ c: AC }) + '/>' +
-        '<rect x="228" y="192" width="20" height="12" rx="3" fill="#222B32" ' + s({ o: .8 }) + '/><circle cx="244" cy="198" r="2.6" fill="' + AC + '"/>' +
-        '<path class="a-pulse" d="M322 276 a8 8 0 0 1 0 -12" ' + s({ o: .5 }) + '/></g>';
-      b += '<path d="M248 198 L560 150 L560 300 Z" fill="' + FG + '" fill-opacity=".035"/><path data-sweep d="M248 198 L560 226" ' + s({ o: .35 }) + '/>';
-      // a person in the water with one arm raised
-      b += '<g data-person><circle cx="566" cy="244" r="11" fill="' + NIGHT + '" ' + s({ w: 1.6 }) + '/>' +
-        '<path d="M548 268 Q566 256 584 268" ' + s({ w: 1.6 }) + '/><path d="M581 262 L594 232 L600 202" ' + s({ w: 2 }) + '/>' +
-        '<path d="M540 270 q13 -6 26 0 t26 0" ' + s({ c: WA, o: .7 }) + '/></g>';
+      // the person, detection box, pose landmarks and the arm-raise angle
+      b += '<g data-person transform="translate(612 268)">' + swimmer(true) + '</g>';
       b += '<g data-box>';
-      [[530, 188, 1, 1], [612, 188, -1, 1], [530, 284, 1, -1], [612, 284, -1, -1]].forEach(function (c) {
+      [[578, 196, 1, 1], [648, 196, -1, 1], [578, 284, 1, -1], [648, 284, -1, -1]].forEach(function (c) {
         b += '<path d="M' + c[0] + ' ' + (c[1] + 14 * c[3]) + ' V' + c[1] + ' H' + (c[0] + 14 * c[2]) + '" ' + s({ c: AC, w: 2 }) + '/>';
       });
       b += '</g>';
-      b += '<g data-pose><path d="M566 244 V262 M552 262 H581 L594 232 L600 202" ' + s({ c: AC, o: .85, w: 1.2 }) + '/>' +
-        '<circle cx="566" cy="244" r="2.6" fill="' + AC + '"/><circle cx="581" cy="262" r="2.6" fill="' + AC + '"/><circle cx="552" cy="262" r="2.6" fill="' + AC + '"/><circle cx="594" cy="232" r="2.6" fill="' + AC + '"/><circle cx="600" cy="202" r="2.6" fill="' + AC + '"/>' +
-        '<path data-angle d="M581 238 A24 24 0 0 1 590.6 240" ' + s({ c: AC, w: 1.6 }) + '/><path d="M581 262 V232" ' + s({ c: AC, o: .45 }) + ' stroke-dasharray="2 3"/></g>';
-      b += '<path data-link d="M238 196 C220 120 160 110 120 148" ' + s({ c: AC, o: .4 }) + ' stroke-dasharray="3 5"/><circle data-alert r="4" fill="' + AC + '"/>';
+      b += '<g data-pose><path d="M612 259 V268 M600 268 H621 L630 242 L634 220" ' + s({ c: AC, o: .85, w: 1.2 }) + '/>' +
+        '<circle cx="612" cy="259" r="2.5" fill="' + AC + '"/><circle cx="621" cy="268" r="2.5" fill="' + AC + '"/><circle cx="600" cy="268" r="2.5" fill="' + AC + '"/><circle cx="630" cy="242" r="2.5" fill="' + AC + '"/><circle cx="634" cy="220" r="2.5" fill="' + AC + '"/>' +
+        '<path data-angle d="M621 246 A22 22 0 0 1 629.5 248" ' + s({ c: AC, w: 1.6 }) + '/><path d="M621 268 V240" ' + s({ c: AC, o: .45 }) + ' stroke-dasharray="2 3"/></g>';
+      b += '<g data-pflag><rect x="560" y="164" width="104" height="22" rx="11" fill="' + AC + '" fill-opacity=".16" ' + s({ c: AC, o: .7 }) + '/><circle cx="574" cy="175" r="3.4" fill="' + AC + '"/><path d="M584 175 h68" ' + s({ c: AC, o: .55, w: 2 }) + ' stroke-dasharray="1 5"/></g>';
+      // the vessel and its camera field of view; the lifeguards' boat
+      b += '<g data-cone><path d="M0 0 L250 -46 L250 64 Z" fill="' + FG + '" fill-opacity=".035"/></g>';
+      b += '<g data-usv>' + usv() + '</g>';
+      b += '<g data-lgb>' + lgBoat() + '</g>';
+      // alert from the vessel to the station: a dashed link with packets travelling along it
+      b += '<path data-link d="M0 0" ' + s({ c: AC, o: .45 }) + ' stroke-dasharray="3 5" fill="none"/>';
+      for (k = 0; k < 3; k++) b += '<circle data-pk r="3.6" fill="' + AC + '"/>';
+      b += '<circle data-ring cx="122" cy="96" r="10" fill="none" ' + s({ c: AC, w: 1.5 }) + '/>';
       return svg(b);
     },
     setup: function (el) {
-      var sweep = q(el, '[data-sweep]'), box = q(el, '[data-box]'), pose = q(el, '[data-pose]'), ang = q(el, '[data-angle]');
-      var link = q(el, '[data-link]'), alert = q(el, '[data-alert]'), scr = q(el, '[data-gscreen]'), person = q(el, '[data-person]'), usv = q(el, '[data-usv]');
-      var LL = link.getTotalLength(), LA = ang.getTotalLength();
-      ang.style.strokeDasharray = LA;
+      var usvG = q(el, '[data-usv]'), cone = q(el, '[data-cone]'), box = q(el, '[data-box]'), pose = q(el, '[data-pose]'), ang = q(el, '[data-angle]');
+      var flag = q(el, '[data-pflag]'), person = q(el, '[data-person]'), link = q(el, '[data-link]'), pk = qa(el, '[data-pk]'), ring = q(el, '[data-ring]');
+      var scr = q(el, '[data-scr]'), lgb = q(el, '[data-lgb]'), lg2 = q(el, '[data-lg2]');
+      var LA = ang.getTotalLength(); ang.style.strokeDasharray = LA;
       return function (T) {
-        var t = T % 8, bob = 'translate(0 ' + f(Math.sin(T * 1.9) * 2.5) + ')';
-        sweep.setAttribute('transform', 'rotate(' + f(Math.sin(T * 1.6) * 9) + ' 248 198)');
-        person.setAttribute('transform', bob); pose.setAttribute('transform', bob); box.setAttribute('transform', bob);
-        usv.setAttribute('transform', 'translate(0 ' + f(Math.sin(T * 1.5 + 1) * 1.6) + ')');
-        var on = 1 - win(t, 7.3, 7.9);
-        box.style.opacity = win(t, 1.2, 1.5) * on;
-        pose.style.opacity = win(t, 1.9, 2.3) * on;
-        ang.style.strokeDashoffset = f(LA * (1 - win(t, 2.4, 3.1)));
-        var p = at(link, win(t, 3.4, 4.7) * LL);
-        alert.setAttribute('cx', f(p[0])); alert.setAttribute('cy', f(p[1]));
-        alert.style.opacity = pulse(t, 3.4, 3.5, 4.6, 4.75);
-        link.style.opacity = .15 + .5 * pulse(t, 3.3, 3.5, 6.8, 7.4);
-        scr.setAttribute('fill-opacity', f(pulse(t, 4.7, 4.8, 7, 7.5) * (0.5 + 0.5 * Math.sin(T * 9)) * 60) / 100);
+        var t = T % 18, bob = Math.sin(T * 1.9) * 2.4;
+        // the vessel patrols (0-6.4 s), then moves to stand off near the person and holds there
+        var px = t < 6.4 ? 290 + 70 * Math.sin(t / 6.4 * Math.PI * 2 - Math.PI / 2) : 290 + 70 * Math.sin(-Math.PI / 2);
+        var hold = win(t, 9, 11.6);
+        px = px + (480 - px) * hold;
+        var face = t < 6.4 ? (Math.cos(t / 6.4 * Math.PI * 2 - Math.PI / 2) >= 0 ? 1 : -1) : 1;
+        var vy = 262 + Math.sin(T * 1.5 + 1) * 1.6;
+        usvG.setAttribute('transform', 'translate(' + f(px) + ' ' + f(vy) + ') scale(' + face + ' 1)');
+        cone.setAttribute('transform', 'translate(' + f(px + 6 * face) + ' ' + f(vy - 60) + ') scale(' + face + ' 1)');
+        cone.style.opacity = face > 0 ? 1 : .35;
+        var on = 1 - win(t, 16.8, 17.6);
+        person.setAttribute('transform', 'translate(612 ' + f(268 + bob) + ')');
+        var bb = 'translate(0 ' + f(bob) + ')';
+        box.setAttribute('transform', bb); pose.setAttribute('transform', bb);
+        box.style.opacity = win(t, 2.2, 2.6) * on;
+        pose.style.opacity = win(t, 3, 3.4) * on;
+        ang.style.strokeDashoffset = f(LA * (1 - win(t, 3.4, 4.1)));
+        flag.style.opacity = win(t, 4.4, 4.8) * on;
+        // the alert: vessel antenna to the station's receiver
+        var ax = px - 6 * face, ay = vy - 82;
+        link.setAttribute('d', 'M' + f(ax) + ' ' + f(ay) + ' C' + f(ax - 70) + ' 90 200 70 ' + '122 96');
+        link.style.opacity = pulse(t, 5.2, 5.5, 9.6, 10.2);
+        var L = link.getTotalLength();
+        pk.forEach(function (c, i) {
+          var u = (t - 5.4 - i * 0.28) / 1.6;
+          var p = link.getPointAtLength(Math.max(0, Math.min(1, u)) * L);
+          c.setAttribute('cx', f(p.x)); c.setAttribute('cy', f(p.y));
+          c.style.opacity = u > 0 && u < 1 ? 1 : 0;
+        });
+        // the station receives it; the lifeguards launch their boat and head to the person
+        var rec = pulse(t, 7.2, 7.4, 16.6, 17.4);
+        scr.style.opacity = rec * (0.55 + 0.45 * Math.abs(Math.sin(T * 5)));
+        var rk = t > 7.2 ? ((t - 7.2) % 1.2) / 1.2 : 0;
+        ring.setAttribute('r', f(8 + rk * 18)); ring.style.opacity = t > 7.2 && t < 10.4 ? f(1 - rk) : 0;
+        var go = win(t, 9.2, 15.2), bx = 214 + (560 - 214) * go;
+        lgb.setAttribute('transform', 'translate(' + f(bx) + ' ' + f(300 + Math.sin(T * 2.1) * 1.4) + ')');
+        lgb.style.opacity = win(t, 8.6, 9.2) * on;
+        lg2.style.opacity = 1 - win(t, 8.6, 9.2) * (1 - win(t, 17.2, 17.8));
       };
     }
   };
@@ -373,7 +438,7 @@
         b += '<path d="M30 ' + y1 + ' H770 M30 ' + y2 + ' H770" ' + s({ o: .1 }) + '/>';
         for (var x = 40; x < 770; x += 22) b += '<circle cx="' + x + '" cy="' + y1 + '" r="3" fill="' + OK + '" fill-opacity=".3"/><circle cx="' + (x + 11) + '" cy="' + y2 + '" r="3" fill="' + OK + '" fill-opacity=".3"/>';
       }
-      b += '<path d="M430 236 c10 -16 34 -14 40 0 c6 16 -10 24 -22 22 c-12 0 -24 -8 -18 -22 z" fill="#232C33" ' + s({ o: .55 }) + '/>';
+      b += '<path d="M430 196 c10 -16 34 -14 40 0 c6 16 -10 24 -22 22 c-12 0 -24 -8 -18 -22 z" fill="#232C33" ' + s({ o: .55 }) + '/>';   // clear of the lane: the path visibly bends around it
       b += '<path data-lane d="M-80 250 C80 250 160 206 290 210 S410 300 520 292 S700 212 880 244" ' + s({ o: .14, w: 22 }) + ' stroke-linecap="butt"/>';
       b += '<path d="M-80 250 C80 250 160 206 290 210 S410 300 520 292 S700 212 880 244" ' + s({ o: .3 }) + ' stroke-dasharray="2 9"/>';
       b += '<path data-gap ' + s({ c: AC, o: .7, w: 1.4 }) + ' stroke-dasharray="4 5"/>';
@@ -775,11 +840,11 @@
     p1: [[94, 56, 'lbl.p1.house'], [280, 84, 'lbl.p1.meter'], [280, 318, 'lbl.p1.edge'], [576, 196, 'lbl.p1.chart']],
     p2: [[350, 52, 'lbl.p2.mission'], [704, 104, 'lbl.p2.dock'], [662, 290, 'lbl.p2.tag'], [722, 214, 'lbl.p2.pump'], [722, 372, 'lbl.p2.charge']],
     p3: [[300, 116, 'lbl.p3.camera'], [439, 94, 'lbl.p3.pair'], [650, 92, 'lbl.p3.conf'], [650, 296, 'lbl.p3.ctrl'], [500, 452, 'lbl.p3.manual'], [655, 452, 'lbl.p3.out']],
-    p4: [[101, 140, 'lbl.p4.gs'], [247, 314, 'lbl.p4.usv'], [566, 172, 'lbl.p4.pose'], [440, 292, 'lbl.p4.obs']],
-    p5: [[400, 40, 'lbl.p5.legend'], [450, 286, 'lbl.p5.obs']],
+    p4: [[74, 80, 'lbl.p4.gs'], [182, 182, 'lbl.p4.lg'], [470, 334, 'lbl.p4.usv'], [612, 152, 'lbl.p4.pose']],
+    p5: [[400, 40, 'lbl.p5.legend'], [452, 168, 'lbl.p5.obs']],
     p6: [[112, 72, 'lbl.p6.tank'], [688, 72, 'lbl.p6.tank'], [400, 92, 'lbl.p6.stack'], [120, 336, 'lbl.p6.bus'], [400, 422, 'lbl.p6.inv'], [634, 456, 'lbl.p6.mon']],
     p7: [[92, 222, 'lbl.p7.veh'], [416, 222, 'lbl.p7.stack'], [638, 80, 'lbl.p7.cluster'], [548, 386, 'lbl.p7.host'], [702, 386, 'lbl.p7.checks']],
-    p8: [[128, 100, 'lbl.p8.tank'], [300, 338, 'lbl.p8.sensors'], [380, 252, 'lbl.p8.pump'], [476, 488, 'lbl.p8.recharge'], [584, 488, 'lbl.p8.pi'], [655, 62, 'lbl.p8.ui'], [716, 296, 'lbl.p8.db']],
+    p8: [[128, 100, 'lbl.p8.tank'], [330, 338, 'lbl.p8.sensors'], [380, 252, 'lbl.p8.pump'], [446, 488, 'lbl.p8.recharge'], [600, 488, 'lbl.p8.pi'], [655, 62, 'lbl.p8.ui'], [716, 296, 'lbl.p8.db']],
     p9: [[86, 62, 'lbl.p9.phone'], [232, 226, 'lbl.p9.lock'], [400, 44, 'lbl.p9.gps'], [690, 66, 'lbl.p9.cloud'], [132, 238, 'lbl.p9.nfc'], [244, 498, 'lbl.p9.fw']],
     p10: [[206, 340, 'lbl.p10.driver'], [534, 318, 'lbl.p10.app'], [726, 396, 'lbl.p10.iso'], [534, 466, 'lbl.p10.sdks']]
   };
