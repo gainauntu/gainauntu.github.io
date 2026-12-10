@@ -19,7 +19,6 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "a11y.closeMenu": ["Close menu", "메뉴 닫기", "মেনু বন্ধ করুন"],
   "a11y.homeLink": ["Auntu Gain, home", "Auntu Gain 홈", "Auntu Gain, হোম"],
   "lang.label": ["Language", "언어", "ভাষা"],
-  "status.dev": ["In development", "개발 중", "উন্নয়নাধীন"],
   "status.field": ["Field-tested", "현장 시험 완료", "মাঠপর্যায়ে পরীক্ষিত"],
   "status.done": ["Completed", "완료", "সম্পন্ন"],
   "status.current": ["Current role", "재직 중", "বর্তমানে কর্মরত"],
