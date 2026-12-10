@@ -334,6 +334,10 @@ html:not(.js-ok) .rx__panel + .rx__panel { margin-top: 56px; padding-top: 32px; 
 .research__all { color: var(--night-fg); }
 .research__all svg { width: 15px; height: 15px; }
 .research__foot p { max-width: 60ch; color: var(--deep-mute); font-size: var(--fs-small); }
+.research__act { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 14px 28px; }
+.research__foot .research__mail { color: var(--deep-mute); }
+.research__mail .link { white-space: nowrap; }
+@media (max-width: 760px) { .research__act { justify-content: flex-start; } }
 .research__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .deep .btn { --fill: var(--amber); }
 /* motifs: small looping diagrams, running only for the visible theme */
@@ -393,7 +397,15 @@ html:not(.js-ok) .rx__panel + .rx__panel { margin-top: 56px; padding-top: 32px; 
 .contact-band { padding-top: calc(var(--section) + 3vw); }
 .contact-band__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 48px; }
 .contact-band__in { position: relative; }
+/* two addresses with different purposes: Gmail for work and general contact, the SKKU address for academic mail */
+.contact-mail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; margin: 44px 0 0; max-width: 980px; }
+.contact-mail > div { padding-top: 14px; border-top: 1px solid var(--contact-line); }
+.contact-mail dt { font-size: 13.5px; color: var(--contact-mute); }
+.contact-mail dd { margin: 6px 0 0; display: grid; gap: 4px; justify-items: start; overflow-wrap: anywhere; }
+.contact-mail dd .link { font-size: calc(17px * var(--scale-body)); }
+.contact-mail__d { font-size: var(--fs-small); color: var(--contact-mute); max-width: 44ch; }
 .contact-direct { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: start; gap: 16px 48px; margin-top: 44px; }
+.contact-direct--n3 { margin-top: 28px; }
 .contact-direct dt { font-size: 13.5px; color: var(--contact-mute); }
 .contact-direct dd { margin: 4px 0 0; overflow-wrap: anywhere; }
 .contact-status { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: var(--fs-small); color: var(--contact-mute); }
@@ -401,6 +413,7 @@ html:not(.js-ok) .rx__panel + .rx__panel { margin-top: 56px; padding-top: 32px; 
 .contact-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 @media (max-width: 900px) { .contact-direct { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .contact-band__top { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 700px) { .contact-mail { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .contact-direct { grid-template-columns: 1fr; } }
 
 /* ---------- Phase 4E: the colour journey between the coast and the forest ---------- */
@@ -462,6 +475,9 @@ body.research-page { background: var(--wash-moss); }
 .rp-src a { color: var(--ink-2); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .rp-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
 .rp-next p { max-width: 52ch; color: var(--ink-2); }
+.rp-next__t { display: grid; gap: 6px; max-width: 56ch; }
+.rp-next .rp-next__mail { font-size: var(--fs-small); }
+.rp-next__mail .link { white-space: nowrap; }
 .research-page .contact-band__title { max-width: 20ch; }
 @media (max-width: 960px) {
   .rp-hero__grid, .rq__grid { grid-template-columns: 1fr; }

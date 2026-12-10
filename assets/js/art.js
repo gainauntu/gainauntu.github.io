@@ -110,61 +110,124 @@
 
 
   /* =====================================================================
-     2 · Autonomous water-treatment skimmer. Top-down pool, repeatable coverage mission, LiDAR
-     scan near the walls, GNSS fix, then AprilTag-guided docking, electromagnetic retention and
-     wireless charging. Hull shape and sensor positions are schematic. */
+     2 · Autonomous water-treatment skimmer. Top-down pool: a cleaning run whose mesh barriers guide floating
+     debris into the vessel's internal waste compartment, the return to the docking station, AprilTag-guided
+     precision docking, then the two dock services, which run independently: the station's suction pump empties
+     the compartment and stops, wireless charging carries on. The vessel follows the owner's conceptual image
+     (graphite hull, yellow safety accents, hinged mesh barriers); it is not the deployed hardware.
+     skimVessel() is shared with the case-study simulation (assets/js/skim-sim.js). */
+  var SK = { HULL: '#363C42', DECK: '#272C31', EDGE: '#7A848C', YEL: '#E2B33C', DEB: '#B59C66', WATER: '#1A2630' };
+  function skimDefs(id) {
+    return '<defs><pattern id="' + id + '-mesh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="4" height="4" fill="' + SK.DECK + '"/><path d="M0 0 V4 M0 0 H4" stroke="#C9CFD3" stroke-opacity=".55" stroke-width=".8"/></pattern></defs>';
+  }
+  // bow along +x, origin at the hull centre, 92 x 52 units. Each barrier is two hinged mesh panels: [data-seg1]
+  // swings from the bow corner, [data-seg2] from the end of the first panel; skimBarriers() sets both angles.
+  function skimVessel(id) {
+    var b = '';
+    [-1, 1].forEach(function (sd) {
+      var panel = function (L) { return '<rect x="0" y="-3.4" width="' + L + '" height="6.8" rx="1.4" fill="url(#' + id + '-mesh)" stroke="' + SK.EDGE + '" stroke-width="1.1"/>'; };
+      b += '<g data-bar="' + sd + '" transform="translate(45 ' + (sd * 23) + ')"><g data-seg1>' + panel(44) +
+        '<g data-seg2 transform="translate(44 0)">' + panel(38) + '<rect x="30" y="-4.6" width="9" height="9.2" rx="1.6" fill="' + SK.DECK + '" stroke="' + SK.EDGE + '"/></g>' +
+        '<circle cx="44" cy="0" r="2.7" fill="' + SK.DECK + '" stroke="' + SK.EDGE + '"/></g><circle r="3" fill="' + SK.DECK + '" stroke="' + SK.EDGE + '"/></g>';
+    });
+    b += '<path d="M-46 -21 Q-46 -26 -41 -26 H35 L46 -15 V15 L35 26 H-41 Q-46 26 -46 21 Z" fill="' + SK.HULL + '" stroke="' + SK.EDGE + '" stroke-width="1.4"/>';
+    b += '<path d="M-41 -23 H33 M-41 23 H33" stroke="' + SK.YEL + '" stroke-width="1.6"/>';
+    b += '<path d="M-46 14 L-34 26 H-40 L-46 20 Z" fill="' + SK.YEL + '"/>';
+    b += '<rect x="-36" y="-18.5" width="60" height="37" rx="7" stroke="' + SK.YEL + '" stroke-width="1.5" fill="none"/>';
+    b += '<rect x="-41" y="-13" width="25" height="26" rx="3" fill="' + SK.DECK + '" stroke="' + SK.EDGE + '"/>';
+    b += '<path d="M-37 -8 H-21 M-37 -4 H-21 M-37 0 H-21" stroke="' + SK.EDGE + '" stroke-opacity=".7"/>';
+    b += '<circle cx="-28.5" cy="7" r="4.2" fill="#E8E6E0"/>';
+    // internal waste compartment, drawn as a cutaway: [data-fill] grows from the intake side as debris collects
+    b += '<rect x="-9" y="-14" width="36" height="28" rx="3" fill="#141A1F" stroke="' + SK.EDGE + '"/>';
+    b += '<rect data-fill x="-7" y="-12" width="0" height="24" rx="2" fill="' + SK.DEB + '" fill-opacity=".9"/>';
+    b += '<circle data-port cx="9" cy="-14" r="3.2" fill="' + SK.DECK + '" stroke="' + SK.YEL + '" stroke-width="1.2"/>';
+    b += '<rect x="40" y="-15" width="5" height="30" rx="1" fill="#11161A" stroke="' + SK.EDGE + '" stroke-opacity=".8"/>';
+    b += '<circle data-beacon cx="31" cy="17" r="2.6" fill="#E8A33A"/><circle cx="-13" cy="-18" r="1.9" fill="' + SK.EDGE + '"/>';
+    return b;
+  }
+  // f = 1: barriers open into a funnel ahead of the intake; f = 0: folded flat against the hull for docking
+  function skimBarriers(root, f) {
+    var e = ease(f);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-bar]'), function (g) {
+      var sd = +g.getAttribute('data-bar');
+      g.querySelector('[data-seg1]').setAttribute('transform', 'rotate(' + f1(sd * (176 - 142 * e)) + ')');
+      g.querySelector('[data-seg2]').setAttribute('transform', 'translate(44 0) rotate(' + f1(sd * (-178 + 156 * e)) + ')');
+    });
+  }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function skimFill(root, w) { var r = root.querySelector('[data-fill]'); if (r) r.setAttribute('width', f1(32 * Math.max(0, Math.min(1, w)))); }
+
   A.p2 = {
-    rmT: 14.6,
+    rmT: 16.6,
     svg: function () {
-      var b = '';
-      b += '<rect x="70" y="70" width="560" height="360" rx="34" ' + s({ o: .5, w: 1.4 }) + '/><rect x="84" y="84" width="532" height="332" rx="24" ' + s({ o: .12 }) + '/>';
-      for (var k = 0; k < 5; k++) b += '<path class="a-ripple" style="animation-delay:-' + k * 1.1 + 's" d="M' + (120 + k * 90) + ' ' + (110 + (k % 3) * 120) + ' q12 -6 24 0 t24 0" ' + s({ c: WA, o: .22 }) + '/>';
-      var d = 'M140 130', down = true;
-      for (var x = 140; x <= 500; x += 60) { d += ' L' + x + ' ' + (down ? 370 : 130); if (x < 500) d += ' L' + (x + 60) + ' ' + (down ? 370 : 130); down = !down; }
-      d += ' L556 250 L572 250';
-      b += '<path data-route d="' + d + '" ' + s({ o: .2, w: 1.5 }) + ' stroke-dasharray="1 8"/>';
-      b += '<path data-trail d="' + d + '" ' + s({ c: WA, o: .55, w: 2 }) + '/>';
-      // dock, tag, retention magnet, charging coil
-      b += '<rect x="630" y="192" width="84" height="116" rx="8" fill="#202830" ' + s({ o: .55 }) + '/>';
-      b += '<rect x="606" y="234" width="32" height="32" rx="2" fill="' + FG + '" fill-opacity=".92"/>';
-      [[1, 1, 0, 1], [0, 1, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]].forEach(function (row, i) { row.forEach(function (c, j) { if (c) b += '<rect x="' + (610 + j * 6) + '" y="' + (238 + i * 6) + '" width="6" height="6" fill="' + NIGHT + '"/>'; }); });
-      b += '<rect x="609" y="237" width="26" height="26" ' + s({ c: NIGHT, w: 1.2 }) + '/>';
-      b += '<g data-coil><circle cx="676" cy="232" r="8" ' + s({ c: AC, o: .8 }) + '/><circle cx="676" cy="232" r="14" ' + s({ c: AC, o: .5 }) + '/><circle cx="676" cy="232" r="20" ' + s({ c: AC, o: .25 }) + '/></g>';
-      b += '<g data-mag><path d="M666 266 v14 a10 10 0 0 0 20 0 v-14" ' + s({ c: AC, w: 3 }) + '/><path d="M660 266 h12 M680 266 h12" ' + s({ c: AC, w: 2 }) + '/></g>';
-      // vessel, drawn at the origin heading +x; camera cone and LiDAR scan ride with it
-      b += '<g data-boat>' +
-        '<path data-cone d="M26 0 L92 -24 L92 24 Z" fill="' + FG + '" fill-opacity=".07" ' + s({ o: .28 }) + '/>' +
-        '<path d="M6 0 L80 -46 A90 90 0 0 1 80 46 Z" fill="' + AC + '" fill-opacity=".05"/>' +
-        '<path data-scan d="M6 0 L86 0" ' + s({ c: AC, o: .7 }) + '/>' +
-        '<path d="M-24 -13 H10 Q26 -13 28 0 Q26 13 10 13 H-24 Q-28 13 -28 0 Q-28 -13 -24 -13 Z" fill="' + NIGHT + '" ' + s({ w: 1.5 }) + '/>' +
-        '<rect x="-20" y="-7" width="14" height="14" rx="2" ' + s({ o: .5 }) + '/><path d="M-17 -7 v14 M-13 -7 v14 M-9 -7 v14" ' + s({ o: .25 }) + '/>' +
-        '<circle cx="6" cy="0" r="4.5" fill="' + AC + '" fill-opacity=".25" ' + s({ c: AC, w: 1.4 }) + '/>' +
-        '<circle cx="-22" cy="9" r="2.4" fill="' + OK + '"/><circle class="a-pulse" cx="-22" cy="9" r="6" ' + s({ c: OK, o: .6 }) + '/>' +
-        '</g>';
+      var b = skimDefs('p2a');
+      b += '<rect x="62" y="64" width="582" height="372" rx="34" fill="' + SK.WATER + '" fill-opacity=".55" ' + s({ o: .5, w: 1.4 }) + '/>';
+      for (var k = 0; k < 6; k++) b += '<path class="a-ripple" style="animation-delay:-' + k * 1.1 + 's" d="M' + (110 + k * 84) + ' ' + (104 + (k % 3) * 118) + ' q12 -6 24 0 t24 0" ' + s({ c: WA, o: .2 }) + '/>';
+      // route: lanes, then the return, a straight final approach on the dock's centreline, into the berth
+      var d = 'M150 150', down = true;
+      for (var x = 150; x <= 450; x += 75) { d += ' L' + x + ' ' + (down ? 352 : 150); if (x < 450) d += ' Q' + (x + 37.5) + ' ' + (down ? 398 : 104) + ' ' + (x + 75) + ' ' + (down ? 352 : 150); down = !down; }
+      d += ' Q450 250 520 254 L572 250 L596 250';
+      b += '<path data-route d="' + d + '" ' + s({ o: .14, w: 1.4 }) + ' stroke-dasharray="1 8"/>';
+      // debris on the lanes, picked up as the barriers sweep past
+      var r = rng(41);
+      for (k = 0; k < 22; k++) { var lx = 150 + Math.floor(r() * 5) * 75 + (r() - .5) * 34, ly = 165 + r() * 175;
+        b += '<path data-deb d="M' + f(lx) + ' ' + f(ly) + ' l4 -2 l2 4 l-4 3 z" fill="' + (k % 3 ? SK.DEB : WA) + '" fill-opacity=".8"/>'; }
+      // docking station: berth rails, AprilTag, retention magnet, suction pump and hose, charger
+      b += '<rect x="640" y="118" width="128" height="264" rx="10" fill="#202830" ' + s({ o: .55 }) + '/>';
+      b += '<path d="M592 206 H640 M592 294 H640" ' + s({ o: .55, w: 4 }) + '/><path d="M592 206 h6 M592 294 h6" ' + s({ c: SK.YEL, w: 4 }) + '/>';
+      b += '<rect x="646" y="234" width="32" height="32" rx="2" fill="' + FG + '" fill-opacity=".92"/>';
+      [[1, 1, 0, 1], [0, 1, 1, 0], [1, 0, 0, 1], [1, 1, 0, 0]].forEach(function (row, i) { row.forEach(function (c, j) { if (c) b += '<rect x="' + (650 + j * 6) + '" y="' + (238 + i * 6) + '" width="6" height="6" fill="' + NIGHT + '"/>'; }); });
+      b += '<rect x="649" y="237" width="26" height="26" ' + s({ c: NIGHT, w: 1.2 }) + '/>';
+      b += '<g data-mag><path d="M636 240 h-6 v20 h6" ' + s({ c: AC, w: 2.4 }) + '/></g>';
+      b += '<rect x="692" y="150" width="60" height="40" rx="6" fill="#273038" ' + s({ o: .6 }) + '/><circle data-imp cx="722" cy="170" r="11" ' + s({ o: .6 }) + '/><path data-impb d="M722 159 V181 M711 170 H733" ' + s({ o: .6 }) + '/>';
+      b += '<path data-hose d="M597 230 C 612 214, 640 190, 692 172" ' + s({ o: .35, w: 3 }) + '/>';
+      b += '<path data-flow d="M597 230 C 612 214, 640 190, 692 172" ' + s({ c: SK.DEB, w: 3 }) + ' stroke-dasharray="3 9"/>';
+      b += '<rect x="692" y="310" width="60" height="40" rx="6" fill="#273038" ' + s({ o: .6 }) + '/><path d="M716 318 l-6 12 h8 l-4 12" ' + s({ c: OK, w: 1.6 }) + '/>';
+      b += '<path data-cable d="M692 330 C 660 330, 630 300, 600 268" ' + s({ c: OK, o: .5, w: 1.6 }) + ' stroke-dasharray="4 6"/>';
+      b += '<g data-coil>' + [12, 22, 32].map(function (rr) { return '<circle cx="580" cy="250" r="' + rr + '" ' + s({ c: OK, o: .5 }) + '/>'; }).join('') + '</g>';
+      // vessel (scaled), its camera field of view while the tag is in sight
+      b += '<g data-boat><path data-cone d="M42 0 L150 -34 L150 34 Z" fill="' + FG + '" fill-opacity=".07" ' + s({ o: .28 }) + '/><g transform="scale(.82)">' + skimVessel('p2a') + '</g></g>';
       return svg(b);
     },
     setup: function (el) {
-      var route = q(el, '[data-route]'), trail = q(el, '[data-trail]'), boat = q(el, '[data-boat]');
-      var cone = q(el, '[data-cone]'), scan = q(el, '[data-scan]'), coil = q(el, '[data-coil]'), mag = q(el, '[data-mag]');
-      var L = route.getTotalLength(), Lm = L - 148.4, hd = 90, lastT = -9;
-      trail.style.strokeDasharray = L;
+      var route = q(el, '[data-route]'), boat = q(el, '[data-boat]'), cone = q(el, '[data-cone]');
+      var mag = q(el, '[data-mag]'), coil = q(el, '[data-coil]'), flow = q(el, '[data-flow]'), cable = q(el, '[data-cable]'), imp = q(el, '[data-impb]'), beacon = q(el, '[data-beacon]');
+      var deb = qa(el, '[data-deb]'), L = route.getTotalLength(), hd = 90, lastT = -9;
+      // where along the route the vessel passes each piece of debris (it disappears into the intake there)
+      var P = route.__lut || (route.__lut = lut(route));
+      var hit = deb.map(function (e) {
+        var bb = e.getBBox(), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, best = 0, bd = 1e9;
+        for (var i = 0; i <= P.n; i++) { var dx = P.pts[2 * i] - cx, dy = P.pts[2 * i + 1] - cy, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = i; } }
+        return { len: Math.max(0, P.L * best / P.n - 26), near: bd < 50 * 50 };
+      });
+      var Lclean = P.L * 0.78;
       return function (T) {
-        var t = T % 16;
-        var len = t < 12.4 ? (t / 12.4) * Lm : Lm + (L - Lm) * win(t, 12.4, 14);
-        var p = at(route, len);
-        var want = heading(route, Math.min(L - 3, len));
-        hd = Math.abs(T - lastT) > 0.5 ? want : lerpAngle(hd, want, 0.16); lastT = T;
+        var t = T % 20;
+        // travel: cleaning 0..11.2 s, return and final approach to 14.6 s (slowing into the berth), docked, then out
+        var len = t < 11.2 ? (t / 11.2) * Lclean : t < 14.6 ? Lclean + (L - Lclean) * (1 - Math.pow(1 - (t - 11.2) / 3.4, 2)) : L;
+        if (t > 18.4) len = L - 40 * win(t, 18.4, 19.6);
+        var p = at(route, len), want = heading(route, Math.min(L - 3, Math.max(3, len)));
+        hd = Math.abs(T - lastT) > 0.5 ? want : lerpAngle(hd, want, 0.18); lastT = T;
         boat.setAttribute('transform', 'translate(' + f(p[0]) + ' ' + f(p[1]) + ') rotate(' + f(hd) + ')');
-        boat.style.opacity = Math.min(win(t, 0, .4), 1 - win(t, 15.5, 16));
-        trail.style.strokeDashoffset = f(L - len); trail.style.opacity = 1 - win(t, 15.4, 16);
-        scan.setAttribute('transform', 'rotate(' + f(Math.sin(T * 3.2) * 40) + ' 6 0)');
-        scan.style.opacity = 1 - win(t, 12, 12.6);
-        cone.style.opacity = pulse(t, 11.8, 12.4, 14.4, 15);
-        var dock = pulse(t, 14, 14.3, 15.4, 15.9);
-        coil.style.opacity = .25 + .75 * dock; mag.style.opacity = .35 + .65 * dock;
+        boat.style.opacity = Math.min(win(t, 0, .5), 1 - win(t, 19.4, 20));
+        skimBarriers(boat, t < 10.6 ? 1 : t < 18.6 ? 1 - win(t, 10.6, 12.6) : win(t, 18.6, 19.6));
+        var got = 0;
+        deb.forEach(function (e, i) { var h = hit[i], g = h.near && t < 11.2 + 7 && len > h.len; if (g) got++; e.style.opacity = g ? 0 : (t > 19 ? 0 : .8) * win(t, 0, .4); });
+        var pumpOn = t > 15.4 && t < 17.4, emptied = win(t, 15.4, 17.4);
+        skimFill(boat, (got / deb.length) * (1 - emptied) * 0.95);
+        cone.style.opacity = pulse(t, 12.2, 12.8, 14.4, 15);
+        mag.style.opacity = .3 + .7 * pulse(t, 14.7, 15, 18.2, 18.5);
+        flow.style.opacity = pumpOn ? 1 : 0; flow.setAttribute('stroke-dashoffset', f(-(T * 40) % 12));
+        imp.setAttribute('transform', 'rotate(' + f(pumpOn ? T * 400 % 360 : 0) + ' 722 170)');
+        var chg = pulse(t, 15.1, 15.4, 18.1, 18.4);
+        cable.style.opacity = .2 + .8 * chg; cable.setAttribute('stroke-dashoffset', f(-(T * 18) % 10));
+        coil.style.opacity = chg * (.45 + .55 * Math.abs(Math.sin(T * 3)));
+        beacon.style.opacity = .4 + .6 * (Math.sin(T * 6) > 0 ? 1 : 0);
       };
     }
   };
+  A.p2.vessel = skimVessel; A.p2.defs = skimDefs; A.p2.barriers = skimBarriers; A.p2.fill = skimFill;
 
   /* =====================================================================
      3 · Robotic pill-sorting vision system. Feed, camera station, front and back images, class
@@ -710,7 +773,7 @@
   /* labelled version for case studies: the compact preview stays unlabelled so it reads at small sizes */
   var LABELS = {
     p1: [[94, 56, 'lbl.p1.house'], [280, 84, 'lbl.p1.meter'], [280, 318, 'lbl.p1.edge'], [576, 196, 'lbl.p1.chart']],
-    p2: [[350, 56, 'lbl.p2.mission'], [672, 182, 'lbl.p2.dock'], [622, 284, 'lbl.p2.tag']],
+    p2: [[350, 52, 'lbl.p2.mission'], [704, 104, 'lbl.p2.dock'], [662, 290, 'lbl.p2.tag'], [722, 214, 'lbl.p2.pump'], [722, 372, 'lbl.p2.charge']],
     p3: [[300, 116, 'lbl.p3.camera'], [439, 94, 'lbl.p3.pair'], [650, 92, 'lbl.p3.conf'], [650, 296, 'lbl.p3.ctrl'], [500, 452, 'lbl.p3.manual'], [655, 452, 'lbl.p3.out']],
     p4: [[101, 140, 'lbl.p4.gs'], [247, 314, 'lbl.p4.usv'], [566, 172, 'lbl.p4.pose'], [440, 292, 'lbl.p4.obs']],
     p5: [[400, 40, 'lbl.p5.legend'], [450, 286, 'lbl.p5.obs']],

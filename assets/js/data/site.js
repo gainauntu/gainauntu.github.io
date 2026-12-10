@@ -15,6 +15,8 @@ window.AG_SITE = {
   "showPhone": true,
   "phone": "+82-10-2818-6879",
   "phoneHref": "tel:+821028186879",
+  "academicEmail": "gainauntu@skku.edu",
+  "academicEmailHref": "mailto:gainauntu@skku.edu",
   "linkedin": "https://www.linkedin.com/in/gainauntu/",
   "linkedinLabel": "linkedin.com/in/gainauntu",
   "cv": "Auntu_Gain_CV.pdf?v=47c07f9713",

@@ -51,5 +51,7 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "lifeguard-usv.o1": ["Possible distress postures were flagged during survey missions; manual and autonomous survey behavior was tested in simulation before field trials.", "조사 임무 중 조난 의심 자세를 표시하도록 구현했으며, 현장 시험 전에 수동 조종과 자율 조사 동작을 시뮬레이션에서 검증했습니다.", "জরিপ অভিযানে সম্ভাব্য বিপদের ভঙ্গি চিহ্নিত করার ব্যবস্থা তৈরি করেছি। মাঠপর্যায়ের পরীক্ষার আগে ম্যানুয়াল নিয়ন্ত্রণ ও স্বয়ংক্রিয় জরিপের কার্যপ্রণালি সিমুলেশনে যাচাই করেছি।"],
   "lifeguard-usv.photo.sweepray.alt": ["SweepRay autonomous water-cleaning drone on open water", "수면 위의 SweepRay 자율 수질정화 드론", "খোলা পানিতে SweepRay স্বয়ংক্রিয় পানি পরিষ্কারক ড্রোন"],
   "lifeguard-usv.photo.sweepray.caption": ["SweepRay surface vessel by Fluton.", "플루톤의 SweepRay 수상 플랫폼.", "Fluton-এর SweepRay সারফেস নৌযান।"],
-  "lifeguard-usv.photo.sweepray.credit": ["Photo: Fluton Inc.", "사진: (주)플루톤", "ছবি: Fluton Inc."]
+  "lifeguard-usv.photo.sweepray.credit": ["Photo: Fluton Inc.", "사진: (주)플루톤", "ছবি: Fluton Inc."],
+  "lifeguard-usv.photo.owner.alt": ["Auntu Gain, in a sun hat and life jacket, works on an inflatable boat fitted with an outboard motor and a bow-mounted sensor unit, on a sandy slipway with moored vessels behind.", "모자와 구명조끼를 착용한 Auntu Gain이 모래 슬립웨이에서 선외기와 선수 센서 장치를 장착한 고무보트를 점검하고 있으며, 뒤로 정박한 선박들이 보입니다.", "টুপি ও লাইফ জ্যাকেট পরা Auntu Gain বালুময় স্লিপওয়েতে আউটবোর্ড মোটর ও সামনের দিকে সেন্সর ইউনিট লাগানো একটি স্ফীত নৌকায় কাজ করছেন; পেছনে নোঙর করা জাহাজ।"],
+  "lifeguard-usv.photo.owner.caption": ["Auntu Gain with the sensor-equipped SweepRay project boat during his time at Fluton Inc.", "플루톤 재직 당시, SweepRay 프로젝트의 센서 탑재 보트와 함께한 Auntu Gain.", "Fluton Inc.-এ কাজের সময় SweepRay প্রকল্পের সেন্সরযুক্ত নৌকার সঙ্গে Auntu Gain।"]
 });

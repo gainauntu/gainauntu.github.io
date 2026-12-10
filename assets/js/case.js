@@ -44,7 +44,7 @@
           var x = 20 + i * (w + gap);
           if (anchor) { var other = anchor[0] === id ? anchor[1] : anchor[0]; if (L.nodes[other]) x = L.nodes[other].x; else x = 20; }
           L.nodes[id] = { x: x, y: top, w: w, h: h, lane: li, ctx: !!lane.ctx };
-          if (i > 0) L.edges.push({ a: lane.nodes[i - 1], b: id, d: 'M' + (x - gap + 2) + ' ' + (top + h / 2) + ' H' + (x - 6), head: [x - 2, top + h / 2, 'r'], ctx: !!lane.ctx, flow: !lane.ctx });
+          if (i > 0 && !lane.par) L.edges.push({ a: lane.nodes[i - 1], b: id, d: 'M' + (x - gap + 2) + ' ' + (top + h / 2) + ' H' + (x - 6), head: [x - 2, top + h / 2, 'r'], ctx: !!lane.ctx, flow: !lane.ctx });
         });
         y = top + h + (lane.loop ? 52 : 34);
         if (lane.loop && n > 1) {
@@ -56,7 +56,7 @@
         lane.nodes.forEach(function (id, i) {
           var yy = top + i * (hh + gp), x = lane.ctx ? 36 : 20, w = lane.ctx ? 300 : 300;
           L.nodes[id] = { x: x, y: yy, w: w, h: hh, lane: li, ctx: !!lane.ctx };
-          if (i > 0) L.edges.push({ a: lane.nodes[i - 1], b: id, d: 'M' + (x + w / 2) + ' ' + (yy - gp + 2) + ' V' + (yy - 6), head: [x + w / 2, yy - 2, 'd'], ctx: !!lane.ctx, flow: !lane.ctx });
+          if (i > 0 && !lane.par) L.edges.push({ a: lane.nodes[i - 1], b: id, d: 'M' + (x + w / 2) + ' ' + (yy - gp + 2) + ' V' + (yy - 6), head: [x + w / 2, yy - 2, 'd'], ctx: !!lane.ctx, flow: !lane.ctx });
         });
         var n2 = lane.nodes.length, endY = top + n2 * (hh + gp) - gp;
         if (lane.loop && n2 > 1) {
