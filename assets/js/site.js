@@ -320,6 +320,21 @@
   }
   if (intro && root.classList.contains('ag-intro')) {
     var full = root.classList.contains('ag-intro--full');
+    // entry check (assets/js/entry-check.js): only with the full greeting, only when configured, at most once per tab.
+    // It runs beside the greeting and never holds it up; finish() stops whatever is still pending.
+    var EC = (window.AG_SITE && window.AG_SITE.entryCheck) || {};
+    if (full && EC.apiBase && EC.siteKey) {
+      var passed = false; try { passed = sessionStorage.getItem('ag-entry-ok') === '1'; } catch (e) {}
+      var meEC = $('script[src*="assets/js/site.js"]');
+      if (!passed && meEC) {
+        [['https://challenges.cloudflare.com', null], [EC.apiBase, '']].forEach(function (p) {
+          try { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = new URL(p[0]).origin; if (p[1] !== null) l.crossOrigin = p[1]; document.head.appendChild(l); } catch (e) {}
+        });
+        var sEC = document.createElement('script'); sEC.src = meEC.src.replace(/site\.js(\?.*)?$/, 'entry-check.js');
+        sEC.onload = function () { if (!done && window.AG_ENTRY) window.AG_ENTRY.start(intro); };
+        document.head.appendChild(sEC);
+      }
+    }
     var mask = $('.intro__mask', intro);
     var core = $$('.intro__w', intro);
     var mine = core.filter(function (w) { return w.lang === lang; })[0] || core[0];
@@ -344,6 +359,7 @@
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     var finish = function (skip) {
       if (done) return; done = true;
+      if (window.AG_ENTRY) window.AG_ENTRY.stop();
       timers.forEach(clearTimeout); timers = [];
       if (skip === true) { try { sessionStorage.setItem('ag-intro-skip', '1'); } catch (e) {} }
       intro.classList.add('is-out'); root.classList.add('ag-intro-out'); window.__agIntroOut = performance.now();

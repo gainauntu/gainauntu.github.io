@@ -3,7 +3,7 @@ Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "instrument-cluster.meta.title": ["Automotive Instrument Cluster Software · Auntu Gain", "차량용 계기판(클러스터) 소프트웨어 · Auntu Gain", "গাড়ির ইনস্ট্রুমেন্ট ক্লাস্টার সফটওয়্যার · Auntu Gain"],
   "instrument-cluster.org": ["GT System, Yongin", "GT System, 용인", "GT System, ইয়ংইন"],
   "instrument-cluster.period": ["Jul 2024 – Present", "2024년 7월 – 현재", "জুলাই ২০২৪ – বর্তমান"],
-  "instrument-cluster.roleShort": ["Associate Research Engineer", "연구원", "অ্যাসোসিয়েট রিসার্চ ইঞ্জিনিয়ার"],
+  "instrument-cluster.roleShort": ["Associate Research Engineer", "전임연구원", "অ্যাসোসিয়েট রিসার্চ ইঞ্জিনিয়ার"],
   "instrument-cluster.status": ["Current role", "재직 중", "বর্তমানে কর্মরত"],
   "instrument-cluster.g1": ["Production C++ and Qt/QML software for Hyundai commercial-vehicle instrument clusters, built from Hyundai/Mobis specifications.", "현대자동차·현대모비스 사양을 기반으로 현대 상용차 계기판용 양산 C++·Qt/QML 소프트웨어를 개발합니다.", "Hyundai/Mobis-এর স্পেসিফিকেশন অনুযায়ী Hyundai-র বাণিজ্যিক গাড়ির ইনস্ট্রুমেন্ট ক্লাস্টারের জন্য উৎপাদন পর্যায়ের C++ ও Qt/QML সফটওয়্যার তৈরি করি।"],
   "instrument-cluster.g2": ["CAN/LIN signal handling and HMI behavior in a Yocto-based environment.", "Yocto 기반 환경에서 CAN/LIN 신호 처리와 HMI 동작을 구현합니다.", "Yocto-ভিত্তিক পরিবেশে CAN/LIN সিগন্যাল প্রসেসিং ও HMI-এর কার্যপ্রণালি বাস্তবায়ন করি।"],
