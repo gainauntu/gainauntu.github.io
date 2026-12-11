@@ -80,6 +80,41 @@ html.ag-intro .intro-skip {
 html.ag-intro .intro-skip:hover { border-color: var(--night-fg); }
 html.ag-intro.ag-intro-out .intro-skip { opacity: 0 !important; animation: none; transition: opacity 200ms; pointer-events: none; }
 @keyframes skip-in { to { opacity: 1; } }
+/* entry check (assets/js/entry-check.js): a small ring above "Skip intro", on the dark greeting in both themes */
+.entry-check {
+  position: absolute; right: max(16px, calc(var(--pad) - 6px)); bottom: 78px; display: flex; align-items: center; gap: 10px;
+  height: 28px; color: color-mix(in srgb, var(--night-fg) 58%, transparent); --entry-ok: #9DC6A9;
+  opacity: 0; animation: ec-in 500ms var(--ease-state) 350ms forwards; transition: opacity 420ms var(--ease-state);
+}
+.entry-check.is-gone { opacity: 0 !important; animation: none; }
+.entry-check__msg { font-size: 12px; line-height: 1; letter-spacing: .01em; white-space: nowrap; transition: opacity 160ms linear, color 300ms; }
+.entry-check__msg.is-swap { opacity: 0; }
+.entry-check__ring { flex: none; overflow: visible; }
+.entry-check__spin { transform-box: fill-box; transform-origin: 50% 50%; animation: ec-rot 1.7s linear infinite; }
+.entry-check__arc {
+  fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1 100; stroke-dashoffset: 0;
+  animation: ec-arc 1.45s cubic-bezier(.45, 0, .55, 1) infinite;
+  transition: stroke-dasharray 460ms var(--ease-io), stroke-dashoffset 460ms var(--ease-io), stroke 320ms, opacity 320ms;
+}
+.entry-check__tick {
+  fill: none; stroke: var(--entry-ok); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 380ms cubic-bezier(.3, .7, .3, 1) 220ms;
+}
+.entry-check[data-state="ok"] { color: color-mix(in srgb, var(--entry-ok) 88%, transparent); }
+.entry-check[data-state="ok"] .entry-check__spin { animation: none; }
+.entry-check[data-state="ok"] .entry-check__arc { animation: none; stroke-dasharray: 100 100; stroke-dashoffset: 0; stroke: var(--entry-ok); opacity: .5; }
+.entry-check[data-state="ok"] .entry-check__tick { stroke-dashoffset: 0; }
+.entry-check[data-state="na"] .entry-check__spin { animation: none; }
+.entry-check[data-state="na"] .entry-check__arc { animation: none; stroke-dasharray: 0 100; opacity: 0; }
+.entry-check__mount { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes ec-in { to { opacity: 1; } }
+@keyframes ec-rot { to { transform: rotate(360deg); } }
+@keyframes ec-arc {
+  0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 68 100; stroke-dashoffset: -26; }
+  100% { stroke-dasharray: 68 100; stroke-dashoffset: -99; }
+}
+@media (prefers-reduced-motion: reduce) { .entry-check__spin, .entry-check__arc { animation: none; } }
 
 /* ---------- word and character reveals ---------- */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .05em .16em; margin: -.1em -.05em -.16em; }

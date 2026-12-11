@@ -49,6 +49,11 @@ window.AG_SITE = {
    "kind": "non-degree Korean language education"
   }
  },
+ "entryCheck": {
+  "apiBase": "",
+  "siteKey": "",
+  "action": "entry"
+ },
  "inquiry": {
   "apiBase": "https://gainauntu-inquiry-api.gainauntu.workers.dev",
   "turnstileSiteKey": "0x4AAAAAAGR_fXPFcq3RIpUD"
