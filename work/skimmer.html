@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autonomous Water-Treatment Skimmer · Auntu Gain</title>
-<meta name="description" content="An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools.">
+<meta name="description" content="An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools; hinged mesh barriers guide floating debris into its internal waste compartment.">
 <link rel="canonical" href="https://gainauntu.github.io/work/skimmer.html">
 <link rel="alternate" hreflang="en" href="https://gainauntu.github.io/work/skimmer.html">
 <link rel="alternate" hreflang="ko" href="https://gainauntu.github.io/ko/work/skimmer.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Auntu Gain">
 <meta property="og:title" content="Autonomous Water-Treatment Skimmer · Auntu Gain">
-<meta property="og:description" content="An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools.">
+<meta property="og:description" content="An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools; hinged mesh barriers guide floating debris into its internal waste compartment.">
 <meta property="og:url" content="https://gainauntu.github.io/work/skimmer.html">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -129,15 +129,15 @@
 
   <section class="section section--flush photos" aria-labelledby="photos-h">
     <div class="wrap">
-      <h2 class="h2" id="photos-h"><span data-i18n="cs.photos">Photographs</span></h2>
-      <div class="photos__grid photos__grid--n1"><figure class="photo"><img src="../assets/media/hy-sweepray-m1-sea.jpg" width="2400" height="1506" style="max-width:min(100%,2400px)" loading="lazy" decoding="async" alt="SweepRay-M1 cleaning surface drone floating in a harbour" data-i18n-attr="alt:skimmer.photo.m1.alt"><figcaption><span class="photo__kind" data-i18n="cs.photo.kind.manufacturer">Manufacturer product photo</span> <span data-i18n="skimmer.photo.m1.caption">SweepRay-M1 surface drone by H&amp;Y.</span> <span class="photo__credit" data-i18n="skimmer.photo.m1.credit">Photo: H&amp;Y Co., Ltd.</span></figcaption></figure></div>
+      <h2 class="h2" id="photos-h"><span data-i18n="cs.photos.concept">Platform concept</span></h2>
+      <div class="photos__grid photos__grid--n1"><figure class="photo photo--concept"><img src="../assets/media/skimmer-concept.jpg" width="1478" height="1038" style="max-width:min(100%,1478px)" loading="lazy" decoding="async" alt="Conceptual image of a compact, dark-grey autonomous cleaning vessel with yellow safety accents and two hinged mesh debris barriers extended across calm water." data-i18n-attr="alt:skimmer.photo.concept.alt"><figcaption><span class="photo__kind" data-i18n="cs.photo.kind.concept">Conceptual image</span> <span data-i18n="skimmer.photo.concept.caption">Conceptual representation of an autonomous surface-water cleaning platform.</span> <span class="photo__credit" data-i18n="skimmer.photo.concept.credit">Retouched illustrative image. It does not show the deployed vessel or its exact hardware configuration.</span></figcaption></figure></div>
     </div>
   </section>
 
   <section class="section glance">
     <div class="wrap split">
       <h2 class="h2" data-split><span data-i18n="cs.glance">At a glance</span></h2>
-      <ul class="glance__list"><li data-reveal data-i18n="skimmer.g1">An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools.</li><li data-reveal data-i18n="skimmer.g2">Pixhawk/PX4 and RTK-GPS for missions, with LiDAR-based collision avoidance near pool walls and facility structures.</li><li data-reveal data-i18n="skimmer.g3">AprilTag-guided docking on an NVIDIA Jetson Nano, followed by electromagnetic dock retention and wireless charging.</li></ul>
+      <ul class="glance__list"><li data-reveal data-i18n="skimmer.g1">An autonomous surface platform that runs repeatable cleaning and survey missions in water-treatment pools; hinged mesh barriers guide floating debris into its internal waste compartment.</li><li data-reveal data-i18n="skimmer.g2">Pixhawk/PX4 and RTK-GPS for missions, with LiDAR-based collision avoidance near pool walls and facility structures.</li><li data-reveal data-i18n="skimmer.g3">AprilTag-guided precision docking on an NVIDIA Jetson Nano and electromagnetic dock retention. Once docking is confirmed, the station empties the waste compartment by suction and the vessel charges wirelessly, as two independent services.</li></ul>
     </div>
   </section>
   <section class="section section--flush outcome" id="outcome">
@@ -150,7 +150,7 @@
   <section class="section section--flush">
     <div class="wrap split">
       <h2 class="h2" data-split><span data-i18n="cs.context">The problem</span></h2>
-      <div class="prose"><p class="lead" data-reveal data-i18n="skimmer.c1">For the platform to work without an operator, it had to repeat its missions reliably, keep clear of pool walls and facility structures, and dock and recharge by itself.</p></div>
+      <div class="prose"><p class="lead" data-reveal data-i18n="skimmer.c1">For the platform to work without an operator, it had to repeat its missions reliably, keep clear of pool walls and facility structures, and dock by itself so that its collected waste could be emptied and its battery recharged.</p></div>
     </div>
   </section>
 
@@ -174,11 +174,38 @@
       <p class="caption" data-i18n="cs.system.cap">Conceptual diagram based on public project information. It is not the production design.</p>
     </div>
   </section>
-
+  <section class="section sim-sec skim-sec">
+    <div class="wrap">
+      <div class="split split--head">
+        <h2 class="h2" data-split><span data-i18n="skimmer.demo.title">Follow one operating cycle</span></h2>
+        <p class="muted" data-reveal data-i18n="skimmer.demo.intro">Cleaning, the return to the station, AprilTag-guided precision docking and servicing at the dock, where waste extraction and charging are controlled independently. Choose a scenario to see which services a visit needs.</p>
+      </div>
+      <div class="sim demo demo--skim" data-demo="skim-cycle" data-reveal="fade">
+        <p class="sim__label"><span data-i18n="skimmer.demo.notice">Illustrative simulation with synthetic values. Levels, rates and the conditions for returning are invented; it does not show the project’s code, hardware, thresholds or results.</span></p>
+        <div class="sim__controls skim__ctl">
+          <button class="btn btn--sm" type="button" data-s-play><span class="btn__label" data-i18n="skimmer.demo.pause">Pause</span></button>
+          <button class="btn btn--sm btn--line" type="button" data-s-replay><span data-i18n="skimmer.demo.replay">Replay</span></button>
+          <span class="skim__grp"><span class="demo__lab"><span data-i18n="skimmer.demo.scn">Scenario</span></span><div class="seg" role="radiogroup" aria-label="Scenario" data-i18n-attr="aria-label:skimmer.demo.scn"><button type="button" class="seg__b" role="radio" aria-checked="false" data-scn-b="auto"><span data-i18n="skimmer.demo.s.auto">Full cycle</span></button><button type="button" class="seg__b" role="radio" aria-checked="false" data-scn-b="both"><span data-i18n="skimmer.demo.s.both">Extraction + charging</span></button><button type="button" class="seg__b" role="radio" aria-checked="false" data-scn-b="charge"><span data-i18n="skimmer.demo.s.charge">Charging only</span></button><button type="button" class="seg__b" role="radio" aria-checked="false" data-scn-b="extract"><span data-i18n="skimmer.demo.s.extract">Extraction only</span></button></div></span>
+          <span class="skim__grp"><span class="demo__lab"><span data-i18n="skimmer.demo.spd">Speed</span></span><div class="seg" role="radiogroup" aria-label="Speed" data-i18n-attr="aria-label:skimmer.demo.spd"><button type="button" class="seg__b" role="radio" aria-checked="false" data-spd="0.5">0.5×</button><button type="button" class="seg__b" role="radio" aria-checked="false" data-spd="1">1×</button><button type="button" class="seg__b" role="radio" aria-checked="false" data-spd="2">2×</button></div></span>
+        </div>
+        <div class="skim__grid">
+          <div class="skim__main">
+            <div class="skim__stage" data-stage></div>
+            <ol class="skim__steps" aria-label="Operating sequence" data-i18n-attr="aria-label:skimmer.demo.steps"><li data-step="clean"><span data-i18n="skimmer.demo.st.clean">Cleaning</span></li><li data-step="return"><span data-i18n="skimmer.demo.st.return">Return</span></li><li data-step="tag"><span data-i18n="skimmer.demo.st.tag">AprilTag</span></li><li data-step="align"><span data-i18n="skimmer.demo.st.align">Alignment</span></li><li data-step="docked"><span data-i18n="skimmer.demo.st.docked">Docked</span></li><li data-step="service"><span data-i18n="skimmer.demo.st.service">Servicing</span></li><li data-step="ready"><span data-i18n="skimmer.demo.st.ready">Ready</span></li><li data-step="undock"><span data-i18n="skimmer.demo.st.undock">Undock</span></li></ol>
+            <p class="skim__narr" aria-live="polite" data-narr></p>
+          </div>
+          <div class="skim__panel" role="group" aria-label="System status (illustration)" data-i18n-attr="aria-label:skimmer.demo.panel">
+            <p class="dash__bar"><i></i><i></i><i></i><span data-i18n="skimmer.demo.panel">System status (illustration)</span></p>
+            <div class="sk-tiles"><div class="sk-tile sk-tile--wide"><p class="tile__k"><span data-i18n="skimmer.demo.k.mode">Operating mode</span></p><p class="sk-mode" data-v="mode"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.bat">Battery</span></p><p class="tile__v" data-v="bat"></p><div class="sk-bat"><i data-bar="bat"></i></div><p class="sk-sub" data-v="batS"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.waste">Waste compartment</span></p><div class="sk-wrow"><div class="sk-tank"><i data-bar="waste"></i></div><div><p class="tile__v" data-v="waste"></p><p class="sk-sub" data-v="wasteS"></p></div></div></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.tag">AprilTag</span></p><p class="sk-state"><i class="lamp" data-lamp="tag"></i><span data-v="tag"></span></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.align">Docking alignment</span></p><div class="sk-gauges"><span class="sk-g"><span class="sk-g__k"><span data-i18n="skimmer.demo.k.off">Offset</span></span><span class="sk-g__t"><i data-g="off"></i></span></span><span class="sk-g"><span class="sk-g__k"><span data-i18n="skimmer.demo.k.head">Heading</span></span><span class="sk-g__d"><i data-g="head"></i></span></span></div><p class="sk-sub sk-sub--ink" data-v="align"></p></div><div class="sk-tile sk-tile--wide"><p class="tile__k"><span data-i18n="skimmer.demo.k.dock">Docking</span></p><p class="sk-state"><i class="lamp" data-lamp="dock"></i><span data-v="dock"></span></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.pump">Suction pump</span></p><p class="sk-state"><i class="lamp" data-lamp="pump"></i><span data-v="pump"></span></p><p class="sk-sub" data-v="pumpS"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="skimmer.demo.k.chg">Charging</span></p><p class="sk-state"><i class="lamp" data-lamp="chg"></i><span data-v="chg"></span></p><p class="sk-sub" data-v="chgS"></p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section decisions">
     <div class="wrap">
       <h2 class="h2" data-split><span data-i18n="cs.highlights">Implementation highlights</span></h2>
-      <div class="dec-list"><article class="dec" data-reveal><h3 data-i18n="skimmer.h1.t">Repeatable missions</h3><p><span data-i18n="skimmer.h1.d">Cleaning and survey missions run on Pixhawk/PX4 with RTK-GPS, so the same route can be repeated.</span></p></article><article class="dec" data-reveal><h3 data-i18n="skimmer.h2.t">Clear of the walls</h3><p><span data-i18n="skimmer.h2.d">LiDAR-based avoidance keeps the vessel away from pool walls and facility structures during missions.</span></p></article><article class="dec" data-reveal><h3 data-i18n="skimmer.h3.t">Docking that ends in charging</h3><p><span data-i18n="skimmer.h3.d">AprilTag guidance on a Jetson Nano brings the vessel in; a post-alignment sequence then engages electromagnetic retention and wireless charging.</span></p></article></div>
+      <div class="dec-list"><article class="dec" data-reveal><h3 data-i18n="skimmer.h1.t">Repeatable missions</h3><p><span data-i18n="skimmer.h1.d">Cleaning and survey missions run on Pixhawk/PX4 with RTK-GPS, so the same route can be repeated.</span></p></article><article class="dec" data-reveal><h3 data-i18n="skimmer.h2.t">Clear of the walls</h3><p><span data-i18n="skimmer.h2.d">LiDAR-based avoidance keeps the vessel away from pool walls and facility structures during missions.</span></p></article><article class="dec" data-reveal><h3 data-i18n="skimmer.h3.t">Docking before servicing</h3><p><span data-i18n="skimmer.h3.d">AprilTag guidance on a Jetson Nano brings the vessel in; a post-alignment sequence then engages electromagnetic retention. Waste extraction and wireless charging at the dock follow only after docking is confirmed.</span></p></article></div>
     </div>
   </section>
   <section class="section related-sec">
@@ -205,7 +232,7 @@
   </section>
 </main>
 
-<script>window.AG_CASE = {"slug": "skimmer", "diagram": {"lanes": [{"label": "lane1", "nodes": ["mission", "approach", "align", "retain", "charge"], "loop": true}, {"label": "lane2", "nodes": ["gnss", "px4", "lidar"], "ctx": true}], "links": [], "first": "approach"}, "demo": null};</script>
+<script>window.AG_CASE = {"slug": "skimmer", "diagram": {"lanes": [{"label": "lane1", "nodes": ["mission", "approach", "align", "retain", "service"], "loop": true}, {"label": "lane3", "nodes": ["extract", "charge"], "par": true}, {"label": "lane2", "nodes": ["gnss", "px4", "lidar"], "ctx": true}], "links": [], "first": "approach"}, "demo": "skim-cycle"};</script>
 <script src="../assets/js/i18n/common.js"></script>
 <script src="../assets/js/i18n/case.js"></script>
 <script src="../assets/js/i18n/case-skimmer.js"></script>
@@ -214,5 +241,6 @@
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/art.js"></script>
 <script src="../assets/js/case.js"></script>
+<script src="../assets/js/skim-sim.js"></script>
 </body>
 </html>

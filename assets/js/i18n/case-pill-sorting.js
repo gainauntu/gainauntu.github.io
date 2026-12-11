@@ -2,7 +2,6 @@
 Object.assign((window.AG_DICT = window.AG_DICT || {}), {
   "pill-sorting.meta.title": ["Robotic Pill-Sorting Vision System · Auntu Gain", "알약 분류 로봇 비전 시스템 · Auntu Gain", "পিল বাছাইয়ের রোবটিক ভিশন সিস্টেম · Auntu Gain"],
   "pill-sorting.org": ["Contract project (client not named)", "계약 프로젝트 (고객사 비공개)", "চুক্তিভিত্তিক প্রজেক্ট (ক্লায়েন্টের নাম প্রকাশ করা হয়নি)"],
-  "pill-sorting.period": ["Jan 2026", "2026년 1월", "জানুয়ারি ২০২৬"],
   "pill-sorting.roleShort": ["Vision pipeline, decision rule, controller integration", "비전 파이프라인, 판단 규칙, 컨트롤러 연동", "ভিশন পাইপলাইন, সিদ্ধান্তের নিয়ম, কন্ট্রোলার ইন্টিগ্রেশন"],
   "pill-sorting.status": ["Completed", "완료", "সম্পন্ন"],
   "pill-sorting.g1": ["Recognizes an initial set of about 16 pill classes from high-resolution front and back image pairs.", "고해상도 앞면과 뒷면 이미지 쌍으로 초기 약 16종의 알약을 인식합니다.", "সামনে ও পেছনের উচ্চ রেজোলিউশনের ছবি জোড়ায় ব্যবহার করে প্রাথমিকভাবে প্রায় ১৬ ধরনের পিল শনাক্ত করে।"],

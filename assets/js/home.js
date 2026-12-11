@@ -262,8 +262,8 @@
     // current role: an open bar up to today. The owner-confirmed planned end (content/site.json) is shown as a
     // note in the detail, never as an end date, while the role is ongoing.
     { id: 'gt', lane: 'work', row: 0, from: [2024, 7], to: TODAY, openEnded: true, plan: 'tl.gt.plan' },
-    { id: 'pill', lane: 'ind', row: 1, from: [2026, 1], to: [2026, 1], link: 'work/pill-sorting.html' },
-    { id: 'wm', lane: 'ind', row: 0, from: [2026, 1], to: TODAY, openEnded: true, link: 'work/water-meter.html' }
+    
+    
   ];
   // a gated entry may leave an empty row in its lane: renumber the rows that are left
   ['edu', 'work', 'ind'].forEach(function (lane) {
@@ -271,7 +271,7 @@
     E.forEach(function (e) { if (e.lane === lane) e.row = used.indexOf(e.row); });
   });
   var ORDER_MOBILE = ['skku', 'wm', 'gt', 'pill', 'approtec', 'fluton', 'hy', 'dml', 'jbnu', 'khu'].filter(function (id) { return E.some(function (e) { return e.id === id; }); });
-  var LANES = [['edu', 'tl.lane.edu'], ['work', 'tl.lane.work'], ['ind', 'tl.lane.ind']];
+  var LANES = [['edu', 'tl.lane.edu'], ['work', 'tl.lane.work']];
   var selected = 'gt', sweep = 0, lines = [], trackW = 0, nowEl = null, chart = null, lastSweep = -1;
   function pct(ym) { return ((ym[0] + (ym[1] - 1) / 12) - START) / (END - START) * 100; }
   function byId(id) { return E.filter(function (e) { return e.id === id; })[0]; }

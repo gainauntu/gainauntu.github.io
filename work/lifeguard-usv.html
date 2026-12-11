@@ -130,7 +130,7 @@
   <section class="section section--flush photos" aria-labelledby="photos-h">
     <div class="wrap">
       <h2 class="h2" id="photos-h"><span data-i18n="cs.photos">Photographs</span></h2>
-      <div class="photos__grid photos__grid--n1"><figure class="photo"><img src="../assets/media/fluton-sweepray-on-water.jpg" width="700" height="467" style="max-width:min(100%,700px)" loading="lazy" decoding="async" alt="SweepRay autonomous water-cleaning drone on open water" data-i18n-attr="alt:lifeguard-usv.photo.sweepray.alt"><figcaption><span class="photo__kind" data-i18n="cs.photo.kind.manufacturer">Manufacturer product photo</span> <span data-i18n="lifeguard-usv.photo.sweepray.caption">SweepRay surface vessel by Fluton.</span> <span class="photo__credit" data-i18n="lifeguard-usv.photo.sweepray.credit">Photo: Fluton Inc.</span></figcaption></figure></div>
+      <div class="photos__grid photos__grid--n2"><figure class="photo photo--manufacturer"><img src="../assets/media/fluton-sweepray-on-water.jpg" width="700" height="467" style="max-width:min(100%,700px)" loading="lazy" decoding="async" alt="SweepRay autonomous water-cleaning drone on open water" data-i18n-attr="alt:lifeguard-usv.photo.sweepray.alt"><figcaption><span class="photo__kind" data-i18n="cs.photo.kind.manufacturer">Manufacturer product photo</span> <span data-i18n="lifeguard-usv.photo.sweepray.caption">SweepRay surface vessel by Fluton.</span> <span class="photo__credit" data-i18n="lifeguard-usv.photo.sweepray.credit">Photo: Fluton Inc.</span></figcaption></figure><figure class="photo photo--personal"><img src="../assets/media/auntu-sweepray-boat.jpg" width="1280" height="960" style="max-width:min(100%,1280px)" loading="lazy" decoding="async" alt="Auntu Gain, in a sun hat and life jacket, prepares an inflatable boat with an outboard motor on a sandy slipway before heading out for field testing; moored vessels in the background." data-i18n-attr="alt:lifeguard-usv.photo.owner.alt"><figcaption><span class="photo__kind" data-i18n="cs.photo.kind.personal">Personal photo</span> <span data-i18n="lifeguard-usv.photo.owner.caption">Preparing for field testing during my time at Fluton Inc.</span></figcaption></figure></div>
     </div>
   </section>
 
@@ -150,7 +150,7 @@
   <section class="section section--flush">
     <div class="wrap split">
       <h2 class="h2" data-split><span data-i18n="cs.context">The problem</span></h2>
-      <div class="prose"><p class="lead" data-reveal data-i18n="lifeguard-usv.c1">During survey missions the vessel had to notice a person who might be in distress and raise an alert, while avoiding obstacles around it.</p></div>
+      <div class="prose"><p class="lead" data-reveal data-i18n="lifeguard-usv.c1">During survey missions the vessel had to notice a person who might be in distress and raise an alert, while avoiding obstacles around it.</p><p data-reveal data-i18n="lifeguard-usv.c2">In the operating concept, the vessel works with a monitoring station: its alerts go to human lifeguards there, who assess each alert and coordinate any rescue. The vessel supports the lifeguards; it does not replace them.</p></div>
     </div>
   </section>
 
@@ -174,7 +174,32 @@
       <p class="caption" data-i18n="cs.system.cap">Conceptual diagram based on public project information. It is not the production design.</p>
     </div>
   </section>
-  <section class="section sim-sec">
+  <section class="section sim-sec rs-sec">
+    <div class="wrap">
+      <div class="split split--head">
+        <h2 class="h2" data-split><span data-i18n="lifeguard-usv.flow.title">Follow one alert</span></h2>
+        <p class="muted" data-reveal data-i18n="lifeguard-usv.flow.intro">From patrol to rescue: how the vessel’s perception, its alert to the monitoring station and the lifeguards’ response fit together. Select a step, or play the whole sequence.</p>
+      </div>
+      <div class="sim demo demo--rescue" data-demo="rescue-flow" data-reveal="fade">
+        <p class="sim__label"><span data-i18n="lifeguard-usv.flow.notice">Conceptual walk-through with synthetic values. The station, the lifeguards’ response and the vessel standing by illustrate the operating concept; no detection accuracy, protocol, range or response time is shown.</span></p>
+        <div class="sim__controls skim__ctl">
+          <button class="btn btn--sm" type="button" data-r-play><span class="btn__label" data-i18n="lifeguard-usv.flow.play">Play</span></button>
+          <button class="btn btn--sm btn--line" type="button" data-r-replay><span data-i18n="lifeguard-usv.flow.replay">Replay</span></button>
+        </div>
+        <div class="skim__grid">
+          <div class="skim__main">
+            <div class="skim__stage" data-stage></div>
+            <ol class="rs-steps" aria-label="Rescue workflow" data-i18n-attr="aria-label:lifeguard-usv.flow.steps"><li><button type="button" class="rs-step" data-step="patrol"><i>1</i><span data-i18n="lifeguard-usv.flow.st.patrol">Patrol</span></button></li><li><button type="button" class="rs-step" data-step="detect"><i>2</i><span data-i18n="lifeguard-usv.flow.st.detect">People detected</span></button></li><li><button type="button" class="rs-step" data-step="posture"><i>3</i><span data-i18n="lifeguard-usv.flow.st.posture">Posture check</span></button></li><li><button type="button" class="rs-step" data-step="flag"><i>4</i><span data-i18n="lifeguard-usv.flow.st.flag">Possible distress</span></button></li><li><button type="button" class="rs-step" data-step="alert"><i>5</i><span data-i18n="lifeguard-usv.flow.st.alert">Alert sent</span></button></li><li><button type="button" class="rs-step" data-step="received"><i>6</i><span data-i18n="lifeguard-usv.flow.st.received">Alert received</span></button></li><li><button type="button" class="rs-step" data-step="assist"><i>7</i><span data-i18n="lifeguard-usv.flow.st.assist">Vessel stands by</span></button></li><li><button type="button" class="rs-step" data-step="respond"><i>8</i><span data-i18n="lifeguard-usv.flow.st.respond">Lifeguards respond</span></button></li><li><button type="button" class="rs-step" data-step="resume"><i>9</i><span data-i18n="lifeguard-usv.flow.st.resume">Back on patrol</span></button></li></ol>
+            <p class="skim__narr" aria-live="polite" data-narr></p>
+          </div>
+          <div class="skim__panel" role="group" aria-label="System status (illustration)" data-i18n-attr="aria-label:lifeguard-usv.flow.panel">
+            <p class="dash__bar"><i></i><i></i><i></i><span data-i18n="lifeguard-usv.flow.panel">System status (illustration)</span></p>
+            <div class="sk-tiles"><div class="sk-tile sk-tile--wide"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.mode">Operating state</span></p><p class="sk-mode" data-v="mode"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.det">Perception</span></p><p class="sk-state" data-v="det"></p><p class="sk-sub" data-v="pose"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.emg">Emergency status</span></p><p class="sk-state"><i class="lamp" data-lamp="emg"></i><span data-v="emg"></span></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.link">Alert to the station</span></p><p class="sk-state"><i class="lamp" data-lamp="link"></i><span data-v="link"></span></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.stn">Monitoring station</span></p><p class="sk-state"><i class="lamp" data-lamp="stn"></i><span data-v="stn"></span></p></div><div class="sk-tile sk-tile--wide"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.lg">Human lifeguards</span></p><p class="sk-state"><i class="lamp" data-lamp="lg"></i><span data-v="lg"></span></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.ves">Vessel</span></p><p class="sk-state" data-v="ves"></p></div><div class="sk-tile"><p class="tile__k"><span data-i18n="lifeguard-usv.flow.k.avoid">Obstacle avoidance</span></p><p class="sk-state" data-v="avoid"></p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  <section class="section sim-sec">
     <div class="wrap">
       <div class="split split--head">
         <h2 class="h2" data-split><span data-i18n="lifeguard-usv.demo.title">From pose to flag</span></h2>
@@ -194,7 +219,7 @@
   <section class="section decisions">
     <div class="wrap">
       <h2 class="h2" data-split><span data-i18n="cs.highlights">Implementation highlights</span></h2>
-      <div class="dec-list"><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h1.t">From detection to posture</h3><p><span data-i18n="lifeguard-usv.h1.d">Pose estimation runs on people the detector has already found, and the arm-raise angle comes from their pose landmarks.</span></p></article><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h2.t">Simulation before water</h3><p><span data-i18n="lifeguard-usv.h2.d">Manual-control and autonomous-survey behavior were tested in ROS2/Gazebo before field trials.</span></p></article><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h3.t">Perception into vehicle behavior</h3><p><span data-i18n="lifeguard-usv.h3.d">Custom MAVLink interfaces connect perception results to vehicle behavior on Pixhawk/ArduPilot and QGroundControl.</span></p></article></div>
+      <div class="dec-list"><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h1.t">From detection to posture</h3><p><span data-i18n="lifeguard-usv.h1.d">Pose estimation runs on people the detector has already found, and the arm-raise angle comes from their pose landmarks.</span></p></article><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h2.t">Simulation before water</h3><p><span data-i18n="lifeguard-usv.h2.d">Manual-control and autonomous-survey behavior were tested in ROS2/Gazebo before field trials.</span></p></article><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h3.t">Perception into vehicle behavior</h3><p><span data-i18n="lifeguard-usv.h3.d">Custom MAVLink interfaces connect perception results to vehicle behavior on Pixhawk/ArduPilot and QGroundControl.</span></p></article><article class="dec" data-reveal><h3 data-i18n="lifeguard-usv.h4.t">Alerts go to people</h3><p><span data-i18n="lifeguard-usv.h4.d">A flagged posture is a possible emergency, not a confirmed one. The alert goes to the monitoring station, where human lifeguards assess it and coordinate the response.</span></p></article></div>
     </div>
   </section>
   <section class="section related-sec">
@@ -221,7 +246,7 @@
   </section>
 </main>
 
-<script>window.AG_CASE = {"slug": "lifeguard-usv", "diagram": {"lanes": [{"label": "lane1", "nodes": ["camera", "detect", "pose", "angle", "alert"]}, {"label": "lane2", "nodes": ["sensors", "ros", "avoid", "autopilot", "gcs"]}], "links": [], "first": "angle"}, "demo": "arm-angle"};</script>
+<script>window.AG_CASE = {"slug": "lifeguard-usv", "diagram": {"lanes": [{"label": "lane1", "nodes": ["camera", "detect", "pose", "angle", "alert"]}, {"label": "lane3", "nodes": ["station", "lifeguards", "standby"]}, {"label": "lane2", "nodes": ["sensors", "ros", "avoid", "autopilot", "gcs"]}], "links": [["alert", "station", "r"]], "first": "angle"}, "demo": ["rescue-flow", "arm-angle"]};</script>
 <script src="../assets/js/i18n/common.js"></script>
 <script src="../assets/js/i18n/case.js"></script>
 <script src="../assets/js/i18n/case-lifeguard-usv.js"></script>
@@ -230,5 +255,6 @@
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/art.js"></script>
 <script src="../assets/js/case.js"></script>
+<script src="../assets/js/rescue-sim.js"></script>
 </body>
 </html>
