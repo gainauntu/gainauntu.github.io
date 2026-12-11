@@ -50,8 +50,8 @@ window.AG_SITE = {
   }
  },
  "entryCheck": {
-  "apiBase": "",
-  "siteKey": "",
+  "apiBase": "https://gainauntu-entry-check.gainauntu.workers.dev",
+  "siteKey": "0x4AAAAAAGqf8qiM0EA80o_7",
   "action": "entry"
  },
  "inquiry": {
